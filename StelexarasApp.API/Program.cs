@@ -2,6 +2,7 @@ using HealthChecks.UI.Client;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.EntityFrameworkCore;
 using StelexarasApp.DataAccess;
+using StelexarasApp.DataAccess.Seed;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -31,6 +32,11 @@ using (var scope = app.Services.CreateScope())
                 attempt, maxAttempts, ex.Message);
             Thread.Sleep(TimeSpan.FromSeconds(15));
         }
+    }
+
+    if (app.Configuration.GetValue<bool>("SeedData"))
+    {
+        await DataSeeder.SeedAsync(db, logger);
     }
 }
 
@@ -86,7 +92,6 @@ app.MapControllers();
 
 app.MapHub<MyHub>("/myHub");
 
-// Use Health Checks
 app.MapHealthChecks("/health", new HealthCheckOptions
 {
     ResponseWriter = UIResponseWriter.WriteHealthCheckUIResponse
