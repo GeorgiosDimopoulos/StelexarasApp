@@ -69,7 +69,7 @@
             return;
         }
 
-        Children = (await ChildrenApi.GetChildrenBySkiniId(SkiniId, new() { IncludeSkini = true })).OrderBy(c => c.LastName).ToList();
+        Children = (await ChildrenApi.GetChildrenBySkiniId(SkiniId, new() { IncludeHouse = true })).OrderBy(c => c.LastName).ToList();
 
         isOnLeaveChildren = Children.Count(p => p.IsOnLeave);
         dunamhChildren = Children.Count(p => p.IsOnLeave == false);

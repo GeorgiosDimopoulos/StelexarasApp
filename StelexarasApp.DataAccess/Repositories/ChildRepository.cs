@@ -12,7 +12,10 @@ public class ChildRepository(AppDbContext dbContext, ILoggerFactory loggerFactor
     {
         IQueryable<Child> query = _dbContext.Children.Include(p => p.Parent);
 
-        if (queryParameters.IncludeSkini)
+        if (queryParameters.IsGone)
+            query = query.Where(p => p.IsGone);
+
+        if (queryParameters.IncludeHouse)
             query = query.Include(p => p.Skini);
         query = query.Where(p => p.SkiniId == id);
 
@@ -21,16 +24,17 @@ public class ChildRepository(AppDbContext dbContext, ILoggerFactory loggerFactor
 
     public async Task<Child> GetChildByIdFromDb(int id, ChildQueryParameters queryParameters)
     {
-        if (_dbContext.Children is null || _dbContext.Children.Count() == 0)
-        {
+        if (_dbContext.Children is null || _dbContext.Children.Count() == 0)        
             return null!;
-        }
+        
 
         IQueryable<Child> query = _dbContext.Children.Include(p => p.Parent);
-        if (queryParameters.IncludeSkini)
-        {
+
+        if (queryParameters.IsGone)
+            query = query.Where(p => p.IsGone);
+        if (queryParameters.IncludeHouse)        
             query = query.Include(p => p.Skini);
-        }
+        
 
         var child = await query.FirstOrDefaultAsync(p => p.Id == id);
         return child ?? null!;
@@ -38,16 +42,16 @@ public class ChildRepository(AppDbContext dbContext, ILoggerFactory loggerFactor
 
     public async Task<Child> GetChildByNameFromDb(string fullName, ChildQueryParameters queryParameters)
     {
-        if (_dbContext.Children is null || _dbContext.Children.Count() == 0)
-        {
+        if (_dbContext.Children is null || _dbContext.Children.Count() == 0)        
             return null!;
-        }
+        
 
         IQueryable<Child> query = _dbContext.Children.Include(p => p.Parent);
-        if (queryParameters.IncludeSkini)
-        {
+        if (queryParameters.IsGone)
+            query = query.Where(p => p.IsGone);
+        if (queryParameters.IncludeHouse)        
             query = query.Include(p => p.Skini);
-        }
+        
 
         // ToDo: fix, so if fullname contains LastName in query, not if it is equal
         var child = await query.FirstOrDefaultAsync(p => p.LastName == fullName);
@@ -57,11 +61,11 @@ public class ChildRepository(AppDbContext dbContext, ILoggerFactory loggerFactor
     public async Task<IEnumerable<Child>> GetChildrenByNameFromDb(string name, ChildQueryParameters queryParameters)
     {
         if (_dbContext.Children == null)
-            return Enumerable.Empty<Child>();
+            return [];
 
         IQueryable<Child> query = _dbContext.Children.Include(p => p.Parent).Where(p => p.LastName.Contains(name) || p.FirstName.Contains(name));
 
-        if (queryParameters.IncludeSkini)
+        if (queryParameters.IncludeHouse)
             query = query.Include(p => p.Skini);
 
         return await query.ToListAsync();
@@ -73,8 +77,10 @@ public class ChildRepository(AppDbContext dbContext, ILoggerFactory loggerFactor
             return null!;
 
         IQueryable<Child> query = _dbContext.Children.Include(p => p.Parent);
-        if (queryParameters.IncludeSkini)
+        if (queryParameters.IncludeHouse)
             query = query.Include(p => p.Skini);
+        if (queryParameters.IsGone)
+            query = query.Where(p => p.IsGone);
 
         if (type.HasValue)
             query = query.Where(p => p.ChildType == type.Value);
@@ -93,8 +99,10 @@ public class ChildRepository(AppDbContext dbContext, ILoggerFactory loggerFactor
     {
         IQueryable<Child> query = _dbContext.Children.Include(p => p.Parent);
 
-        if (queryParameters.IncludeSkini)
+        if (queryParameters.IncludeHouse)
             query = query.Include(p => p.Skini);
+        if (queryParameters.IsGone)
+            query = query.Where(p => p.IsGone);
         query = query.Where(p => p.Age == 16);
 
         return await query.ToListAsync();
@@ -103,7 +111,7 @@ public class ChildRepository(AppDbContext dbContext, ILoggerFactory loggerFactor
     public async Task<IEnumerable<Child>> GetChildrenInKoinotitaNameFromDb(string n, ChildQueryParameters queryParameters)
     {
         IQueryable<Child> query = _dbContext.Children.Include(p => p.Parent);
-        if (queryParameters.IncludeSkini)
+        if (queryParameters.IncludeHouse)
             query = query.Include(p => p.Skini);
         query = query.Where(p => p.Skini.Koinotita.Name == n);
         return await query.ToListAsync();
@@ -113,7 +121,7 @@ public class ChildRepository(AppDbContext dbContext, ILoggerFactory loggerFactor
     public async Task<IEnumerable<Child>> GetChildrenInKoinotitaIdFromDb(int id, ChildQueryParameters queryParameters)
     {
         IQueryable<Child> query = _dbContext.Children.Include(p => p.Parent);
-        if (queryParameters.IncludeSkini)
+        if (queryParameters.IncludeHouse)
             query = query.Include(p => p.Skini);
         query = query.Where(p => p.Skini.Koinotita.Id == id);
         return await query.ToListAsync();

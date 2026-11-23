@@ -61,7 +61,7 @@ class Program
                 await CreateChild(_childService, 1);
                 break;
             case 3:
-                var newOmadarxis = new CreateStelexosRequest()
+                var newOmadarxis = new CreateStaffRequest()
                 {
                     Age = 0,
                     LastName = GetPersonName(),
@@ -70,7 +70,7 @@ class Program
                     Tel = "123456789",
                     PlaceName = "Test Xwros",
                 };
-                var res = await _stelexiService.CreateStelexos(newOmadarxis);
+                var res = await _stelexiService.CreateStaff(newOmadarxis);
                 if (res.IsSuccess)
                 {
                     await connection.InvokeAsync("SendMessage", "ConsoleApp", $"New omadarxis created: {newOmadarxis.LastName}");
@@ -80,7 +80,7 @@ class Program
                     Console.WriteLine("Failed to create Stelexos.");
                 break;
             case 4:
-                var newKoinotarxis = new CreateStelexosRequest()
+                var newKoinotarxis = new CreateStaffRequest()
                 {
                     Age = 0,
                     LastName = GetPersonName(),
@@ -89,7 +89,7 @@ class Program
                     Tel = "123456789",
                     PlaceName = "Test Xwros",
                 };
-                var rest = await _stelexiService.CreateStelexos(newKoinotarxis);
+                var rest = await _stelexiService.CreateStaff(newKoinotarxis);
                 if (rest.IsSuccess)
                 {
                     await connection.InvokeAsync("SendMessage", "ConsoleApp", $"New koinotarxis created: {newKoinotarxis.LastName}");
@@ -99,7 +99,7 @@ class Program
                     Console.WriteLine("Failed to create Stelexos.");
                 break;
             case 5:
-                var newTomearxis = new CreateStelexosRequest()
+                var newTomearxis = new CreateStaffRequest()
                 {
                     Age = 0,
                     LastName = GetPersonName(),
@@ -108,7 +108,7 @@ class Program
                     Thesi = Thesi.Tomearxis,
                     PlaceName = "Test Xwros",
                 };
-                var resTomearxis = await _stelexiService.CreateStelexos(newTomearxis);
+                var resTomearxis = await _stelexiService.CreateStaff(newTomearxis);
                 if (resTomearxis.IsSuccess)
                 {
                     await connection.InvokeAsync("SendMessage", "ConsoleApp", $"New tomearxis created: {newTomearxis.LastName}");
@@ -118,7 +118,7 @@ class Program
                     Console.WriteLine("Failed to create Stelexos.");
                 break;
             case 6:
-                var newEkpaideutis = new CreateStelexosRequest()
+                var newEkpaideutis = new CreateStaffRequest()
                 {
                     Age = 0,
                     LastName = GetPersonName(),
@@ -126,7 +126,7 @@ class Program
                     Tel = "123456789",
                     PlaceName = "Test Xwros",
                 };
-                var resEkpaideutis = await _stelexiService.CreateStelexos(newEkpaideutis);
+                var resEkpaideutis = await _stelexiService.CreateStaff(newEkpaideutis);
                 if (resEkpaideutis.IsSuccess)
                 {
                     await connection.InvokeAsync("SendMessage", "ConsoleApp", $"New ekpaideutis created: {newEkpaideutis.LastName}");

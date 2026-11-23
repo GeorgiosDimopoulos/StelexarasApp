@@ -2,6 +2,8 @@
 
 public class ChildQueryParameters
 {
-    public bool IncludeStelexos { get; set; } = false;
-    public bool IncludeSkini { get; set; } = false;
+    public bool IncludeStaff { get; set; } = false;
+    public bool IncludeHouse { get; set; } = false;
+
+    public bool IsGone { get; set; } = false;
 }

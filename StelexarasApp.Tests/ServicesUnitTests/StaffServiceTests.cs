@@ -51,7 +51,7 @@ public class StaffServiceTests
         });
 
         // Act
-        var result = await _stelexiService.GetStelexosById(thesi, id, new());
+        var result = await _stelexiService.GetStaffById(thesi, id, new());
 
         // Assert
         Assert.NotNull(result);
@@ -128,7 +128,7 @@ public class StaffServiceTests
         });
 
         // Act
-        var result = await _stelexiService.GetStelexosByName(thesi, name, new());
+        var result = await _stelexiService.GetStaffByName(thesi, name, new());
 
         // Assert
         Assert.NotNull(result);
@@ -155,7 +155,7 @@ public class StaffServiceTests
         ]);
 
         // Act
-        var result = await _stelexiService.GetStelexoiAnaXwro(string.Empty, new());
+        var result = await _stelexiService.GetStaffByPlace(string.Empty, new());
 
         // Assert
         Assert.NotNull(result);
@@ -185,7 +185,7 @@ public class StaffServiceTests
         });
 
         // Act
-        var result = await _stelexiService.GetStelexoiAnaXwro(string.Empty, new());
+        var result = await _stelexiService.GetStaffByPlace(string.Empty, new());
 
         // Assert
         Assert.Single(result);
@@ -227,7 +227,7 @@ public class StaffServiceTests
         });
 
         // Act
-        var result = await _stelexiService.GetStelexoiAnaXwro(koinotita.Name, new());
+        var result = await _stelexiService.GetStaffByPlace(koinotita.Name, new());
 
         // Assert
         Assert.Single(result);
@@ -258,7 +258,7 @@ public class StaffServiceTests
                    .Returns(koinotarxisDtoList);
 
         // Act
-        var result = await _stelexiService.GetStelexoiAnaXwro(koinotita.Name, new());
+        var result = await _stelexiService.GetStaffByPlace(koinotita.Name, new());
 
         // Assert
         Assert.NotNull(result);
@@ -290,7 +290,7 @@ public class StaffServiceTests
         });
 
         // Act
-        var result = await _stelexiService.GetStelexoiAnaXwro(tomeaDto.Name, new());
+        var result = await _stelexiService.GetStaffByPlace(tomeaDto.Name, new());
 
         // Assert
         Assert.NotNull(result);
@@ -322,7 +322,7 @@ public class StaffServiceTests
         });
 
         // Act
-        var result = await _stelexiService.GetStelexoiAnaXwro(koinotita.Name, new());
+        var result = await _stelexiService.GetStaffByPlace(koinotita.Name, new());
 
         // Assert
         Assert.NotNull(result);
@@ -353,7 +353,7 @@ public class StaffServiceTests
         });
 
         // Act
-        var result = await _stelexiService.GetStelexoiAnaXwro(tomeaDto.Name, new());
+        var result = await _stelexiService.GetStaffByPlace(tomeaDto.Name, new());
 
         // Assert
         Assert.NotNull(result);
@@ -370,10 +370,10 @@ public class StaffServiceTests
     public async Task AddStelexosInService_ShouldThrowArgumentNullExceptionOrFalse_WhenDtoIsNull()
     {
         // Arrange
-        CreateStelexosRequest? omadarxisDto = null;
+        CreateStaffRequest? staffDto = null;
 
         // Act & Assert
-        var rest = await _stelexiService.CreateStelexos(omadarxisDto);
+        var rest = await _stelexiService.CreateStaff(staffDto);
         Assert.True(rest.IsFailed);
     }
 
@@ -381,7 +381,7 @@ public class StaffServiceTests
     public async Task AddOmadarxisInService_ShouldReturnExpectedResult()
     {
         // Arrange
-        var omadarxisDto = new CreateStelexosRequest
+        var omadarxisDto = new CreateStaffRequest
         {
             LastName = "Μηρτου",
             FirstName = "Δήμητρα",
@@ -403,13 +403,13 @@ public class StaffServiceTests
             Sex = omadarxisDto.Sex
         };
 
-        _mockMapper.Setup(m => m.Map<Omadarxis>(It.IsAny<CreateStelexosRequest>())).Returns(omadarxis);
+        _mockMapper.Setup(m => m.Map<Omadarxis>(It.IsAny<CreateStaffRequest>())).Returns(omadarxis);
         _mockStelexiRepository.Setup(r => r.AddStelexosInDb(It.IsAny<Omadarxis>())).ReturnsAsync(true);
         _stelexosValidator.Setup(v => v.ValidateAsync(It.IsAny<StaffDtoBase>(), default))
                           .ReturnsAsync(new ValidationResult());
 
         // Act
-        var result = await _stelexiService.CreateStelexos(omadarxisDto);
+        var result = await _stelexiService.CreateStaff(omadarxisDto);
 
         // Assert
         Assert.True(result.IsSuccess);
@@ -440,7 +440,7 @@ public class StaffServiceTests
         _mockStelexiRepository.Setup(r => r.DeleteStelexosInDb(id)).ReturnsAsync(true);
 
         // Act
-        var result = await _stelexiService.DeleteStelexos(id);
+        var result = await _stelexiService.DeleteStaff(id);
 
         // Assert
         Assert.True(result.IsSuccess);
@@ -476,7 +476,7 @@ public class StaffServiceTests
         _mockStelexiRepository.Setup(r => r.UpdateStelexosInDb(id, It.IsAny<IStaff>())).ReturnsAsync(true);
 
         // Act
-        var result = await _stelexiService.UpdateStelexos(id, omadarxisRequest);
+        var result = await _stelexiService.UpdateStaff(id, omadarxisRequest);
 
         // Assert
         Assert.True(result.IsSuccess);
@@ -512,7 +512,7 @@ public class StaffServiceTests
         _mockStelexiRepository.Setup(r => r.UpdateStelexosInDb(omadarxisId, It.IsAny<IStaff>())).ReturnsAsync(true);
 
         // Act
-        var result = await _stelexiService.UpdateStelexos(omadarxisId, omadarxis);
+        var result = await _stelexiService.UpdateStaff(omadarxisId, omadarxis);
 
         // Assert
         Assert.True(result.IsFailed);
@@ -531,7 +531,7 @@ public class StaffServiceTests
         // Arrange
         var id = 1;
 
-        var createStelexosRequest = new CreateStelexosRequest
+        var createStelexosRequest = new CreateStaffRequest
         {
             FirstName = "FirstName",
             LastName = "LastName",
@@ -647,11 +647,11 @@ public class StaffServiceTests
                           .ReturnsAsync(new ValidationResult());
 
         // Act
-        var additionResult = await _stelexiService.CreateStelexos(createStelexosRequest);
+        var additionResult = await _stelexiService.CreateStaff(createStelexosRequest);
 
         Assert.True(additionResult.IsSuccess);
 
-        var updateResult = await _stelexiService.UpdateStelexos(id, UpdateStaffRequest);
+        var updateResult = await _stelexiService.UpdateStaff(id, UpdateStaffRequest);
 
         // Assert
         Assert.True(updateResult.IsSuccess);

@@ -10,7 +10,7 @@ public class ChildrenController(IChildrenService childService) : ControllerBase
     private readonly IChildrenService _childService = childService;
 
     [HttpGet("Children")]
-    public async Task<ActionResult<IEnumerable<ChildResponse>>> GetChildren([FromQuery] ChildQueryParameters childQueryParameters)
+    public async Task<ActionResult<IEnumerable<ChildResponse>>> GetChildrenAsync([FromQuery] ChildQueryParameters childQueryParameters)
     {
         if (!ModelState.IsValid)
             return BadRequest(ModelState);

@@ -13,6 +13,7 @@ public class Child : IPerson
     public int Id { get; set; }
     public int Age { get; set; }
     public bool IsOnLeave { get; set; }
+    public bool IsGone { get; set; }
     public Sex Sex { get; set; }
     public ChildType ChildType { get; set; }
     public int SkiniId { get; set; }

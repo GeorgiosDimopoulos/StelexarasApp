@@ -111,7 +111,7 @@
             isOnLeaveChildren = 0;
             foreach (var skini in Skines)
             {
-                var childrenSkinis = await ChildrenApi.GetChildrenBySkiniId(skini.Id, new() { IncludeSkini = true });
+                var childrenSkinis = await ChildrenApi.GetChildrenBySkiniId(skini.Id, new() { IncludeHouse = true });
                 isOnLeaveChildren += childrenSkinis.Count(p => p.IsOnLeave);
             }
 

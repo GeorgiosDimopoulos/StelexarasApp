@@ -183,7 +183,7 @@ public class ChildrenService : IChildrenService
         if (!validationResult.IsValid)
             return Result.Fail(validationResult.Errors.Select(x => x.ErrorMessage));
 
-        var childInDb = await _childRepository.GetChildByIdFromDb(id, new() { IncludeSkini = true });
+        var childInDb = await _childRepository.GetChildByIdFromDb(id, new() { IncludeHouse = true });
         if (childInDb == null)
             return Result.Fail("Child not found");
 

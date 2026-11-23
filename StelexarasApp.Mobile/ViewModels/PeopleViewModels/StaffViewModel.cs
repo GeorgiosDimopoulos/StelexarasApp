@@ -25,7 +25,7 @@ public class StaffViewModel : INotifyPropertyChanged
         {
             AllStaff.Clear();
 
-            var allStaff = await _staffService.GetStelexi(null, new()
+            var allStaff = await _staffService.GetStaff(null, new()
             {
                 IncludePlace = true
             });
@@ -60,38 +60,37 @@ public class StaffViewModel : INotifyPropertyChanged
 
     public async Task<IEnumerable<StaffResponse>> GetAllStaff()
     {
-        return await _staffService.GetStelexi(null, new());
+        return await _staffService.GetStaff(null, new());
     }
 
     public async Task<IEnumerable<StaffResponse>> GetOmadarxesSeKoinotita(KoinotitaDtoBase koinotitaDto)
     {
-        return await _staffService.GetStelexoiAnaXwro(koinotitaDto.Name, new());
+        return await _staffService.GetStaffByPlace(koinotitaDto.Name, new());
     }
 
     public async Task<IEnumerable<StaffResponse>> GetAllKoinotarxes()
     {
-        return await _staffService.GetStelexi(Thesi.Koinotarxis, new());
+        return await _staffService.GetStaff(Thesi.Koinotarxis, new());
     }
 
     public async Task<IEnumerable<StaffResponse>> GetAllOmadarxes()
     {
-        return await _staffService.GetStelexi(Thesi.Omadarxis, new());
+        return await _staffService.GetStaff(Thesi.Omadarxis, new());
     }
 
     public async Task<IEnumerable<StaffResponse>> GetAllTomearxes()
     {
-        return await _staffService.GetStelexi(Thesi.Tomearxis, new());
+        return await _staffService.GetStaff(Thesi.Tomearxis, new());
     }
 
     public async Task<IEnumerable<StaffResponse>> GetOmadarxesSeTomea(TomeasDtoBase tomeasDto)
     {
-        return await _staffService.GetStelexoiAnaXwro(tomeasDto.Name, new());
-
+        return await _staffService.GetStaffByPlace(tomeasDto.Name, new());
     }
 
     public async Task<IEnumerable<StaffResponse>> GetKoinotarxesSeTomea(TomeasDtoBase tomeasDto)
     {
-        return await _staffService.GetStelexoiAnaXwro(tomeasDto.Name, new());
+        return await _staffService.GetStaffByPlace(tomeasDto.Name, new());
     }
 
     public event PropertyChangedEventHandler? PropertyChanged;

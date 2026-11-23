@@ -21,7 +21,7 @@ public class StelexiController(IStaffService staffService) : ControllerBase
     [HttpGet("StelexiAnaXwro")]
     public async Task<ActionResult<StaffResponse>> GetStelexiByXwro(string PlaceName, [FromQuery] StaffQueryParameters StaffQueryParameters)
     {
-        var result = await _staffService.GetStaffByXwro(PlaceName, StaffQueryParameters);
+        var result = await _staffService.GetStaffByPlace(PlaceName, StaffQueryParameters);
         return Ok(result);
     }
 
