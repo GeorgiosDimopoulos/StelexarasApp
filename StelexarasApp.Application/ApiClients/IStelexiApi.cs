@@ -6,26 +6,26 @@ using StelexarasApp.Library.QueryParameters.People;
 
 namespace StelexarasApp.Application.ApiClients;
 
-public interface IStelexiApi
+public interface IStaffApi
 {
     [Get("/Stelexi")]
-    Task<IEnumerable<StelexosResponse>> GetStelexi([FromQuery] Thesi? thesi, [Query] StelexosQueryParameters stelexosQueryParameters);
+    Task<IEnumerable<StaffResponse>> GetStaff([FromQuery] Thesi? thesi, [Query] StaffQueryParameters StaffQueryParameters);
 
     [Get("/Stelexi/Stelexos/{name}")]
-    Task<IEnumerable<StelexosResponse>> GetStelexiByXwro([FromQuery] string name, [Query] StelexosQueryParameters stelexosQueryParameters);
+    Task<IEnumerable<StaffResponse>> GetStaffByXwro([FromQuery] string name, [Query] StaffQueryParameters StaffQueryParameters);
 
     [Get("/Stelexi/Stelexos/{id}")]
-    Task<StelexosResponse> GetStelexosById([Query] Thesi thesi, int id, [Query] StelexosQueryParameters stelexosQueryParameters);
+    Task<StaffResponse> GetStaffById([Query] Thesi thesi, int id, [Query] StaffQueryParameters StaffQueryParameters);
 
     [Get("/Stelexi/StelexosByName")]
-    Task<StelexosResponse> GetStelexosByName([Query] Thesi thesi, [Query] string name, [Query] StelexosQueryParameters stelexosQueryParameters);
+    Task<StaffResponse> GetStaffByName([Query] Thesi thesi, [Query] string name, [Query] StaffQueryParameters StaffQueryParameters);
 
     [Post("/Stelexi/Stelexos")]
-    Task PostStelexos([Body] CreateStelexosRequest stelexosDto);
+    Task PostStaff([Body] CreateStaffRequest stelexosDto);
 
     [Delete("/Stelexi/Stelexos/{id}")]
-    Task DeleteStelexos(int id);
+    Task DeleteStaff(int id);
 
     [Put("/Stelexi/Stelexos/{id}")]
-    Task UpdateStelexos(int id, [Body] UpdateStelexosRequest stelexosDto);
+    Task UpdateStaff(int id, [Body] UpdateStaffRequest stelexosDto);
 }

@@ -2,7 +2,7 @@
 
 namespace StelexarasApp.Library.Models.Atoma.Staff;
 
-public class Tomearxis : IStelexos
+public class Tomearxis : IStaff
 {
 
     [Key]
@@ -17,5 +17,5 @@ public class Tomearxis : IStelexos
     public Thesi Thesi { get; set; } = Thesi.Tomearxis;
     public Sex Sex { get; set; }
     public int Age { get; set; }
-    public string XwrosName { get; set; } = string.Empty;
+    public string PlaceName { get; set; } = string.Empty;
 }

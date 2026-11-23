@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="StelexarasApp.Mobile.Views.PaidiaViews.PaidiInfoPage" Title="Εκπαιδευόμενος">
+             x:Class="StelexarasApp.Mobile.Views.ChildrenViews.ChildInfoPage" Title="Εκπαιδευόμενος">
 	<ContentPage.ToolbarItems>
 		<ToolbarItem Text="Διαγραφή" Order="Primary" Priority="0" Clicked="OnDeleteClicked" />
 	</ContentPage.ToolbarItems>
@@ -20,9 +20,9 @@
 				<ColumnDefinition Width="*"/>
 			</Grid.ColumnDefinitions>
 			<Label Text="Όνοματεπώνυμο:" Grid.Column="0" Grid.Row="0"/>
-			<Entry Text="{Binding PaidiDto.FullName, Mode=TwoWay}" x:Name="PaidiName" Grid.Column="1" Grid.Row="0" Focused="OnPaidiNameEntryFocused" Unfocused="OnPaidiNameEntryUnfocused"/>
+			<Entry Text="{Binding childDto.FullName, Mode=TwoWay}" x:Name="ChildName" Grid.Column="1" Grid.Row="0" Focused="OnChildNameEntryFocused" Unfocused="OnChildNameEntryUnfocused"/>
 			<Label Text="Σκηνή:" Grid.Column="0" Grid.Row="1"/>
-			<Entry Text="{Binding PaidiDto.Skini.Name, TargetNullValue='No Skini'}" x:Name="SkiniName" Grid.Column="1" Grid.Row="1" Focused="OnSkiniEntryFocused"/>
+			<Entry Text="{Binding childDto.Skini.Name, TargetNullValue='No Skini'}" x:Name="HouseName" Grid.Column="1" Grid.Row="1" Focused="OnSkiniEntryFocused"/>
 			<Picker ItemsSource="{Binding Skines}"
 					IsVisible="False"
 					Unfocused="OnSkiniPickerUnfocused"
@@ -33,16 +33,16 @@
 					Grid.Column="1"
 					Grid.Row="1"/>
 			<Label Text="Ηλικία:" Grid.Column="0" Grid.Row="2"/>
-			<Entry Text="{Binding PaidiDto.Age}" Grid.Column="1" x:Name="PaidiAge" Grid.Row="2" TextColor="White" Focused="OnAgeEntryFocused"/>
+			<Entry Text="{Binding childDto.Age}" Grid.Column="1" x:Name="ChildAge" Grid.Row="2" TextColor="White" Focused="OnAgeEntryFocused"/>
 			<Label Text="Σε αδεια;" Grid.Column="0" Grid.Row="3"/>
-			<Entry Grid.Column="1" x:Name="PaidiAdeia" Grid.Row="3" TextColor="White" Focused="OnAdeiaEntryFocused">
+			<Entry Grid.Column="1" x:Name="ChildLeave" Grid.Row="3" TextColor="White" Focused="OnAdeiaEntryFocused">
 				<Entry.Triggers>
-					<DataTrigger TargetType="Entry" Binding="{Binding PaidiDto.SeAdeia}" Value="True">
+					<DataTrigger TargetType="Entry" Binding="{Binding childDto.IsOnLeave}" Value="True">
 						<Setter Property="Text" Value="ΣΕ ΑΔΕΙΑ" />
 					</DataTrigger>
 				</Entry.Triggers>
 			</Entry>
-			<Button x:Name="SaveButton" Text="Αποθήκευση" IsEnabled="False" Command="{Binding SavePaidiCommand}" Grid.Row="5" Padding="10" Grid.ColumnSpan="2" VerticalOptions="End"/>
+			<Button x:Name="SaveButton" Text="Αποθήκευση" IsEnabled="False" Command="{Binding SaveChildCommand}" Grid.Row="5" Padding="10" Grid.ColumnSpan="2" VerticalOptions="End"/>
 		</Grid>
 	</ContentPage.Content>
 </ContentPage>

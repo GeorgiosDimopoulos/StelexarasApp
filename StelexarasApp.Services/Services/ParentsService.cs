@@ -78,7 +78,7 @@ public class ParentsService : IParentsService
 
     public async Task<Result> DeleteParentInService(int id)
     {
-        var existingParent = await _parentsRepository.GetParentByIdInDb(id, new() { IncludePaidi = false });
+        var existingParent = await _parentsRepository.GetParentByIdInDb(id, new() { IncludeChild = false });
         if (existingParent == null)
             return Result.Fail("Parent not found.");
 

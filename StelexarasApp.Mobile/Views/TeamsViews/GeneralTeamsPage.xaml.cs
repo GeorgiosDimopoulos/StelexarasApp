@@ -8,20 +8,20 @@ public partial class GeneralTeamsPage : ContentPage
     private readonly TomeasViewModel _tomeas1ViewModel;
     private readonly KoinotitaViewModel _koinotitaViewModel;
     private readonly SxoliViewModel _sxoliViewModel;
-    private readonly IPaidiaService _paidiaService;
+    private readonly IChildrenService _childrenService;
     private readonly ITeamsService _teamsService;
     private readonly IPageFactory pageFactory;
 
-    public GeneralTeamsPage(IPaidiaService paidiaService, ITeamsService teamsService, IPageFactory pageFactory)
+    public GeneralTeamsPage(IChildrenService childrenService, ITeamsService teamsService, IPageFactory pageFactory)
     {
         InitializeComponent();
-        _paidiaService = paidiaService ?? throw new ArgumentNullException(nameof(paidiaService));
+        _childrenService = childrenService ?? throw new ArgumentNullException(nameof(childrenService));
         _teamsService = teamsService ?? throw new ArgumentNullException(nameof(teamsService));
 
-        _tomeas1ViewModel = new TomeasViewModel(1, _teamsService, _paidiaService);
-        _tomeas2ViewModel = new TomeasViewModel(2, _teamsService, _paidiaService);
-        _koinotitaViewModel = new KoinotitaViewModel(_paidiaService, _teamsService);
-        _sxoliViewModel = new SxoliViewModel(_teamsService, _paidiaService);
+        _tomeas1ViewModel = new TomeasViewModel(1, _teamsService, _childrenService);
+        _tomeas2ViewModel = new TomeasViewModel(2, _teamsService, _childrenService);
+        _koinotitaViewModel = new KoinotitaViewModel(_childrenService, _teamsService);
+        _sxoliViewModel = new SxoliViewModel(_teamsService, _childrenService);
         this.pageFactory = pageFactory ?? throw new ArgumentNullException(nameof(pageFactory));
     }
 
@@ -33,16 +33,16 @@ public partial class GeneralTeamsPage : ContentPage
 
     private async void TomeasA_Clicked(object sender, EventArgs e)
     {
-        await Navigation.PushAsync(new TomeasInfoPage(_tomeas1ViewModel, _koinotitaViewModel, _teamsService, _paidiaService, pageFactory));
+        await Navigation.PushAsync(new TomeasInfoPage(_tomeas1ViewModel, _koinotitaViewModel, _teamsService, _childrenService, pageFactory));
     }
 
     private async void TomeasB_Clicked(object sender, EventArgs e)
     {
-        await Navigation.PushAsync(new TomeasInfoPage(_tomeas2ViewModel, _koinotitaViewModel, _teamsService, _paidiaService, pageFactory));
+        await Navigation.PushAsync(new TomeasInfoPage(_tomeas2ViewModel, _koinotitaViewModel, _teamsService, _childrenService, pageFactory));
     }
 
     private async void Sxoli_Clicked(object sender, EventArgs e)
     {
-        await Navigation.PushAsync(new SxoliInfoPage(_paidiaService, _sxoliViewModel));
+        await Navigation.PushAsync(new SxoliInfoPage(_childrenService, _sxoliViewModel));
     }
 }

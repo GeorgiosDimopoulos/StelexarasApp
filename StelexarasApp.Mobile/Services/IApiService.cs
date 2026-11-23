@@ -2,8 +2,8 @@
 
 public interface IApiService
 {
-    Task<List<IStelexos>> GetStelexi();
-    Task CreateStelexos(IStelexos stelexos);
+    Task<List<IStaff>> GetStelexi();
+    Task CreateStelexos(IStaff stelexos);
     Task DeleteStelexos(int id);
-    Task UpdateStelexos(IStelexos stelexos);
+    Task UpdateStelexos(IStaff stelexos);
 }

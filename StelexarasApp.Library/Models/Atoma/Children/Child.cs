@@ -2,7 +2,7 @@
 
 namespace StelexarasApp.Library.Models.Atoma.Children;
 
-public class Paidi : IPerson
+public class Child : IPerson
 {
     public string FirstName { get; set; } = string.Empty;
     public string LastName { get; set; } = string.Empty;
@@ -12,15 +12,15 @@ public class Paidi : IPerson
     [Key]
     public int Id { get; set; }
     public int Age { get; set; }
-    public bool SeAdeia { get; set; }
+    public bool IsOnLeave { get; set; }
     public Sex Sex { get; set; }
-    public PaidiType PaidiType { get; set; }
+    public ChildType ChildType { get; set; }
     public int SkiniId { get; set; }
 
     public Skini Skini { get; set; } = null!;
 }
 
-public enum PaidiType
+public enum ChildType
 {
     Ekpaideuomenos = 0,
     Kataskinotis = 1

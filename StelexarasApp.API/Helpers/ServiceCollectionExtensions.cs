@@ -29,14 +29,14 @@ public static class ServiceCollectionExtensions
         services.AddHealthChecksUI().AddInMemoryStorage();
 
         // Register Repositories and Services used by API
-        services.AddScoped<IPaidiaRepository, PaidiaRepository>();
+        services.AddScoped<IChildRepository, ChildRepository>();
         services.AddScoped<IExpenseRepository, ExpenseRepository>();
         services.AddScoped<IDutyRepository, DutyRepository>();
         services.AddScoped<IStaffRepository, StaffRepository>();
         services.AddScoped<ITeamsRepository, TeamsRepository>();
         services.AddScoped<IParentsRepository, ParentsRepository>();
 
-        services.AddScoped<IPaidiaService, PaidiaService>();
+        services.AddScoped<IChildrenService, ChildrenService>();
         services.AddScoped<IStaffService, StaffService>();
         services.AddScoped<IExpenseService, ExpenseService>();
         services.AddScoped<ITeamsService, TeamsService>();
@@ -55,8 +55,8 @@ public static class ServiceCollectionExtensions
         services.AddFluentValidationAutoValidation();
 
         // Register Validators
-        services.AddTransient<IValidator<StelexosDtoBase>, StelexosValidator>();
-        services.AddTransient<IValidator<PaidiDtoBase>, PaidiValidator>();
+        services.AddTransient<IValidator<StaffDtoBase>, StaffValidator>();
+        services.AddTransient<IValidator<ChildDtoBase>, ChildValidator>();
         services.AddTransient<IValidator<ParentDtoBase>, ParentValidator>();
         services.AddTransient<IValidator<ExpenseDtoBase>, ExpenseValidator>();
 

@@ -8,7 +8,7 @@
 
 @inject ISnackbar Snackbar
 @inject NavigationManager Navigation
-@inject IPaidiaApi PaidiaApi
+@inject IChildrenApi ChildrenApi
 @inject IXwroiApi XwroiApi
 
 <MudDialog MaxWidth="MaxWidth.Large" Style="width:400px" FullWidth="true">
@@ -30,14 +30,14 @@
             </MudSelect>
             <MudAutocomplete T="string"
                              Label="Χώρος"
-                             @bind-Value="req.SkiniName"
+                             @bind-Value="req.HouseName"
                              SearchFunc="SearchXwroi"
                              Clearable="true"
                              ResetValueOnEmptyText="true"
                              CoerceText="true"
                              CoerceValue="true"
                              Dense="true" />
-            <MudSwitch @bind-Value="req.SeAdeia" Label="Σε Αδεία;" />
+            <MudSwitch @bind-Value="req.IsOnLeave" Label="Σε Αδεία;" />
         </MudForm>
     </DialogContent>
     <DialogActions>
@@ -47,7 +47,7 @@
 </MudDialog>
 
 @code {
-    private CreatePaidiRequest req = new();
+    private CreateChildRequest req = new();
     private List<string> _xwroiNames = new();
 
     [CascadingParameter] IMudDialogInstance Dialog { get; set; } = default!;
@@ -68,7 +68,7 @@
 
     private async Task Save(MouseEventArgs _)
     {
-        if (req.PaidiType == PaidiType.Ekpaideuomenos)
+        if (req.ChildType == ChildType.Ekpaideuomenos)
         {
             req.Age = 16;
         }
@@ -78,19 +78,19 @@
             return;
         }
 
-        var newPaidiRequest = new CreatePaidiRequest
+        var newChildRequest = new CreateChildRequest
         {
             FirstName = req.FirstName,
             LastName = req.LastName,
             Age = req.Age,
             Sex = req.Sex,
-            PaidiType = req.PaidiType,
-            SeAdeia = req.SeAdeia,
-            SkiniName = req.SkiniName,
+            ChildType = req.ChildType,
+            IsOnLeave = req.IsOnLeave,
+            HouseName = req.HouseName,
             ParentTel = req.ParentTel
         };
 
-        if (IsSomethingMissing(newPaidiRequest))
+        if (IsSomethingMissing(newChildRequest))
         {
             Snackbar.Add("Σφάλμα κατά την αποθήκευση του παιδιού, παρακαλώ συμπληρώστε όλα τα πεδία.", Severity.Error);
             return;
@@ -98,7 +98,7 @@
 
         try
         {
-            await PaidiaApi.PostPaidi(newPaidiRequest);
+            await ChildrenApi.PostChild(newChildRequest);
         }
         catch (Refit.ApiException)
         {
@@ -107,7 +107,7 @@
         }
 
         Snackbar.Add("Το παιδι αποθηκεύτηκε επιτυχώς.", Severity.Success);
-        Dialog?.Close(DialogResult.Ok(newPaidiRequest));
+        Dialog?.Close(DialogResult.Ok(newChildRequest));
         Navigation.NavigateTo("/places");
     }
 
@@ -124,10 +124,10 @@
 
     private bool IsEkpaideuomenos
     {
-        get => req.PaidiType == PaidiType.Ekpaideuomenos;
+        get => req.ChildType == ChildType.Ekpaideuomenos;
         set
         {
-            req.PaidiType = value ? PaidiType.Ekpaideuomenos : PaidiType.Kataskinotis;
+            req.ChildType = value ? ChildType.Ekpaideuomenos : ChildType.Kataskinotis;
             if (value)
                 req.Age = 16;
             else if (req.Age == 16)
@@ -142,12 +142,12 @@
         return displayAttribute?.Name ?? sex.ToString();
     }
 
-    private bool IsSomethingMissing(CreatePaidiRequest newPaidiRequest)
+    private bool IsSomethingMissing(CreateChildRequest newChildRequest)
     {
-        return string.IsNullOrWhiteSpace(newPaidiRequest.FirstName) ||
-               string.IsNullOrWhiteSpace(newPaidiRequest.LastName) ||
-               newPaidiRequest.Age <= 0 ||
-               (newPaidiRequest.Sex != Sex.Female && newPaidiRequest.Sex != Sex.Male) ||
-               string.IsNullOrWhiteSpace(newPaidiRequest.ParentTel);
+        return string.IsNullOrWhiteSpace(newChildRequest.FirstName) ||
+               string.IsNullOrWhiteSpace(newChildRequest.LastName) ||
+               newChildRequest.Age <= 0 ||
+               (newChildRequest.Sex != Sex.Female && newChildRequest.Sex != Sex.Male) ||
+               string.IsNullOrWhiteSpace(newChildRequest.ParentTel);
     }
 }

@@ -3,14 +3,14 @@ using Microsoft.Extensions.Logging;
 
 namespace StelexarasApp.DataAccess.Repositories;
 
-public class PaidiaRepository(AppDbContext dbContext, ILoggerFactory loggerFactory) : IPaidiaRepository
+public class ChildRepository(AppDbContext dbContext, ILoggerFactory loggerFactory) : IChildRepository
 {
     private readonly AppDbContext _dbContext = dbContext;
-    private readonly ILogger<PaidiaRepository> _logger = loggerFactory.CreateLogger<PaidiaRepository>();
+    private readonly ILogger<ChildRepository> _logger = loggerFactory.CreateLogger<ChildRepository>();
 
-    public async Task<IEnumerable<Paidi>> GetPaidiaInSkiniIdFromDb(int id, PaidiQueryParameters queryParameters)
+    public async Task<IEnumerable<Child>> GetChildrenInSkiniIdFromDb(int id, ChildQueryParameters queryParameters)
     {
-        IQueryable<Paidi> query = _dbContext.Paidia.Include(p => p.Parent);
+        IQueryable<Child> query = _dbContext.Children.Include(p => p.Parent);
 
         if (queryParameters.IncludeSkini)
             query = query.Include(p => p.Skini);
@@ -19,47 +19,47 @@ public class PaidiaRepository(AppDbContext dbContext, ILoggerFactory loggerFacto
         return await query.ToListAsync();
     }
 
-    public async Task<Paidi> GetPaidiByIdFromDb(int id, PaidiQueryParameters queryParameters)
+    public async Task<Child> GetChildByIdFromDb(int id, ChildQueryParameters queryParameters)
     {
-        if (_dbContext.Paidia is null || _dbContext.Paidia.Count() == 0)
+        if (_dbContext.Children is null || _dbContext.Children.Count() == 0)
         {
             return null!;
         }
 
-        IQueryable<Paidi> query = _dbContext.Paidia.Include(p => p.Parent);
+        IQueryable<Child> query = _dbContext.Children.Include(p => p.Parent);
         if (queryParameters.IncludeSkini)
         {
             query = query.Include(p => p.Skini);
         }
 
-        var paidi = await query.FirstOrDefaultAsync(p => p.Id == id);
-        return paidi ?? null!;
+        var child = await query.FirstOrDefaultAsync(p => p.Id == id);
+        return child ?? null!;
     }
 
-    public async Task<Paidi> GetPaidiByNameFromDb(string fullName, PaidiQueryParameters queryParameters)
+    public async Task<Child> GetChildByNameFromDb(string fullName, ChildQueryParameters queryParameters)
     {
-        if (_dbContext.Paidia is null || _dbContext.Paidia.Count() == 0)
+        if (_dbContext.Children is null || _dbContext.Children.Count() == 0)
         {
             return null!;
         }
 
-        IQueryable<Paidi> query = _dbContext.Paidia.Include(p => p.Parent);
+        IQueryable<Child> query = _dbContext.Children.Include(p => p.Parent);
         if (queryParameters.IncludeSkini)
         {
             query = query.Include(p => p.Skini);
         }
 
         // ToDo: fix, so if fullname contains LastName in query, not if it is equal
-        var paidi = await query.FirstOrDefaultAsync(p => p.LastName == fullName);
-        return paidi!;
+        var child = await query.FirstOrDefaultAsync(p => p.LastName == fullName);
+        return child!;
     }
 
-    public async Task<IEnumerable<Paidi>> GetPaidiaByNameFromDb(string name, PaidiQueryParameters queryParameters)
+    public async Task<IEnumerable<Child>> GetChildrenByNameFromDb(string name, ChildQueryParameters queryParameters)
     {
-        if (_dbContext.Paidia == null)
-            return Enumerable.Empty<Paidi>();
+        if (_dbContext.Children == null)
+            return Enumerable.Empty<Child>();
 
-        IQueryable<Paidi> query = _dbContext.Paidia.Include(p => p.Parent).Where(p => p.LastName.Contains(name) || p.FirstName.Contains(name));
+        IQueryable<Child> query = _dbContext.Children.Include(p => p.Parent).Where(p => p.LastName.Contains(name) || p.FirstName.Contains(name));
 
         if (queryParameters.IncludeSkini)
             query = query.Include(p => p.Skini);
@@ -67,31 +67,31 @@ public class PaidiaRepository(AppDbContext dbContext, ILoggerFactory loggerFacto
         return await query.ToListAsync();
     }
 
-    public async Task<IEnumerable<Paidi>> GetPaidiaFromDb(PaidiType? type, PaidiQueryParameters queryParameters)
+    public async Task<IEnumerable<Child>> GetChildrenFromDb(ChildType? type, ChildQueryParameters queryParameters)
     {
-        if (_dbContext.Paidia == null)
+        if (_dbContext.Children == null)
             return null!;
 
-        IQueryable<Paidi> query = _dbContext.Paidia.Include(p => p.Parent);
+        IQueryable<Child> query = _dbContext.Children.Include(p => p.Parent);
         if (queryParameters.IncludeSkini)
             query = query.Include(p => p.Skini);
 
         if (type.HasValue)
-            query = query.Where(p => p.PaidiType == type.Value);
+            query = query.Where(p => p.ChildType == type.Value);
         return await query.ToListAsync();
     }
 
-    public async Task<IEnumerable<Paidi>> GetPaidiaInSkiniFromDb(string skiniName, PaidiQueryParameters queryParameters)
+    public async Task<IEnumerable<Child>> GetChildrenInSkiniFromDb(string HouseName, ChildQueryParameters queryParameters)
     {
         var skini = await _dbContext.Skines
-            .Include(s => s.Paidia)
-            .FirstAsync(s => s.Name == skiniName);
-        return await _dbContext.Paidia.Include(p => p.Parent).Where(p => p.SkiniId == skini.Id).ToListAsync();
+            .Include(s => s.Children)
+            .FirstAsync(s => s.Name == HouseName);
+        return await _dbContext.Children.Include(p => p.Parent).Where(p => p.SkiniId == skini.Id).ToListAsync();
     }
 
-    public async Task<IEnumerable<Paidi>> GetPaidiaInSxoliFromDb(PaidiQueryParameters queryParameters)
+    public async Task<IEnumerable<Child>> GetChildrenInSxoliFromDb(ChildQueryParameters queryParameters)
     {
-        IQueryable<Paidi> query = _dbContext.Paidia.Include(p => p.Parent);
+        IQueryable<Child> query = _dbContext.Children.Include(p => p.Parent);
 
         if (queryParameters.IncludeSkini)
             query = query.Include(p => p.Skini);
@@ -100,9 +100,9 @@ public class PaidiaRepository(AppDbContext dbContext, ILoggerFactory loggerFacto
         return await query.ToListAsync();
     }
 
-    public async Task<IEnumerable<Paidi>> GetPaidiaInKoinotitaNameFromDb(string n, PaidiQueryParameters queryParameters)
+    public async Task<IEnumerable<Child>> GetChildrenInKoinotitaNameFromDb(string n, ChildQueryParameters queryParameters)
     {
-        IQueryable<Paidi> query = _dbContext.Paidia.Include(p => p.Parent);
+        IQueryable<Child> query = _dbContext.Children.Include(p => p.Parent);
         if (queryParameters.IncludeSkini)
             query = query.Include(p => p.Skini);
         query = query.Where(p => p.Skini.Koinotita.Name == n);
@@ -110,29 +110,29 @@ public class PaidiaRepository(AppDbContext dbContext, ILoggerFactory loggerFacto
     }
 
 
-    public async Task<IEnumerable<Paidi>> GetPaidiaInKoinotitaIdFromDb(int id, PaidiQueryParameters queryParameters)
+    public async Task<IEnumerable<Child>> GetChildrenInKoinotitaIdFromDb(int id, ChildQueryParameters queryParameters)
     {
-        IQueryable<Paidi> query = _dbContext.Paidia.Include(p => p.Parent);
+        IQueryable<Child> query = _dbContext.Children.Include(p => p.Parent);
         if (queryParameters.IncludeSkini)
             query = query.Include(p => p.Skini);
         query = query.Where(p => p.Skini.Koinotita.Id == id);
         return await query.ToListAsync();
     }
 
-    public async Task<bool> AddPaidiInSkini(Paidi paidi, string skiniName)
+    public async Task<bool> AddChildInSkini(Child child, string HouseName)
     {
         var isInMemoryDatabase = _dbContext.Database.ProviderName == "Microsoft.EntityFrameworkCore.InMemory";
         using var transaction = isInMemoryDatabase ? null : await _dbContext.Database.BeginTransactionAsync();
 
         try
         {
-            if (paidi is null || _dbContext.Paidia is null)
+            if (child is null || _dbContext.Children is null)
             {
-                _logger.LogWarning("Attempted to add a null paidi or this nullable Id");
+                _logger.LogWarning("Attempted to add a null child or this nullable Id");
                 return false;
             }
 
-            var existingSkini = await _dbContext.Skines.Include(sk => sk.Paidia).FirstOrDefaultAsync(sk => sk.Name.Equals(skiniName));
+            var existingSkini = await _dbContext.Skines.Include(sk => sk.Children).FirstOrDefaultAsync(sk => sk.Name.Equals(HouseName));
             if (existingSkini == null)
             {
                 _logger.LogWarning("Skini with the given Id doesnt exist.");
@@ -140,7 +140,7 @@ public class PaidiaRepository(AppDbContext dbContext, ILoggerFactory loggerFacto
             }
 
 
-            if (paidi.PaidiType == PaidiType.Kataskinotis && (existingSkini.OmadarxisId == null || existingSkini.OmadarxisId < 0))
+            if (child.ChildType == ChildType.Kataskinotis && (existingSkini.OmadarxisId == null || existingSkini.OmadarxisId < 0))
             {
                 _logger.LogWarning("Skini has no Omadarxis");
                 return false;
@@ -148,19 +148,19 @@ public class PaidiaRepository(AppDbContext dbContext, ILoggerFactory loggerFacto
 
             if (existingSkini.Sex is null)
             {
-                existingSkini.Sex = paidi.Sex;
+                existingSkini.Sex = child.Sex;
             }
 
-            else if (existingSkini.Sex != paidi.Sex)
+            else if (existingSkini.Sex != child.Sex)
             {
                 _logger.LogWarning("Skini has different sex");
                 return false;
             }
 
-            paidi.SkiniId = existingSkini.Id;
-            await UseExistingParentIfAny(paidi);
+            child.SkiniId = existingSkini.Id;
+            await UseExistingParentIfAny(child);
 
-            await _dbContext!.Paidia!.AddAsync(paidi);
+            await _dbContext!.Children!.AddAsync(child);
             await _dbContext.SaveChangesAsync();
 
             if (transaction != null)
@@ -170,7 +170,7 @@ public class PaidiaRepository(AppDbContext dbContext, ILoggerFactory loggerFacto
         }
         catch (Exception ex)
         {
-            _logger.LogError("Attempted to add Paidi, exception: " + ex.Message);
+            _logger.LogError("Attempted to add Child, exception: " + ex.Message);
             LogFileWriter.WriteToLog($"{ex.Message}, {ex.InnerException}", System.Reflection.MethodBase.GetCurrentMethod()!.Name, ErrorType.DbError);
 
             if (transaction != null)
@@ -180,36 +180,36 @@ public class PaidiaRepository(AppDbContext dbContext, ILoggerFactory loggerFacto
         }
     }
 
-    public async Task<bool> UpdatePaidiInDb(int id, Paidi paidi)
+    public async Task<bool> UpdateChildInDb(int id, Child child)
     {
         var isInMemoryDatabase = _dbContext.Database.ProviderName == "Microsoft.EntityFrameworkCore.InMemory";
         using var transaction = isInMemoryDatabase ? null : await _dbContext.Database.BeginTransactionAsync();
 
         try
         {
-            if (!await _dbContext.Paidia.AnyAsync(p => p.Id == id))
+            if (!await _dbContext.Children.AnyAsync(p => p.Id == id))
                 return false;
 
-            var oldSkiniId = await _dbContext.Paidia.Where(p => p.Id == id).Select(p => (int?)p.SkiniId).FirstOrDefaultAsync();
+            var oldSkiniId = await _dbContext.Children.Where(p => p.Id == id).Select(p => (int?)p.SkiniId).FirstOrDefaultAsync();
             if (oldSkiniId == null)
             {
                 _logger.LogWarning("Skini with the given Id doesnt exist.");
                 return false;
             }
 
-            if (oldSkiniId != paidi.SkiniId && !await _dbContext.Paidia.AnyAsync(p => p.SkiniId == oldSkiniId))
+            if (oldSkiniId != child.SkiniId && !await _dbContext.Children.AnyAsync(p => p.SkiniId == oldSkiniId))
             {
                 var oldSkini = await _dbContext.Skines.FindAsync(oldSkiniId);
-                if (oldSkini?.Paidia.Count == 0)
+                if (oldSkini?.Children.Count == 0)
                 {
                     oldSkini.Sex = null;
                     await _dbContext.SaveChangesAsync();
                 }
             }
 
-            paidi.Id = id;
-            await UseExistingParentIfAny(paidi);
-            _dbContext.Paidia.Update(paidi);
+            child.Id = id;
+            await UseExistingParentIfAny(child);
+            _dbContext.Children.Update(child);
             await _dbContext.SaveChangesAsync();
             if (transaction != null)
                 await transaction.CommitAsync();
@@ -218,7 +218,7 @@ public class PaidiaRepository(AppDbContext dbContext, ILoggerFactory loggerFacto
         }
         catch (Exception ex)
         {
-            _logger.LogError("Attempted to UpdatePaidiInDb, exception: " + ex.Message);
+            _logger.LogError("Attempted to UpdateChildInDb, exception: " + ex.Message);
             LogFileWriter.WriteToLog($"{ex.Message}, {ex.InnerException}", System.Reflection.MethodBase.GetCurrentMethod()!.Name, ErrorType.DbError);
 
             if (transaction != null)
@@ -228,17 +228,17 @@ public class PaidiaRepository(AppDbContext dbContext, ILoggerFactory loggerFacto
         }
     }
 
-    private async Task UseExistingParentIfAny(Paidi paidi)
+    private async Task UseExistingParentIfAny(Child child)
     {
-        var phone = paidi.Parent?.Phone;
+        var phone = child.Parent?.Phone;
         if (string.IsNullOrWhiteSpace(phone))
             return;
 
         var existingParent = await _dbContext.Parents.FirstOrDefaultAsync(p => p.Phone == phone);
         if (existingParent is not null)
         {
-            paidi.Parent = existingParent;
-            paidi.ParentId = existingParent.Id;
+            child.Parent = existingParent;
+            child.ParentId = existingParent.Id;
         }
     }
 
@@ -280,12 +280,12 @@ public class PaidiaRepository(AppDbContext dbContext, ILoggerFactory loggerFacto
         }
     }
 
-    public async Task<bool> DeletePaidiInDb(int id)
+    public async Task<bool> DeleteChildInDb(int id)
     {
         var isInMemoryDatabase = _dbContext.Database.ProviderName == "Microsoft.EntityFrameworkCore.InMemory";
         using var transaction = isInMemoryDatabase ? null : await _dbContext.Database.BeginTransactionAsync();
 
-        if (_dbContext.Paidia == null)
+        if (_dbContext.Children == null)
             return false;
 
         try
@@ -293,11 +293,11 @@ public class PaidiaRepository(AppDbContext dbContext, ILoggerFactory loggerFacto
             if (id <= 0)
                 return false;
 
-            var existingPaidi = await _dbContext.Paidia.FindAsync(id);
+            var existingChild = await _dbContext.Children.FindAsync(id);
 
-            if (existingPaidi != null)
+            if (existingChild != null)
             {
-                _dbContext.Paidia.Remove(existingPaidi);
+                _dbContext.Children.Remove(existingChild);
                 await _dbContext.SaveChangesAsync();
                 if (transaction != null)
                 {
@@ -310,7 +310,7 @@ public class PaidiaRepository(AppDbContext dbContext, ILoggerFactory loggerFacto
         }
         catch (Exception ex)
         {
-            _logger.LogError("Attempted to DeletePaidiInDb, exception: " + ex.Message);
+            _logger.LogError("Attempted to DeleteChildInDb, exception: " + ex.Message);
             LogFileWriter.WriteToLog($"{ex.Message}, {ex.InnerException}", System.Reflection.MethodBase.GetCurrentMethod()!.Name, ErrorType.DbError);
             if (transaction != null)
             {
@@ -320,8 +320,8 @@ public class PaidiaRepository(AppDbContext dbContext, ILoggerFactory loggerFacto
         }
     }
 
-    public async Task<Skini> GetPaidiSkiniByNameFromDb(string skiniName)
+    public async Task<Skini> GetChildSkiniByNameFromDb(string HouseName)
     {
-        return await _dbContext.Skines.FirstOrDefaultAsync(s => s.Name == skiniName) ?? null!;
+        return await _dbContext.Skines.FirstOrDefaultAsync(s => s.Name == HouseName) ?? null!;
     }
 }

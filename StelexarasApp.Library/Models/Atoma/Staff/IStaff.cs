@@ -2,11 +2,11 @@
 
 namespace StelexarasApp.Library.Models.Atoma.Staff;
 
-public interface IStelexos : IPerson
+public interface IStaff : IPerson
 {
     string Tel { get; set; }
     Thesi Thesi { get; set; }
-    string XwrosName { get; set; }
+    string PlaceName { get; set; }
 }
 
 public enum Thesi

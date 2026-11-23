@@ -5,49 +5,49 @@ namespace StelexarasApp.Mobile.Views.TeamsViews;
 public partial class SkiniInfoPage : ContentPage
 {
     private readonly SkiniViewModel _skiniViewModel;
-    private readonly IPaidiaService _paidiaService;
+    private readonly IChildrenService _childrenService;
 
-    public SkiniInfoPage(SkiniResponse skini, IPaidiaService paidiaService, IMapper mapper)
+    public SkiniInfoPage(SkiniResponse skini, IChildrenService childrenService, IMapper mapper)
     {
         InitializeComponent();
 
-        _skiniViewModel = new SkiniViewModel(skini, paidiaService, mapper);
+        _skiniViewModel = new SkiniViewModel(skini, childrenService, mapper);
         BindingContext = _skiniViewModel;
-        _paidiaService = paidiaService;
+        _childrenService = childrenService;
     }
 
-    private async void PaidiButton_Clicked(object sender, EventArgs e)
+    private async void ChildButton_Clicked(object sender, EventArgs e)
     {
         var button = sender as Button;
 
-        if (button?.CommandParameter is PaidiResponse paidi)
+        if (button?.CommandParameter is ChildResponse child)
         {
-            var paidiPage = new PaidiInfoPage(_paidiaService, paidi);
-            await Navigation.PushModalAsync(paidiPage);
+            var childPage = new ChildInfoPage(_childrenService, child);
+            await Navigation.PushModalAsync(childPage);
         }
     }
 
-    private async void OnAddPaidiClicked(object sender, EventArgs e)
+    private async void OnAddChildClicked(object sender, EventArgs e)
     {
         var fullName = await GetValidFullName();
         if (fullName == null)
             return;
 
         var age = await GetValidAge();
-        var skiniName = await GetValidSkiniName();
+        var HouseName = await GetValidHouseName();
 
-        var paidiDto = new CreatePaidiRequest
+        var childDto = new CreateChildRequest
         {
             FirstName = fullName,
             LastName = fullName,
             Sex =Sex.Female,
             Age = age,
-            SkiniName = skiniName,
-            SeAdeia = false,
-            PaidiType = PaidiType.Kataskinotis
+            HouseName = HouseName,
+            IsOnLeave = false,
+            ChildType = ChildType.Kataskinotis
         };
 
-        if (await _skiniViewModel.AddPaidiAsync(paidiDto))
+        if (await _skiniViewModel.AddChildAsync(childDto))
             await DisplayAlert("ΠΡΟΣΘΗΚΗ", "Δημιουργηθηκε επιτυχώς νέο παιδί!", "OK");
     }
 
@@ -55,16 +55,16 @@ public partial class SkiniInfoPage : ContentPage
     {
         while (true)
         {
-            string paidiSirName = await DisplayPromptAsync("Νέο παιδί", "Γράψτε επιθετο:", "OK", "Άκυρο", "επιθετο", maxLength: 50, keyboard: Keyboard.Text);
-            string paidiFirstName = await DisplayPromptAsync("Νέο παιδί", "Γράψτε όνομα:", "OK", "Άκυρο", "Ονομα", maxLength: 50, keyboard: Keyboard.Text);
+            string childSirName = await DisplayPromptAsync("Νέο παιδί", "Γράψτε επιθετο:", "OK", "Άκυρο", "επιθετο", maxLength: 50, keyboard: Keyboard.Text);
+            string childFirstName = await DisplayPromptAsync("Νέο παιδί", "Γράψτε όνομα:", "OK", "Άκυρο", "Ονομα", maxLength: 50, keyboard: Keyboard.Text);
 
-            if (string.IsNullOrEmpty(paidiSirName) || string.IsNullOrEmpty(paidiFirstName))
+            if (string.IsNullOrEmpty(childSirName) || string.IsNullOrEmpty(childFirstName))
                 return null;
-            var paidiFullName = paidiFirstName + " " + paidiSirName;
+            var childFullName = childFirstName + " " + childSirName;
 
-            var parts = paidiFullName.Trim().Split(' ');
+            var parts = childFullName.Trim().Split(' ');
             if (parts.Length >= 2)
-                return paidiFullName;
+                return childFullName;
             else
                 await DisplayAlert("Σφάλμα!", "Λάθος Στοιχεία ονοματεπωνυμου παιδιου!", "OK");
         }
@@ -74,24 +74,24 @@ public partial class SkiniInfoPage : ContentPage
     {
         while (true)
         {
-            string paidiAge = await DisplayPromptAsync("Νέο παιδί", "Γράψτε ηλικία παιδιού:", "OK", "Άκυρο", maxLength: 2, keyboard: Keyboard.Numeric);
-            if (int.TryParse(paidiAge, out int age) && age >= 6 && age <= 15)
+            string childAge = await DisplayPromptAsync("Νέο παιδί", "Γράψτε ηλικία παιδιού:", "OK", "Άκυρο", maxLength: 2, keyboard: Keyboard.Numeric);
+            if (int.TryParse(childAge, out int age) && age >= 6 && age <= 15)
                 return age;
             else
                 await DisplayAlert("Σφάλμα!", "Λάθος Στοιχεία ηλικίας παιδιου!", "OK");
         }
     }
 
-    private async Task<string> GetValidSkiniName()
+    private async Task<string> GetValidHouseName()
     {
         while (true)
         {
-            string paidiSkiniName = await DisplayPromptAsync("Νέο παιδί", "Γράψτε όνομα σκηνής:", "OK", "Άκυρο", "Σκηνή", maxLength: 50, keyboard: Keyboard.Text);
+            string childHouseName = await DisplayPromptAsync("Νέο παιδί", "Γράψτε όνομα σκηνής:", "OK", "Άκυρο", "Σκηνή", maxLength: 50, keyboard: Keyboard.Text);
 
-            if (string.IsNullOrEmpty(paidiSkiniName))
+            if (string.IsNullOrEmpty(childHouseName))
                 await DisplayAlert("Σφάλμα!", "Λάθος Στοιχεία σκηνής παιδιου!", "OK");
             else
-                return paidiSkiniName;
+                return childHouseName;
         }
     }
 }

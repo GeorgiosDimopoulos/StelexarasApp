@@ -16,10 +16,10 @@ public class DataProvider : IDataProvider
     private AppDbContext? _dbContext;
     //private DatabaseType _databaseType;
 
-    public List<IStelexos> AllStaff { get; set; } = default!;
-    public List<IStelexos> Koinotarxes { get; set; } = default!;
-    public List<IStelexos> Omadarxes { get; set; } = default!;
-    public List<IStelexos> Tomearxes { get; set; } = default!;
+    public List<IStaff> AllStaff { get; set; } = default!;
+    public List<IStaff> Koinotarxes { get; set; } = default!;
+    public List<IStaff> Omadarxes { get; set; } = default!;
+    public List<IStaff> Tomearxes { get; set; } = default!;
 
 
     public DataProvider(IConfiguration configuration, AppDbContext dbContext, ILogger<DataProvider> logger) // DatabaseType databaseType
@@ -221,9 +221,9 @@ public class DataProvider : IDataProvider
         if (_dbContext is null)
             return;
 
-        Koinotarxes = _dbContext.Koinotarxes.Cast<IStelexos>().ToList();
-        Omadarxes = _dbContext.Omadarxes.Cast<IStelexos>().ToList();
-        Tomearxes = _dbContext.Tomearxes.Cast<IStelexos>().ToList();
+        Koinotarxes = _dbContext.Koinotarxes.Cast<IStaff>().ToList();
+        Omadarxes = _dbContext.Omadarxes.Cast<IStaff>().ToList();
+        Tomearxes = _dbContext.Tomearxes.Cast<IStaff>().ToList();
 
         if (Koinotarxes != null && Omadarxes != null && Tomearxes != null && Koinotarxes.Any() && Omadarxes.Any() && Tomearxes.Any())
         {
@@ -232,7 +232,7 @@ public class DataProvider : IDataProvider
             Console.WriteLine("\nAll staff combined:");
             foreach (var person in AllStaff)
             {
-                Console.WriteLine(person.LastName + " " + person.FirstName + " - " + person.Thesi + " - " + person.XwrosName);
+                Console.WriteLine(person.LastName + " " + person.FirstName + " - " + person.Thesi + " - " + person.PlaceName);
             }
         }
     }

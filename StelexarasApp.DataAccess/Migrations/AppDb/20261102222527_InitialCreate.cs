@@ -23,7 +23,7 @@ namespace StelexarasApp.DataAccess.Migrations.AppDb
                     Sex = table.Column<int>(type: "int", nullable: false),
                     Tel = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
                     Thesi = table.Column<int>(type: "int", nullable: false),
-                    XwrosName = table.Column<string>(type: "nvarchar(max)", nullable: false)
+                    PlaceName = table.Column<string>(type: "nvarchar(max)", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -56,7 +56,7 @@ namespace StelexarasApp.DataAccess.Migrations.AppDb
                     Sex = table.Column<int>(type: "int", nullable: false),
                     Tel = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
                     Thesi = table.Column<int>(type: "int", nullable: false),
-                    XwrosName = table.Column<string>(type: "nvarchar(max)", nullable: false)
+                    PlaceName = table.Column<string>(type: "nvarchar(max)", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -75,7 +75,7 @@ namespace StelexarasApp.DataAccess.Migrations.AppDb
                     Sex = table.Column<int>(type: "int", nullable: false),
                     Tel = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
                     Thesi = table.Column<int>(type: "int", nullable: false),
-                    XwrosName = table.Column<string>(type: "nvarchar(max)", nullable: false)
+                    PlaceName = table.Column<string>(type: "nvarchar(max)", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -107,7 +107,7 @@ namespace StelexarasApp.DataAccess.Migrations.AppDb
                     LastName = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Tel = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
                     Thesi = table.Column<int>(type: "int", nullable: false),
-                    XwrosName = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    PlaceName = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Sex = table.Column<int>(type: "int", nullable: false),
                     Age = table.Column<int>(type: "int", nullable: false)
                 },
@@ -146,7 +146,7 @@ namespace StelexarasApp.DataAccess.Migrations.AppDb
                     Thesi = table.Column<int>(type: "int", nullable: false),
                     Sex = table.Column<int>(type: "int", nullable: false),
                     Age = table.Column<int>(type: "int", nullable: false),
-                    XwrosName = table.Column<string>(type: "nvarchar(max)", nullable: false)
+                    PlaceName = table.Column<string>(type: "nvarchar(max)", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -183,7 +183,7 @@ namespace StelexarasApp.DataAccess.Migrations.AppDb
                     FirstName = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Tel = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
                     Thesi = table.Column<int>(type: "int", nullable: false),
-                    XwrosName = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    PlaceName = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Sex = table.Column<int>(type: "int", nullable: false),
                     Age = table.Column<int>(type: "int", nullable: false),
                     TomearxisId = table.Column<int>(type: "int", nullable: true)
@@ -284,9 +284,9 @@ namespace StelexarasApp.DataAccess.Migrations.AppDb
                     LastName = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
                     ParentId = table.Column<int>(type: "int", nullable: false),
                     Age = table.Column<int>(type: "int", nullable: false),
-                    SeAdeia = table.Column<bool>(type: "bit", nullable: false, defaultValue: false),
+                    IsOnLeave = table.Column<bool>(type: "bit", nullable: false, defaultValue: false),
                     Sex = table.Column<int>(type: "int", nullable: false),
-                    PaidiType = table.Column<int>(type: "int", nullable: false),
+                    ChildType = table.Column<int>(type: "int", nullable: false),
                     SkiniId = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>

@@ -104,8 +104,8 @@ public static class MauiProgram
 
         services.AddScoped<StaffPage>();
         services.AddScoped<StelexosInfoPage>();
-        services.AddScoped<PaidiInfoPage>();
-        services.AddScoped<PaidiaPage>();
+        services.AddScoped<ChildInfoPage>();
+        services.AddScoped<ChildrenPage>();
 
         services.AddScoped<IDataProvider, DataProvider>();
     }
@@ -113,7 +113,7 @@ public static class MauiProgram
     private static void RegisterRepositories(IServiceCollection services)
     {
         services.AddScoped<IStaffRepository, StaffRepository>();
-        services.AddScoped<IPaidiaRepository, PaidiaRepository>();
+        services.AddScoped<IChildRepository, ChildRepository>();
         services.AddScoped<ITeamsRepository, TeamsRepository>();
         services.AddScoped<IExpenseRepository, ExpenseRepository>();
         services.AddScoped<IDutyRepository, DutyRepository>();
@@ -122,8 +122,8 @@ public static class MauiProgram
     private static void RegisterModels(IServiceCollection services)
     {
         //services.AddSingleton<DatabaseType>();
-        services.AddTransient<IValidator<StelexosDtoBase>, StelexosValidator>();
-        services.AddTransient<IValidator<PaidiDtoBase>, PaidiValidator>();
+        services.AddTransient<IValidator<StaffDtoBase>, StaffValidator>();
+        services.AddTransient<IValidator<ChildDtoBase>, ChildValidator>();
         services.AddTransient<IValidator<DutyDtoBase>, DutyValidator>();
         services.AddTransient<IValidator<ExpenseDtoBase>, ExpenseValidator>();
     }
@@ -134,14 +134,14 @@ public static class MauiProgram
         services.AddTransient<ExpensesViewModel>();
         services.AddTransient<StaffViewModel>();
         services.AddTransient<DutyViewModel>();
-        services.AddTransient<PaidiInfoViewModel>();
+        services.AddTransient<ChildInfoViewModel>();
         services.AddTransient<StelexosInfoViewModel>();
     }
 
     private static void RegisterServices(IServiceCollection services)
     {
         services.AddScoped<IDutyService, DutyService>();
-        services.AddScoped<IPaidiaService, PaidiaService>();
+        services.AddScoped<IChildrenService, ChildrenService>();
         services.AddScoped<IStaffService, StaffService>();
         services.AddScoped<IExpenseService, ExpenseService>();
         services.AddScoped<ITeamsService, TeamsService>();

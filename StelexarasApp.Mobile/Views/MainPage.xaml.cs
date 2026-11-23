@@ -7,7 +7,7 @@ public partial class MainPage : ContentPage
 {
     private readonly IExpenseService _expenseService;
     private readonly IStaffService _staffService;
-    private readonly IPaidiaService _paidiaService;
+    private readonly IChildrenService _childrenService;
     private readonly IDutyService _dutiesService;
     private readonly ITeamsService _teamsService;
     private readonly SignalrService _signalRService;
@@ -18,7 +18,7 @@ public partial class MainPage : ContentPage
     public MainPage(
         IDutyService dutyService,
         IStaffService staffService,
-        IPaidiaService paidiaService,
+        IChildrenService childrenService,
         ITeamsService teamsService,
         IExpenseService expenseService,
         SignalrService signalRService,
@@ -27,7 +27,7 @@ public partial class MainPage : ContentPage
     {
         InitializeComponent();
 
-        _paidiaService = paidiaService;
+        _childrenService = childrenService;
         _staffService = staffService;
         _dutiesService = dutyService;
         _teamsService = teamsService;
@@ -90,7 +90,7 @@ public partial class MainPage : ContentPage
     }
 
     private async void OnExpensesButtonClicked(object sender, EventArgs e) => await Navigation.PushAsync(new ExpensesPage(_expenseService));
-    private async void OnTeamsPageButtonClicked(object sender, EventArgs e) => await Navigation.PushAsync(new GeneralTeamsPage(_paidiaService, _teamsService, _pageFactory));
+    private async void OnTeamsPageButtonClicked(object sender, EventArgs e) => await Navigation.PushAsync(new GeneralTeamsPage(_childrenService, _teamsService, _pageFactory));
 
     private async void OnStaffButtonClicked(object sender, EventArgs e)
     {
@@ -99,5 +99,5 @@ public partial class MainPage : ContentPage
     }
 
     private async void OnDutiesButtonClicked(object sender, EventArgs e) => await Navigation.PushAsync(new DutiesPage(_dutiesService));
-    private async void OnPaidiaButtonClicked(object sender, EventArgs e) => await Navigation.PushAsync(new PaidiaPage(_paidiaService));
+    private async void OnChildrenButtonClicked(object sender, EventArgs e) => await Navigation.PushAsync(new ChildrenPage(_childrenService));
 }

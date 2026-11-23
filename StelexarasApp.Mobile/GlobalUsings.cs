@@ -14,7 +14,7 @@ global using StelexarasApp.Mobile.ViewModels;
 global using StelexarasApp.Mobile.ViewModels.PeopleViewModels;
 global using StelexarasApp.Mobile.ViewModels.TeamsViewModels;
 global using StelexarasApp.Mobile.Views;
-global using StelexarasApp.Mobile.Views.PaidiaViews;
+global using StelexarasApp.Mobile.Views.ChildrenViews;
 global using StelexarasApp.Mobile.Views.StaffViews;
 global using StelexarasApp.Mobile.Views.TeamsViews;
 global using StelexarasApp.Services;

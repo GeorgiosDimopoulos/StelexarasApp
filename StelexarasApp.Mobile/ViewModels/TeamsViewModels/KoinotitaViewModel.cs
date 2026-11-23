@@ -7,14 +7,14 @@ namespace StelexarasApp.Mobile.ViewModels.TeamsViewModels
 {
     public class KoinotitaViewModel : INotifyPropertyChanged
     {
-        private readonly IPaidiaService _paidiaService;
+        private readonly IChildrenService _childrenService;
         private readonly ITeamsService _teamsService;
         public ObservableCollection<string> Skines { get; set; }
         public KoinotitaResponse? Koinotita { get; set; }
 
-        public KoinotitaViewModel(IPaidiaService paidiaService, ITeamsService teamsService)
+        public KoinotitaViewModel(IChildrenService childrenService, ITeamsService teamsService)
         {
-            _paidiaService = paidiaService;
+            _childrenService = childrenService;
             _teamsService = teamsService;
 
             Skines = [];
@@ -22,33 +22,33 @@ namespace StelexarasApp.Mobile.ViewModels.TeamsViewModels
             LoadSkinesKoinotitas();
         }
 
-        public async Task<bool> AddPaidiAsync(string fullName, string skiniName, int age, Sex sex, PaidiType paidiType)
+        public async Task<bool> AddChildAsync(string fullName, string HouseName, int age, Sex sex, ChildType ChildType)
         {
-            if (string.IsNullOrEmpty(fullName) || string.IsNullOrEmpty(skiniName))
+            if (string.IsNullOrEmpty(fullName) || string.IsNullOrEmpty(HouseName))
             {
                 return false;
             }
 
-            var paidi = new CreatePaidiRequest
+            var child = new CreateChildRequest
             {
-                SkiniName = skiniName,
+                HouseName = HouseName,
                 Age = age,
-                SeAdeia = false,
+                IsOnLeave = false,
                 Sex = sex,
                 FirstName = fullName?.Split(' ').FirstOrDefault() ?? string.Empty,
                 LastName = fullName?.Split(' ').LastOrDefault() ?? string.Empty,
                 ParentTel = string.Empty
             };
 
-            paidi.LastName = fullName?.Split(' ').LastOrDefault() ?? string.Empty;
-            paidi.FirstName = fullName?.Substring(0, fullName.Length - paidi.LastName.Length).Trim() ?? string.Empty;
+            child.LastName = fullName?.Split(' ').LastOrDefault() ?? string.Empty;
+            child.FirstName = fullName?.Substring(0, fullName.Length - child.LastName.Length).Trim() ?? string.Empty;
 
-            if (paidiType == PaidiType.Ekpaideuomenos)
+            if (ChildType == ChildType.Ekpaideuomenos)
             {
-                paidi.PaidiType = PaidiType.Ekpaideuomenos;
+                child.ChildType = ChildType.Ekpaideuomenos;
             }
 
-            var result = await _paidiaService.CreatePaidiInService(paidi);
+            var result = await _childrenService.CreateChildInService(child);
 
             if (result.IsSuccess)
             {
@@ -59,12 +59,12 @@ namespace StelexarasApp.Mobile.ViewModels.TeamsViewModels
             return false;
         }
 
-        public async Task<bool> DeletePaidiAsync(string paidiId)
+        public async Task<bool> DeleteChildAsync(string childId)
         {
-            if (paidiId == null)
+            if (childId == null)
                 return false;
 
-            var result = await _paidiaService.DeletePaidiInService(int.Parse(paidiId));
+            var result = await _childrenService.DeleteChildInService(int.Parse(childId));
             if (result.IsSuccess)
             {
                 OnPropertyChanged(nameof(Skines));

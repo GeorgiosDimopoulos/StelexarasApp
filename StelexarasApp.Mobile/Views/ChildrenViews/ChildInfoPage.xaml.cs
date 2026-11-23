@@ -1,73 +1,73 @@
-﻿namespace StelexarasApp.Mobile.Views.PaidiaViews
+﻿namespace StelexarasApp.Mobile.Views.ChildrenViews
 {
-    public partial class PaidiInfoPage : ContentPage
+    public partial class ChildInfoPage : ContentPage
     {
-        private PaidiInfoViewModel? _paidiviewModel;
+        private ChildInfoViewModel? _childviewModel;
         private bool isSkiniPickerFilled = false;
-        private bool isPaidiAdeiaFieldFilled = false;
-        private PaidiResponse _paidiDto;
+        private bool isChildLeaveFieldFilled = false;
+        private ChildResponse _childDto;
         private SkiniDtoBase _skini;
-        private bool isPaidiNameFilled = false;
-        private bool isPaidiAgeFilled = false;
+        private bool isChildNameFilled = false;
+        private bool isChildAgeFilled = false;
 
-        public PaidiInfoPage(IPaidiaService peopleService, PaidiResponse paidi)
+        public ChildInfoPage(IChildrenService peopleService, ChildResponse child)
         {
             InitializeComponent();
-            _paidiDto = paidi;
-            _paidiviewModel = new PaidiInfoViewModel(_paidiDto, peopleService, _paidiDto.SkiniName ?? string.Empty);
+            _childDto = child;
+            _childviewModel = new ChildInfoViewModel(_childDto, peopleService, _childDto.HouseName ?? string.Empty);
             _skini = new SkiniDtoBase();
-            BindingContext = _paidiviewModel;
+            BindingContext = _childviewModel;
         }
 
         private async void OnDeleteClicked(object sender, EventArgs e)
         {
-            if (_paidiviewModel is null)
+            if (_childviewModel is null)
             {
                 return;
             }
 
-            await _paidiviewModel.DeletePaidiAsync(_paidiDto.Id);
+            await _childviewModel.DeleteChildAsync(_childDto.Id);
             await Navigation.PopAsync();
         }
 
-        private void OnPaidiNameEntryFocused(object sender, FocusEventArgs e)
+        private void OnChildNameEntryFocused(object sender, FocusEventArgs e)
         {
             SkiniPicker.IsVisible = true;
             SkiniPicker.Focus();
         }
 
-        private void OnPaidiNameEntryUnfocused(object sender, FocusEventArgs e)
+        private void OnChildNameEntryUnfocused(object sender, FocusEventArgs e)
         {
-            if (string.IsNullOrEmpty(PaidiName.Text))
+            if (string.IsNullOrEmpty(ChildName.Text))
             {
-                isPaidiNameFilled = false;
+                isChildNameFilled = false;
                 SkiniPicker.IsEnabled = false;
                 SaveButton.IsEnabled = false;
             }
             else
             {
-                _paidiDto.Age = int.Parse(PaidiAge.Text);
-                isPaidiNameFilled = true;
+                _childDto.Age = int.Parse(ChildAge.Text);
+                isChildNameFilled = true;
             }
         }
 
         private void OnSkiniEntryFocused(object sender, FocusEventArgs e)
         {
-            isPaidiNameFilled = true;
+            isChildNameFilled = true;
             SkiniPicker.IsEnabled = true;
             SaveButton.IsEnabled = true;
         }
 
         private void OnAdeiaEntryFocused(object sender, FocusEventArgs e)
         {
-            isPaidiAdeiaFieldFilled = true;
+            isChildLeaveFieldFilled = true;
             SaveButton.IsEnabled = true;
         }
 
         private void OnAgeEntryFocused(object sender, FocusEventArgs e)
         {
-            isPaidiAgeFilled = true;
-            var age = int.Parse(PaidiAge.Text);
+            isChildAgeFilled = true;
+            var age = int.Parse(ChildAge.Text);
             SaveButton.IsEnabled = true;
         }
 
@@ -89,13 +89,13 @@
         // ToDo: should be removed!
         //private async void OnSaveClicked(object sender, EventArgs e)
         //{
-        //    if (isPaidiNameFilled || isPaidiAdeiaFieldFilled || isPaidiAgeFilled && _skini is not null)
+        //    if (isChildNameFilled || isChildLeaveFieldFilled || isChildAgeFilled && _skini is not null)
         //    {
-        //        _paidiDto.FullName = PaidiName.Text;
-        //        _paidiDto.Age = int.Parse(PaidiAge.Text);
-        //        _paidiDto.SkiniName = _skini.Name;
+        //        _childDto.FullName = ChildName.Text;
+        //        _childDto.Age = int.Parse(ChildAge.Text);
+        //        _childDto.HouseName = _skini.Name;
 
-        //        if (await _paidiviewModel.UpdatePaidiAsync(_paidiDto, _skini))
+        //        if (await _childviewModel.UpdateChildAsync(_childDto, _skini))
         //        {
         //            SaveButton.IsEnabled = false;
         //        }

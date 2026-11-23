@@ -43,10 +43,10 @@ class Program
 
     private static async Task HandlePersonCreation(int choice, ServiceProvider serviceProvider)
     {
-        var _paidiService = serviceProvider.GetService<IPaidiaService>();
+        var _childService = serviceProvider.GetService<IChildrenService>();
         var _stelexiService = serviceProvider.GetService<IStaffService>();
 
-        if (_paidiService == null || _stelexiService == null)
+        if (_childService == null || _stelexiService == null)
         {
             Console.WriteLine("Required services are not available.");
             return;
@@ -55,10 +55,10 @@ class Program
         switch (choice)
         {
             case 1:
-                await CreatePaidi(_paidiService, 0);
+                await CreateChild(_childService, 0);
                 break;
             case 2:
-                await CreatePaidi(_paidiService, 1);
+                await CreateChild(_childService, 1);
                 break;
             case 3:
                 var newOmadarxis = new CreateStelexosRequest()
@@ -68,7 +68,7 @@ class Program
                     Thesi = Thesi.Omadarxis,
                     Sex = GetPersonSex(),
                     Tel = "123456789",
-                    XwrosName = "Test Xwros",
+                    PlaceName = "Test Xwros",
                 };
                 var res = await _stelexiService.CreateStelexos(newOmadarxis);
                 if (res.IsSuccess)
@@ -87,7 +87,7 @@ class Program
                     Sex = GetPersonSex(),
                     Thesi = Thesi.Koinotarxis,
                     Tel = "123456789",
-                    XwrosName = "Test Xwros",
+                    PlaceName = "Test Xwros",
                 };
                 var rest = await _stelexiService.CreateStelexos(newKoinotarxis);
                 if (rest.IsSuccess)
@@ -106,7 +106,7 @@ class Program
                     Sex = GetPersonSex(),
                     Tel = "123456789",
                     Thesi = Thesi.Tomearxis,
-                    XwrosName = "Test Xwros",
+                    PlaceName = "Test Xwros",
                 };
                 var resTomearxis = await _stelexiService.CreateStelexos(newTomearxis);
                 if (resTomearxis.IsSuccess)
@@ -124,7 +124,7 @@ class Program
                     LastName = GetPersonName(),
                     Sex = GetPersonSex(),
                     Tel = "123456789",
-                    XwrosName = "Test Xwros",
+                    PlaceName = "Test Xwros",
                 };
                 var resEkpaideutis = await _stelexiService.CreateStelexos(newEkpaideutis);
                 if (resEkpaideutis.IsSuccess)
@@ -141,34 +141,34 @@ class Program
         }
     }
 
-    private static async Task CreatePaidi(IPaidiaService paidiService, int typeOfPaidi)
+    private static async Task CreateChild(IChildrenService childService, int typeOfChild)
     {
-        var newPaidi = CreatePaidiFromUserInput(typeOfPaidi);
-        var createKataskinotisRequest = new CreatePaidiRequest()
+        var newChild = CreateChildFromUserInput(typeOfChild);
+        var createKataskinotisRequest = new CreateChildRequest()
         {
-            Age = newPaidi.Age,
-            FirstName = newPaidi.FirstName,
-            LastName = newPaidi.LastName,
-            PaidiType = newPaidi.PaidiType,
-            SeAdeia = false,
+            Age = newChild.Age,
+            FirstName = newChild.FirstName,
+            LastName = newChild.LastName,
+            ChildType = newChild.ChildType,
+            IsOnLeave = false,
             Sex = Sex.Male,
-            SkiniName = newPaidi.SkiniName
+            HouseName = newChild.HouseName
         };
 
-        var resPaidi = await paidiService.CreatePaidiInService(createKataskinotisRequest);
-        if (resPaidi.IsSuccess)
+        var resChild = await childService.CreateChildInService(createKataskinotisRequest);
+        if (resChild.IsSuccess)
         {
-            await connection.InvokeAsync("SendMessage", "ConsoleApp", $"New Paidi created: {newPaidi.LastName}");
-            Console.WriteLine("Paidi created");
+            await connection.InvokeAsync("SendMessage", "ConsoleApp", $"New Child created: {newChild.LastName}");
+            Console.WriteLine("Child created");
         }
         else
-            Console.WriteLine("Failed to create Paidi.");
+            Console.WriteLine("Failed to create Child.");
     }
 
     private static int GetPersonTypeChoice()
     {
         Console.WriteLine("What type of person do you want to create?");
-        Console.WriteLine("1 for Paidi");
+        Console.WriteLine("1 for Child");
         Console.WriteLine("2 for Ekpaideuomenos");
         Console.WriteLine("3 for Omadarxis");
         Console.WriteLine("4 for Koinotarxis");
@@ -206,15 +206,15 @@ class Program
         //.AddAutoMapper(typeof(Program))
         .AddAutoMapper(cfg => cfg.AddProfile<ExpenseMappingProfile>())
         .AddTransient<IValidator<DutyDtoBase>, DutyValidator>()
-        .AddTransient<IValidator<StelexosDtoBase>, StelexosValidator>()
-        .AddTransient<IValidator<PaidiDtoBase>, PaidiValidator>()
-        .AddScoped<IPaidiaService, PaidiaService>()
+        .AddTransient<IValidator<StaffDtoBase>, StaffValidator>()
+        .AddTransient<IValidator<ChildDtoBase>, ChildValidator>()
+        .AddScoped<IChildrenService, ChildrenService>()
         .AddScoped<IDutyService, DutyService>()
         .AddScoped<IExpenseService, ExpenseService>()
         .AddScoped<ITeamsService, TeamsService>()
         .AddTransient<IStaffService, StaffService>()
         .AddScoped<IStaffRepository, StaffRepository>()
-        .AddScoped<IPaidiaRepository, PaidiaRepository>()
+        .AddScoped<IChildRepository, ChildRepository>()
         .AddSingleton<LogFileWriter>()
         .BuildServiceProvider();
 
@@ -241,12 +241,12 @@ class Program
         };
     }
 
-    private static PaidiDtoBase CreatePaidiFromUserInput(int typeOfPaidi) => new()
+    private static ChildDtoBase CreateChildFromUserInput(int typeOfChild) => new()
     {
         LastName = GetPersonName(),
         Age = GetPersonAge(),
-        PaidiType = (PaidiType)(typeOfPaidi - 1),
-        SeAdeia = false,
+        ChildType = (ChildType)(typeOfChild - 1),
+        IsOnLeave = false,
         Sex = GetPersonSex()
     };
 

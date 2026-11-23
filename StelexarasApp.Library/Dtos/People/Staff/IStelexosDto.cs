@@ -6,7 +6,7 @@ public interface IStelexosDto
     string FirstName { get; set; }
     int Age { get; set; }
     Sex Sex { get; set; }
-    string XwrosName { get; set; }
+    string PlaceName { get; set; }
     string? Tel { get; set; }
     Thesi Thesi { get; set; }
 }

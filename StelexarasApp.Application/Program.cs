@@ -19,10 +19,10 @@ if (string.IsNullOrEmpty(apiBaseUrl))
 builder.Services.AddRefitClient<IXwroiApi>()
                 .ConfigureHttpClient(c => c.BaseAddress = new Uri(apiBaseUrl))
                 .AddHttpMessageHandler<AuthHeaderHandler>();
-builder.Services.AddRefitClient<IPaidiaApi>()
+builder.Services.AddRefitClient<IChildrenApi>()
                 .ConfigureHttpClient(c => c.BaseAddress = new Uri(apiBaseUrl))
                 .AddHttpMessageHandler<AuthHeaderHandler>();
-builder.Services.AddRefitClient<IStelexiApi>()
+builder.Services.AddRefitClient<IStaffApi>()
                 .ConfigureHttpClient(c => c.BaseAddress = new Uri(apiBaseUrl))
                 .AddHttpMessageHandler<AuthHeaderHandler>();
 builder.Services.AddRefitClient<IParentsApi>()

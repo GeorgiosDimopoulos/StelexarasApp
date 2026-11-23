@@ -22,7 +22,7 @@ namespace StelexarasApp.DataAccess.Migrations.AppDb
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("StelexarasApp.Library.Models.Atoma.Children.Paidi", b =>
+            modelBuilder.Entity("StelexarasApp.Library.Models.Atoma.Children.Child", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -43,13 +43,13 @@ namespace StelexarasApp.DataAccess.Migrations.AppDb
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
 
-                    b.Property<int>("PaidiType")
+                    b.Property<int>("ChildType")
                         .HasColumnType("int");
 
                     b.Property<int>("ParentId")
                         .HasColumnType("int");
 
-                    b.Property<bool>("SeAdeia")
+                    b.Property<bool>("IsOnLeave")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("bit")
                         .HasDefaultValue(false);
@@ -140,7 +140,7 @@ namespace StelexarasApp.DataAccess.Migrations.AppDb
                     b.Property<int>("Thesi")
                         .HasColumnType("int");
 
-                    b.Property<string>("XwrosName")
+                    b.Property<string>("PlaceName")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
@@ -182,7 +182,7 @@ namespace StelexarasApp.DataAccess.Migrations.AppDb
                     b.Property<int>("Thesi")
                         .HasColumnType("int");
 
-                    b.Property<string>("XwrosName")
+                    b.Property<string>("PlaceName")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
@@ -221,7 +221,7 @@ namespace StelexarasApp.DataAccess.Migrations.AppDb
                     b.Property<int>("Thesi")
                         .HasColumnType("int");
 
-                    b.Property<string>("XwrosName")
+                    b.Property<string>("PlaceName")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
@@ -269,7 +269,7 @@ namespace StelexarasApp.DataAccess.Migrations.AppDb
                     b.Property<int?>("TomearxisId")
                         .HasColumnType("int");
 
-                    b.Property<string>("XwrosName")
+                    b.Property<string>("PlaceName")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
@@ -313,7 +313,7 @@ namespace StelexarasApp.DataAccess.Migrations.AppDb
                     b.Property<int>("Thesi")
                         .HasColumnType("int");
 
-                    b.Property<string>("XwrosName")
+                    b.Property<string>("PlaceName")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
@@ -355,7 +355,7 @@ namespace StelexarasApp.DataAccess.Migrations.AppDb
                     b.Property<int>("Thesi")
                         .HasColumnType("int");
 
-                    b.Property<string>("XwrosName")
+                    b.Property<string>("PlaceName")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
@@ -535,16 +535,16 @@ namespace StelexarasApp.DataAccess.Migrations.AppDb
                     b.ToTable("Expenses");
                 });
 
-            modelBuilder.Entity("StelexarasApp.Library.Models.Atoma.Children.Paidi", b =>
+            modelBuilder.Entity("StelexarasApp.Library.Models.Atoma.Children.Child", b =>
                 {
                     b.HasOne("StelexarasApp.Library.Models.Atoma.Parent", "Parent")
-                        .WithMany("Paidia")
+                        .WithMany("Children")
                         .HasForeignKey("ParentId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("StelexarasApp.Library.Models.Domi.Skini", "Skini")
-                        .WithMany("Paidia")
+                        .WithMany("Children")
                         .HasForeignKey("SkiniId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -618,7 +618,7 @@ namespace StelexarasApp.DataAccess.Migrations.AppDb
 
             modelBuilder.Entity("StelexarasApp.Library.Models.Atoma.Parent", b =>
                 {
-                    b.Navigation("Paidia");
+                    b.Navigation("Children");
                 });
 
             modelBuilder.Entity("StelexarasApp.Library.Models.Atoma.Staff.Koinotarxis", b =>
@@ -648,7 +648,7 @@ namespace StelexarasApp.DataAccess.Migrations.AppDb
 
             modelBuilder.Entity("StelexarasApp.Library.Models.Domi.Skini", b =>
                 {
-                    b.Navigation("Paidia");
+                    b.Navigation("Children");
                 });
 
             modelBuilder.Entity("StelexarasApp.Library.Models.Domi.Tomeas", b =>

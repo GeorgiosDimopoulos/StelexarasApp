@@ -6,20 +6,20 @@
 
 @inject ISnackbar Snackbar
 @inject NavigationManager Navigation
-@inject IPaidiaApi PaidiaApi
+@inject IChildrenApi ChildrenApi
 @inject IXwroiApi XwroiApi
 @inject IDialogService DialogService
 
 <MudDialog MaxWidth="MaxWidth.Large" Style="width:400px" FullWidth="true">
     <DialogContent>
         <MudForm Spacing="2">
-            <MudTextField @bind-Value="PaidiToEdit.FirstName" Label="Όνομα" />
-            <MudTextField @bind-Value="PaidiToEdit.LastName" Label="Επώνυμο" />
-            <MudNumericField @bind-Value="PaidiToEdit.Age" Label="Ηλικία" />
-            <MudTextField @bind-Value="PaidiToEdit.ParentTel" Label="Τηλέφωνο" />
+            <MudTextField @bind-Value="ChildToEdit.FirstName" Label="Όνομα" />
+            <MudTextField @bind-Value="ChildToEdit.LastName" Label="Επώνυμο" />
+            <MudNumericField @bind-Value="ChildToEdit.Age" Label="Ηλικία" />
+            <MudTextField @bind-Value="ChildToEdit.ParentTel" Label="Τηλέφωνο" />
             <MudAutocomplete T="string"
                              Label="Χώρος"
-                             @bind-Value="PaidiToEdit.SkiniName"
+                             @bind-Value="ChildToEdit.HouseName"
                              MaxItems="null"
                              SearchFunc="SearchXwroi"
                              Clearable="true"
@@ -27,7 +27,7 @@
                              CoerceText="true"
                              CoerceValue="true"
                              Dense="true" />
-            <MudSwitch @bind-Value="PaidiToEdit.SeAdeia" Label="Σε αδεια;" />
+            <MudSwitch @bind-Value="ChildToEdit.IsOnLeave" Label="Σε αδεια;" />
         </MudForm>
     </DialogContent>
     <DialogActions>
@@ -38,25 +38,25 @@
 </MudDialog>
 
 @code {
-    private PaidiResponse PaidiToEdit = new();
+    private ChildResponse ChildToEdit = new();
     private List<string> _xwroiNames = new();
 
-    [Parameter] public PaidiResponse Paidi { get; set; } = default!;
+    [Parameter] public ChildResponse Child { get; set; } = default!;
     [CascadingParameter] IMudDialogInstance Dialog { get; set; } = default!;
 
     protected override async Task OnParametersSetAsync()
     {
-        PaidiToEdit = new PaidiResponse()
+        ChildToEdit = new ChildResponse()
         {
-            Age = Paidi.Age,
-            FirstName = Paidi.FirstName,
-            SeAdeia = Paidi.SeAdeia,
-            SkiniName = Paidi.SkiniName,
-            LastName = Paidi.LastName,
-            Id = Paidi.Id,
-            Sex = Paidi.Sex,
-            PaidiType = Paidi.PaidiType,
-            ParentTel = Paidi.ParentTel
+            Age = Child.Age,
+            FirstName = Child.FirstName,
+            IsOnLeave = Child.IsOnLeave,
+            HouseName = Child.HouseName,
+            LastName = Child.LastName,
+            Id = Child.Id,
+            Sex = Child.Sex,
+            ChildType = Child.ChildType,
+            ParentTel = Child.ParentTel
         };
 
         var skines = await XwroiApi.GetSkinesAsync(new());
@@ -81,7 +81,7 @@
 
         try
         {
-            await PaidiaApi.DeletePaidi(Paidi.Id);
+            await ChildrenApi.DeleteChild(Child.Id);
         }
         catch (Refit.ApiException)
         {
@@ -96,21 +96,21 @@
 
     private async Task Save(MouseEventArgs _)
     {
-        var paidiUpdateRequest = new UpdatePaidiRequest()
+        var childUpdateRequest = new UpdateChildRequest()
         {
-            LastName = PaidiToEdit.LastName,
-            FirstName = PaidiToEdit.FirstName,
-            Age = PaidiToEdit.Age,
-            ParentTel = PaidiToEdit.ParentTel,
-            SeAdeia = PaidiToEdit.SeAdeia,
-            SkiniName = PaidiToEdit.SkiniName,
-            Sex = PaidiToEdit.Sex,
-            PaidiType = PaidiToEdit.PaidiType
+            LastName = ChildToEdit.LastName,
+            FirstName = ChildToEdit.FirstName,
+            Age = ChildToEdit.Age,
+            ParentTel = ChildToEdit.ParentTel,
+            IsOnLeave = ChildToEdit.IsOnLeave,
+            HouseName = ChildToEdit.HouseName,
+            Sex = ChildToEdit.Sex,
+            ChildType = ChildToEdit.ChildType
         };
 
         try
         {
-            await PaidiaApi.UpdatePaidi(Paidi.Id, paidiUpdateRequest);
+            await ChildrenApi.UpdateChild(Child.Id, childUpdateRequest);
         }
         catch (Refit.ApiException)
         {
@@ -119,7 +119,7 @@
         }
 
         Snackbar.Add("Το παιδί ενημερώθηκε επιτυχώς!", Severity.Success);
-        Dialog?.Close(DialogResult.Ok(paidiUpdateRequest));
+        Dialog?.Close(DialogResult.Ok(childUpdateRequest));
         Navigation.NavigateTo("/xwroi");
     }
 

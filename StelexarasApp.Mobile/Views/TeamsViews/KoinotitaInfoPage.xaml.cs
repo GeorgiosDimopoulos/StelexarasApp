@@ -4,21 +4,21 @@ namespace StelexarasApp.Mobile.Views.TeamsViews;
 
 public partial class KoinotitaInfoPage : ContentPage
 {
-    private IPaidiaService _paidiaService;
+    private IChildrenService _childrenService;
     private ITeamsService _teamsService;
     private IPageFactory _pageFactory;
 
     public KoinotitaResponse Koinotita { get; set; }
 
     public KoinotitaInfoPage(ITeamsService teamsService,
-        IPaidiaService paidiaService,
+        IChildrenService childrenService,
         KoinotitaViewModel koinotitaViewModel,
         IPageFactory pageFactory)
     {
         InitializeComponent();
         _teamsService = teamsService;
 
-        _paidiaService = paidiaService;
+        _childrenService = childrenService;
         _pageFactory = pageFactory;
         Koinotita = koinotitaViewModel.Koinotita ?? new KoinotitaResponse();
     }

@@ -6,7 +6,7 @@
 
 @inject IDialogService DialogService
 @inject IJSRuntime JS
-@inject IPaidiaApi PaidiaApi
+@inject IChildrenApi ChildrenApi
 @inject NavigationManager NavigationManager
 
 <MudThemeProvider />
@@ -27,21 +27,34 @@
                     <MudText Typo="Typo.h5" Style="color:darkred;">Κατασκηνώσεις ΤΥΠΕΤ</MudText>
                 </MudButton>
             </div>
-
             <div style="flex:1; display:flex; justify-content:center;position:absolute;left:50%;
                 transform:translateX(-50%);">
-                <MudAutocomplete style="width:400px" T="string"
+                <MudTextField @bind-Value="_assistantQuestion"
+                              Label="Ρώτησε τον βοηθό"
+                              Placeholder="π.χ. Πόσα παιδιά έχουν φύγει απο την αρχή της περιόδου;"
+                              Variant="Variant.Outlined"
+                              Immediate="true" />
+                <MudButton Variant="Variant.Outlined" Color="Color.Primary" OnClick="AskAssistant">
+                    Ρώτησε
+                </MudButton>
+
+                @* <MudAutocomplete style="width:400px" T="string"
                                  Clearable="true"
                                  Label="Αναζήτηση παιδιών:"
                                  Variant="Variant.Outlined"
                                  ShowProgressIndicator="true"
-                                 Value="_selectedPaidiName"
+                                 Value="_selectedChildName"
                                  SearchFunc="SearchGenerally"
-                                 ValueChanged="OnPaidiSelected"
+                                 ValueChanged="OnChildSelected"
                                  ResetValueOnEmptyText="true"
                                  CoerceText="true"
                                  CoerceValue="true"
-                                 Dense="true" />
+                                 Dense="true" /> *@
+                <MudTextField T="string">
+                </MudTextField>
+                <MudButton>
+
+                </MudButton>
             </div>
             <div style="display:flex; align-items:center; gap:12px;margin-left:auto;">
                 <MudMenu Label="Άλλα στελέχη" StartIcon="@Icons.Material.Filled.Person">
@@ -50,7 +63,7 @@
                     <MudMenuItem StartIcon="@Icons.Material.Filled.ChildCare" Href="/omadarxesXwrou">Ομαδάρχες χώρου</MudMenuItem>
                 </MudMenu>
                 <MudMenu Label="Προσθήκη" StartIcon="@Icons.Material.Filled.Add">
-                    <MudMenuItem StartIcon="@Icons.Material.Filled.ChildCare" OnClick="AddPaidi">Προσθήκη παιδιού</MudMenuItem>
+                    <MudMenuItem StartIcon="@Icons.Material.Filled.ChildCare" OnClick="AddChild">Προσθήκη παιδιού</MudMenuItem>
                     <MudMenuItem StartIcon="@Icons.Material.Filled.ChildCare" OnClick="AddStelexos">Προσθήκη στελέχους</MudMenuItem>
                     <MudMenuItem StartIcon="@Icons.Material.Filled.ChildCare" OnClick="AddPlace">Προσθήκη χώρου</MudMenuItem>
                 </MudMenu>
@@ -67,7 +80,9 @@
 </div>
 
 @code {
-    private string? _selectedPaidiName;
+    private string? _selectedChildName;
+    private string? _assistantQuestion;
+    private string? _assistantAnswer;
 
     private async Task<IEnumerable<string>> SearchGenerally(string? value, CancellationToken token)
     {
@@ -76,35 +91,35 @@
             return Enumerable.Empty<string>();
         }
 
-        var paidia = await PaidiaApi.SearchPaidiaByName(value, new());
+        var children = await ChildrenApi.SearchChildrenByName(value, new());
 
-        return paidia.Select(p => $"{p.FirstName} {p.LastName}");
+        return children.Select(p => $"{p.FirstName} {p.LastName}");
     }
 
-    private async Task OnPaidiSelected(string selectedName)
+    private async Task OnChildSelected(string selectedName)
     {
         if (string.IsNullOrWhiteSpace(selectedName))
             return;
 
-        _selectedPaidiName = selectedName;
+        _selectedChildName = selectedName;
 
-        var paidia = await PaidiaApi.SearchPaidiaByName(selectedName, new());
-        var paidi = paidia.FirstOrDefault(p => $"{p.FirstName} {p.LastName}" == selectedName);
+        var children = await ChildrenApi.SearchChildrenByName(selectedName, new());
+        var child = children.FirstOrDefault(p => $"{p.FirstName} {p.LastName}" == selectedName);
 
-        if (paidi == null)
+        if (child == null)
             return;
 
-        var parameters = new DialogParameters<EditPaidiDialog>
+        var parameters = new DialogParameters<EditChildDialog>
         {
-            { x => x.Paidi, paidi }
+            { x => x.Child, child }
         };
 
-        await DialogService.ShowAsync<EditPaidiDialog>("Επεξεργασία Παιδιού", parameters);
+        await DialogService.ShowAsync<EditChildDialog>("Επεξεργασία Παιδιού", parameters);
     }
 
-    private async Task AddPaidi()
+    private async Task AddChild()
     {
-        var dialog = await DialogService.ShowAsync<AddPaidiDialog>("Προσθήκη Παιδιού");
+        var dialog = await DialogService.ShowAsync<AddChildDialog>("Προσθήκη Παιδιού");
         var result = await dialog.Result;
 
         if (result is not null && !result.Canceled)
@@ -138,5 +153,37 @@
     private async Task GoBack()
     {
         await JS.InvokeVoidAsync("history.back");
+    }
+
+    private async Task AskAssistant()
+    {
+        if (string.IsNullOrWhiteSpace(_assistantQuestion))
+            return;
+        _assistantAnswer = null;
+        var question = _assistantQuestion.Trim().ToLowerInvariant();
+        if (QuestionIsAboutGoneChildren(question))
+        {
+            var childrenNumber = await ChildrenApi.GetChildrenAsync(new(){ IsGone = true });
+            _assistantAnswer = $"{childrenNumber} παιδιά έφυγαν";
+        }
+        _assistantAnswer = "Δεν μπορώ ακόμη να απαντήσω σε αυτή την ερώτηση.";
+    }
+
+    private bool QuestionIsAboutGoneChildren(string question)
+    {
+        var keywords = new List<string>
+        {
+            "έχουν φύγει",
+            "έχουν φύγει",
+            "εφυγαν",
+            "έφυγαν"
+        };
+        
+        foreach (var keyword in keywords)
+        {
+            if (question.Contains(keyword))            
+                return true;            
+        }
+        return false;
     }
 }

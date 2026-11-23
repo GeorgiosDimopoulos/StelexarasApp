@@ -2,14 +2,14 @@
 
 public interface IStaffRepository
 {
-    Task<IEnumerable<IStelexos>> GetStelexiInDb(Thesi? thesi, StelexosQueryParameters? queryParameters);
-    Task<IEnumerable<IStelexos>> GetStelexoiAnaXwroInDb(string? xwrosName, StelexosQueryParameters? queryParameters);    
-    Task<IStelexos> GetStelexosByIdInDb(Thesi thesi, int id);
-    Task<IStelexos> GetStelexosByNameInDb(Thesi thesi, string name, StelexosQueryParameters? stelexosQueryParameters);
+    Task<IEnumerable<IStaff>> GetStelexiInDb(Thesi? thesi, StaffQueryParameters? queryParameters);
+    Task<IEnumerable<IStaff>> GetStelexoiAnaXwroInDb(string? PlaceName, StaffQueryParameters? queryParameters);    
+    Task<IStaff> GetStelexosByIdInDb(Thesi thesi, int id);
+    Task<IStaff> GetStelexosByNameInDb(Thesi thesi, string name, StaffQueryParameters? StaffQueryParameters);
     
-    Task<bool> AddStelexosInDb(IStelexos stelexos);
-    Task<bool> UpdateStelexosInDb(int id, IStelexos stelexos);
+    Task<bool> AddStelexosInDb(IStaff stelexos);
+    Task<bool> UpdateStelexosInDb(int id, IStaff stelexos);
     Task<bool> DeleteStelexosInDb(int id);
 
-    Task<bool> HasPlaceAnotherStelexosInDb(Thesi thesi, int id, string newSkiniName);
+    Task<bool> HasPlaceAnotherStelexosInDb(Thesi thesi, int id, string newHouseName);
 }

@@ -9,13 +9,13 @@ public class StaffViewModel : INotifyPropertyChanged
     private readonly IStaffService _staffService;
     private readonly IApiService _apiService;
 
-    public ObservableCollection<StelexosResponse> AllStaff { get; set; }
+    public ObservableCollection<StaffResponse> AllStaff { get; set; }
 
     public StaffViewModel(IApiService apiService, IStaffService staffService)
     {
         _staffService = staffService ?? throw new ArgumentNullException(nameof(staffService));
         _apiService = apiService ?? throw new ArgumentNullException(nameof(apiService));
-        AllStaff = new ObservableCollection<StelexosResponse>();
+        AllStaff = new ObservableCollection<StaffResponse>();
         _ = LoadAllStaffAsync();
     }
 
@@ -27,13 +27,13 @@ public class StaffViewModel : INotifyPropertyChanged
 
             var allStaff = await _staffService.GetStelexi(null, new()
             {
-                IncludeXwros = true
+                IncludePlace = true
             });
 
             if (allStaff == null)
                 return;
 
-            AllStaff = allStaff as ObservableCollection<StelexosResponse> ?? new ObservableCollection<StelexosResponse>(allStaff);
+            AllStaff = allStaff as ObservableCollection<StaffResponse> ?? new ObservableCollection<StaffResponse>(allStaff);
 
             // var allStaff = await _apiService.GetStelexi();
             //foreach (var stelexos in allStaff)
@@ -43,7 +43,7 @@ public class StaffViewModel : INotifyPropertyChanged
             //        FullName = stelexos.FullName,
             //        Age = stelexos.Age,
             //        Id = stelexos.Id,
-            //        DtoXwrosName = stelexos.XwrosName,
+            //        DtoPlaceName = stelexos.PlaceName,
             //        Tel = stelexos.Tel,
             //        Thesi = stelexos.Thesi,
             //    };
@@ -58,38 +58,38 @@ public class StaffViewModel : INotifyPropertyChanged
         }
     }
 
-    public async Task<IEnumerable<StelexosResponse>> GetAllStaff()
+    public async Task<IEnumerable<StaffResponse>> GetAllStaff()
     {
         return await _staffService.GetStelexi(null, new());
     }
 
-    public async Task<IEnumerable<StelexosResponse>> GetOmadarxesSeKoinotita(KoinotitaDtoBase koinotitaDto)
+    public async Task<IEnumerable<StaffResponse>> GetOmadarxesSeKoinotita(KoinotitaDtoBase koinotitaDto)
     {
         return await _staffService.GetStelexoiAnaXwro(koinotitaDto.Name, new());
     }
 
-    public async Task<IEnumerable<StelexosResponse>> GetAllKoinotarxes()
+    public async Task<IEnumerable<StaffResponse>> GetAllKoinotarxes()
     {
         return await _staffService.GetStelexi(Thesi.Koinotarxis, new());
     }
 
-    public async Task<IEnumerable<StelexosResponse>> GetAllOmadarxes()
+    public async Task<IEnumerable<StaffResponse>> GetAllOmadarxes()
     {
         return await _staffService.GetStelexi(Thesi.Omadarxis, new());
     }
 
-    public async Task<IEnumerable<StelexosResponse>> GetAllTomearxes()
+    public async Task<IEnumerable<StaffResponse>> GetAllTomearxes()
     {
         return await _staffService.GetStelexi(Thesi.Tomearxis, new());
     }
 
-    public async Task<IEnumerable<StelexosResponse>> GetOmadarxesSeTomea(TomeasDtoBase tomeasDto)
+    public async Task<IEnumerable<StaffResponse>> GetOmadarxesSeTomea(TomeasDtoBase tomeasDto)
     {
         return await _staffService.GetStelexoiAnaXwro(tomeasDto.Name, new());
 
     }
 
-    public async Task<IEnumerable<StelexosResponse>> GetKoinotarxesSeTomea(TomeasDtoBase tomeasDto)
+    public async Task<IEnumerable<StaffResponse>> GetKoinotarxesSeTomea(TomeasDtoBase tomeasDto)
     {
         return await _staffService.GetStelexoiAnaXwro(tomeasDto.Name, new());
     }

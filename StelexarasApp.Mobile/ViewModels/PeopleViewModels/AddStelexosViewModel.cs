@@ -11,7 +11,7 @@ public class AddStelexosViewModel
     public string SelectedThesi { get; set; } = string.Empty;
     public string FullName { get; set; } = string.Empty;
     public string PhoneNumber { get; set; } = string.Empty;
-    public string XwrosName { get; set; } = string.Empty;
+    public string PlaceName { get; set; } = string.Empty;
     public int Age { get; set; } = default!;
     public Sex Sex { get; set; } = default!;
     public Command SaveCommand { get; }
@@ -26,7 +26,7 @@ public class AddStelexosViewModel
 
     public async Task<bool> TrySaveStelexosAsync()
     {
-        if (!IsValidFullNameInput(FullName) || string.IsNullOrWhiteSpace(XwrosName) || string.IsNullOrWhiteSpace(PhoneNumber) || Age < 18)
+        if (!IsValidFullNameInput(FullName) || string.IsNullOrWhiteSpace(PlaceName) || string.IsNullOrWhiteSpace(PhoneNumber) || Age < 18)
             return false;
 
         switch (Enum.Parse<Thesi>(SelectedThesi))
@@ -35,43 +35,43 @@ public class AddStelexosViewModel
                 await Application.Current.MainPage.DisplayAlert("ΣΦΆΛΜΑ", "Παρακαλώ επιλέξτε θέση", "OK");
                 return false;
             case Thesi.Omadarxis:
-                var omadarxis = new CreateStelexosRequest
+                var omadarxis = new CreateStaffRequest
                 {
                     FirstName = FullName.Split(' ')[0],
                     LastName = string.Join(' ', FullName.Split(' ')[1..]),
-                    XwrosName = XwrosName,
+                    PlaceName = PlaceName,
                     Tel = PhoneNumber,
                     Age = Age,
                     Thesi = Thesi.Omadarxis,
                     Sex = Sex
                 };
-                await _staffService.CreateStelexos(omadarxis);
+                await _staffService.CreateStaff(omadarxis);
                 break;
             case Thesi.Koinotarxis:
-                var koinotarxis = new CreateStelexosRequest
+                var koinotarxis = new CreateStaffRequest
                 {
                     FirstName = FullName.Split(' ')[0],
                     LastName = string.Join(' ', FullName.Split(' ')[1..]),
                     Thesi = Thesi.Koinotarxis,
-                    XwrosName = XwrosName,
+                    PlaceName = PlaceName,
                     Tel = PhoneNumber,
                     Age = Age,
                     Sex = Sex
                 };
-                await _staffService.CreateStelexos(koinotarxis);
+                await _staffService.CreateStaff(koinotarxis);
                 break;
             case Thesi.Tomearxis:
-                var tomearxis = new CreateStelexosRequest
+                var tomearxis = new CreateStaffRequest
                 {
                     FirstName = FullName.Split(' ')[0],
                     LastName = string.Join(' ', FullName.Split(' ')[1..]),
                     Thesi = Thesi.Tomearxis,
-                    XwrosName = XwrosName,
+                    PlaceName = PlaceName,
                     Tel = PhoneNumber,
                     Age = Age,
                     Sex = Sex
                 };
-                await _staffService.CreateStelexos(tomearxis);
+                await _staffService.CreateStaff(tomearxis);
                 break;
         }
 

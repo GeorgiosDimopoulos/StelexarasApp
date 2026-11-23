@@ -3,11 +3,11 @@ using OpenQA.Selenium.Chrome;
 
 namespace StelexarasApp.Tests.UITests
 {
-    public class PaidiaPageUITests : IDisposable
+    public class ChildrenPageUITests : IDisposable
     {
         private readonly IWebDriver _driver;
 
-        public PaidiaPageUITests()
+        public ChildrenPageUITests()
         {
             _driver = new ChromeDriver();
         }
@@ -16,36 +16,36 @@ namespace StelexarasApp.Tests.UITests
         public void CreatePage_ShouldLoadSuccessfully()
         {
             // Arrange
-            _driver.Navigate().GoToUrl("http://localhost:5000/Paidia/Create");
+            _driver.Navigate().GoToUrl("http://localhost:5000/Children/Create");
 
             // Act
             var pageTitle = _driver.Title;
 
             // Assert
-            Assert.Equal("Create Paidia - StelexarasApp", pageTitle);
+            Assert.Equal("Create Children - StelexarasApp", pageTitle);
         }
 
         [Fact(Skip = "Temporarily ignoring this test")]
         public void IndexPage_ShouldLoadSuccessfully()
         {
             // Arrange
-            _driver.Navigate().GoToUrl("http://localhost:5000/Paidia/Index");
+            _driver.Navigate().GoToUrl("http://localhost:5000/Children/Index");
 
             // Act
             var pageTitle = _driver.Title;
 
             // Assert
-            Assert.Equal("Paidia - StelexarasApp", pageTitle);
+            Assert.Equal("Children - StelexarasApp", pageTitle);
         }
 
         [Fact(Skip = "Temporarily ignoring this test")]
-        public void CreatePage_ShouldCreateNewPaidia()
+        public void CreatePage_ShouldCreateNewChildren()
         {
             // Arrange
-            _driver.Navigate().GoToUrl("http://localhost:5000/Paidia/Create");
+            _driver.Navigate().GoToUrl("http://localhost:5000/Children/Create");
 
             // Act
-            _driver.FindElement(By.Id("Name")).SendKeys("Test Paidia");
+            _driver.FindElement(By.Id("Name")).SendKeys("Test Children");
             _driver.FindElement(By.Id("Description")).SendKeys("Test Description");
             _driver.FindElement(By.CssSelector("input[type='submit']")).Click();
 

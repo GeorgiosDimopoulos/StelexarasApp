@@ -1,3 +1,3 @@
 ﻿namespace StelexarasApp.Library.Models.Atoma.Children;
 
-public class Kataskinotis : Paidi { }
+public class Kataskinotis : Child { }

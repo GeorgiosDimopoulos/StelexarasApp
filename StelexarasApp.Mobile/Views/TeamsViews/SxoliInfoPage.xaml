@@ -27,12 +27,12 @@
 									<toolkit:Expander.Header>
 										<Grid ColumnDefinitions="*,*,*" VerticalOptions="Center">
 											<Label Text="{Binding Name}" FontSize="22" Grid.Column="0" VerticalOptions="Center"/>
-											<Label Text="{Binding Paidia.Count}" FontSize="22" Grid.Column="1" VerticalOptions="Center"/>
+											<Label Text="{Binding Children.Count}" FontSize="22" Grid.Column="1" VerticalOptions="Center"/>
 											<Label Text=">" FontSize="22" Grid.Column="2" WidthRequest="25" VerticalOptions="Center" HorizontalOptions="End"/>
 										</Grid>
 									</toolkit:Expander.Header>
 									<toolkit:Expander.Content>
-										<CollectionView ItemsSource="{Binding Paidia}">
+										<CollectionView ItemsSource="{Binding Children}">
 											<CollectionView.ItemTemplate>
 												<DataTemplate>
 													<StackLayout Spacing="0">
@@ -40,13 +40,13 @@
 														<Grid ColumnDefinitions="150,*,Auto" Padding="5,0">
 															<Label Text="{Binding FullName}" Grid.Column="0" VerticalOptions="Center">
 																<Label.Triggers>
-																	<DataTrigger TargetType="Label" Binding="{Binding SeAdeia}" Value="True">
+																	<DataTrigger TargetType="Label" Binding="{Binding IsOnLeave}" Value="True">
 																		<Setter Property="TextDecorations" Value="Strikethrough" />
 																	</DataTrigger>
 																</Label.Triggers>
 															</Label>
 															<Label Text="{Binding Age}" Grid.Column="1" VerticalOptions="Center" HorizontalOptions="Center"/>
-															<Button Text=">" Grid.Column="2" Clicked="PaidiButton_Clicked" WidthRequest="35" HeightRequest="35" BackgroundColor="Transparent" HorizontalOptions="End" TextColor="AliceBlue" CommandParameter="{Binding}"/>
+															<Button Text=">" Grid.Column="2" Clicked="ChildButton_Clicked" WidthRequest="35" HeightRequest="35" BackgroundColor="Transparent" HorizontalOptions="End" TextColor="AliceBlue" CommandParameter="{Binding}"/>
 														</Grid>														
 													</StackLayout>
 												</DataTemplate>

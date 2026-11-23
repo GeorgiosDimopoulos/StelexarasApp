@@ -4,7 +4,7 @@
 @inherits ComponentBase
 
 @inject ISnackbar Snackbar
-@inject IStelexiApi StelexiApi
+@inject IStaffApi StelexiApi
 @inject IXwroiApi XwroiApi
 @inject IDialogService DialogService
 @inject NavigationManager Navigation
@@ -16,7 +16,7 @@
             <MudTextField @bind-Value="PersonToEdit.LastName" Label="Επώνυμο" />
             <MudAutocomplete T="string"
                              Label="Χώρος"
-                             @bind-Value="PersonToEdit.XwrosName"
+                             @bind-Value="PersonToEdit.PlaceName"
                              SearchFunc="SearchXwroi"
                              Clearable="true"
                              ResetValueOnEmptyText="true"
@@ -36,21 +36,21 @@
 </MudDialog>
 
 @code {
-    private StelexosResponse PersonToEdit = new();
+    private StaffResponse PersonToEdit = new();
     private List<string> _xwroiNames = new();
 
-    [Parameter] public StelexosResponse Stelexos { get; set; } = default!;
+    [Parameter] public StaffResponse Stelexos { get; set; } = default!;
     [CascadingParameter] IMudDialogInstance Dialog { get; set; } = default!;
 
     protected override async Task OnParametersSetAsync()
     {
-        PersonToEdit = new StelexosResponse()
+        PersonToEdit = new StaffResponse()
         {
             Age = Stelexos.Age,
             FirstName = Stelexos.FirstName,
             LastName = Stelexos.LastName,
             Tel = Stelexos.Tel,
-            XwrosName = Stelexos.XwrosName,
+            PlaceName = Stelexos.PlaceName,
             Thesi = Stelexos.Thesi,
             SeAdeia = Stelexos.SeAdeia,
             Sex = Stelexos.Sex
@@ -70,12 +70,12 @@
 
     private async Task Save(MouseEventArgs _)
     {
-        var personToUpdateRequest = new UpdateStelexosRequest()
+        var personToUpdateRequest = new UpdateStaffRequest()
         {
             LastName = PersonToEdit.LastName,
             FirstName = PersonToEdit.FirstName,
             Age = PersonToEdit.Age,
-            XwrosName = PersonToEdit.XwrosName,
+            PlaceName = PersonToEdit.PlaceName,
             Sex = PersonToEdit.Sex,
             Thesi = PersonToEdit.Thesi,
             SeAdeia = PersonToEdit.SeAdeia,
@@ -84,7 +84,7 @@
 
         try
         {
-            await StelexiApi.UpdateStelexos(Stelexos.Id, personToUpdateRequest);
+            await StelexiApi.UpdateStaff(Stelexos.Id, personToUpdateRequest);
         }
         catch (Refit.ApiException)
         {
@@ -118,7 +118,7 @@
 
         try
         {
-            await StelexiApi.DeleteStelexos(Stelexos.Id);
+            await StelexiApi.DeleteStaff(Stelexos.Id);
         }
         catch (Refit.ApiException)
         {

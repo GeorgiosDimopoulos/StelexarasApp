@@ -2,7 +2,7 @@
 
 namespace StelexarasApp.Library.Models.Atoma.Staff
 {
-    public class Anwtatos : IStelexos
+    public class Anwtatos : IStaff
     {
         [Key]
         public int Id { get; set; }
@@ -12,6 +12,6 @@ namespace StelexarasApp.Library.Models.Atoma.Staff
         public Sex Sex { get; set; }
         public string Tel { get; set; } = string.Empty;
         public Thesi Thesi { get; set; } = Thesi.Anwtatos;
-        public string XwrosName { get; set; } = string.Empty;
+        public string PlaceName { get; set; } = string.Empty;
     }
 }

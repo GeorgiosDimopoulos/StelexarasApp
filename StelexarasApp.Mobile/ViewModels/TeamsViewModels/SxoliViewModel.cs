@@ -6,13 +6,13 @@ namespace StelexarasApp.Mobile.ViewModels.TeamsViewModels
     public class SxoliViewModel : INotifyPropertyChanged
     {
         private readonly ITeamsService _teamsService;
-        private readonly IPaidiaService _paidiaService;
+        private readonly IChildrenService _childrenService;
         public List<string> SkinesNames { get; set; }
 
-        public SxoliViewModel(ITeamsService teamsService, IPaidiaService paidiaService)
+        public SxoliViewModel(ITeamsService teamsService, IChildrenService childrenService)
         {
             _teamsService = teamsService;
-            _paidiaService = paidiaService;
+            _childrenService = childrenService;
             SkinesNames = new List<string>();
             LoadSkinesKoinotitas();
         }
@@ -31,9 +31,9 @@ namespace StelexarasApp.Mobile.ViewModels.TeamsViewModels
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
 
-        public async Task<bool> AddEkpaideuomenos(CreatePaidiRequest request)
+        public async Task<bool> AddEkpaideuomenos(CreateChildRequest request)
         {
-            var result = await _paidiaService.CreatePaidiInService(request);
+            var result = await _childrenService.CreateChildInService(request);
 
             if (result.IsSuccess)
             {

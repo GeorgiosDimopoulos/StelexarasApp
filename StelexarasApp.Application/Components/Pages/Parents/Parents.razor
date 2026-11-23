@@ -4,7 +4,7 @@
 @using StelexarasApp.Library.Dtos.People.Children
 @using StelexarasApp.Library.QueryParameters.People
 
-@inject IPaidiaApi PaidiaApi
+@inject IChildrenApi ChildrenApi
 @inject IParentsApi ParentsApi
 @inject NavigationManager Navigation
 @inject IDialogService DialogService
@@ -26,12 +26,12 @@
             <MudTd>@context.Phone</MudTd>
             <MudTd>@context.AFM</MudTd>
             <MudTd>
-                @if (context.Paidia.Count() > 0)
+                @if (context.Children.Count() > 0)
                 {
-                    @foreach (var paidi in context.Paidia)
+                    @foreach (var child in context.Children)
                     {
-                        <MudSelectItem T="PaidiResponse" Value="paidi">
-                            @paidi.FirstName @paidi.LastName
+                        <MudSelectItem T="ChildResponse" Value="child">
+                            @child.FirstName @child.LastName
                         </MudSelectItem>
                     }
                 }
@@ -44,7 +44,7 @@
     private int allParents = 0;
 
     private IEnumerable<ParentResponse> _parents = new List<ParentResponse>();
-    private IEnumerable<PaidiResponse> _kids = new List<PaidiResponse>();
+    private IEnumerable<ChildResponse> _kids = new List<ChildResponse>();
 
     protected override async Task OnInitializedAsync()
     {

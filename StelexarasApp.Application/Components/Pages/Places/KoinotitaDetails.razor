@@ -9,8 +9,8 @@
 @using StelexarasApp.Library.QueryParameters.People
 
 @inject IXwroiApi XwroiApi
-@inject IStelexiApi StelexiApi
-@inject IPaidiaApi PaidiaApi
+@inject IStaffApi StelexiApi
+@inject IChildrenApi ChildrenApi
 @inject IDialogService DialogService
 @inject NavigationManager NavigationManager
 
@@ -18,23 +18,23 @@
 
 <div style="background: linear-gradient(rgba(255,255,255,0.68),rgba(225,245,242,0.68)), url('/images/@BackgroundImage') center/cover no-repeat;">
 
-    <h1 style="text-align:center; padding-block-start:30px;">@Koinotita?.Name?.ToUpper() - Παιδιά: @Skines.Sum(sk => sk.PaidiaNumber)</h1>
-    <h3 style="text-align:center; margin-bottom:10px; color:dimgray">ΔΥΝΑΜΗ: @dunamhPaidia</h3>
-    <h3 style="text-align:center; margin-bottom:10px; color:dimgray">ΣΕ ΑΔΕΙΑ: @seAdeiaPaidia</h3>
+    <h1 style="text-align:center; padding-block-start:30px;">@Koinotita?.Name?.ToUpper() - Παιδιά: @Skines.Sum(sk => sk.ChildrenNumber)</h1>
+    <h3 style="text-align:center; margin-bottom:10px; color:dimgray">ΔΥΝΑΜΗ: @dunamhChildren</h3>
+    <h3 style="text-align:center; margin-bottom:10px; color:dimgray">ΣΕ ΑΔΕΙΑ: @isOnLeaveChildren</h3>
     <h2>
         Στέλεχος:
         @if (Koinotita != null && Koinotita.Name.Contains("Σχολή"))
         {
             @foreach (var ekp in ekpaideutes)
             {
-                <MudChip T="StelexosResponse" Color="Color.Primary" Variant="Variant.Outlined" OnClick="@(() => OpenStelexos(ekp))">
+                <MudChip T="StaffResponse" Color="Color.Primary" Variant="Variant.Outlined" OnClick="@(() => OpenStelexos(ekp))">
                     @ekp.FirstName @ekp.LastName
                 </MudChip>
             }
         }
         else
         {
-            <MudChip T="StelexosResponse" Color="Color.Primary" Variant="Variant.Outlined" OnClick="@(() => OpenStelexos(koinotarxis))">
+            <MudChip T="StaffResponse" Color="Color.Primary" Variant="Variant.Outlined" OnClick="@(() => OpenStelexos(koinotarxis))">
                 @Koinotita?.KoinotarxisName
             </MudChip>
         }
@@ -48,7 +48,7 @@
                     @foreach (var sk in Skines.OrderBy(s => s.Name))
                     {
                         <MudButton Href="@($"/skines/{sk.Id}")" Style="height:50px; width:450px; border-radius:15px; overflow:hidden; color:white; background-color:#58B98D">
-                            @sk.Name - @sk.PaidiaNumber - @ShowSkiniFulo(@sk.Sex)
+                            @sk.Name - @sk.ChildrenNumber - @ShowSkiniFulo(@sk.Sex)
                         </MudButton>
                     }
                 }
@@ -57,7 +57,7 @@
                     @foreach (var sk in Skines.OrderBy(s => s.Name))
                     {
                         <MudButton Href="@($"/skines/{sk.Id}")" Style="height:80px; width:500px; border-radius:15px; overflow:hidden; color:white; background-color:#58B98D">
-                            @sk.Name - @sk.PaidiaNumber - @ShowSkiniFulo(@sk.Sex)
+                            @sk.Name - @sk.ChildrenNumber - @ShowSkiniFulo(@sk.Sex)
                         </MudButton>
                     }
                 }
@@ -69,16 +69,16 @@
     [Parameter]
     public int KoinotitaId { get; set; }
 
-    private int? seAdeiaPaidia;
-    private int? dunamhPaidia;
-    private int? allPaidia;
+    private int? isOnLeaveChildren;
+    private int? dunamhChildren;
+    private int? allChildren;
     private string? errorMessage;
     private string BackgroundImage = "pool.jpg";
 
     public KoinotitaResponse Koinotita { get; set; } = default!;
-    private StelexosResponse koinotarxis { get; set; } = new StelexosResponse();
+    private StaffResponse koinotarxis { get; set; } = new StaffResponse();
 
-    private IEnumerable<StelexosResponse> ekpaideutes { get; set; } = new List<StelexosResponse>();
+    private IEnumerable<StaffResponse> ekpaideutes { get; set; } = new List<StaffResponse>();
     private List<SkiniResponse> Skines { get; set; } = new();
 
     protected override async Task OnInitializedAsync()
@@ -86,11 +86,11 @@
         try
         {
             Koinotita = await XwroiApi.GetKoinotitaById(KoinotitaId, new KoinotitaQueryParameters() { IncludeStelexos = true });
-            Skines = await XwroiApi.GetSkinesByKoinotitaId(KoinotitaId, new SkiniQueryParameters() { IncludePaidia = true, IncludeStelexos = true });
+            Skines = await XwroiApi.GetSkinesByKoinotitaId(KoinotitaId, new SkiniQueryParameters() { IncludeChildren = true, IncludeStelexos = true });
 
             if (Koinotita.Name.Contains("Σχολή"))
             {
-                ekpaideutes = await StelexiApi.GetStelexi(Thesi.Ekpaideutis, new StelexosQueryParameters());
+                ekpaideutes = await StelexiApi.GetStaff(Thesi.Ekpaideutis, new StaffQueryParameters());
                 Koinotita.KoinotarxisName = ekpaideutes.Count() > 0
                     ? string.Join(", ", ekpaideutes.Select(e => $"{e.FirstName} {e.LastName}"))
                     : "Δεν υπάρχουν εκπαιδευτές";
@@ -98,7 +98,7 @@
             }
             else if (Koinotita.KoinotarxisId > 0)
             {
-                koinotarxis = await StelexiApi.GetStelexosById(Thesi.Koinotarxis, Koinotita.KoinotarxisId, new() { IncludeXwros = true });
+                koinotarxis = await StelexiApi.GetStaffById(Thesi.Koinotarxis, Koinotita.KoinotarxisId, new() { IncludePlace = true });
                 Koinotita.KoinotarxisName = koinotarxis is not null
                     ? $"{koinotarxis.FirstName} {koinotarxis.LastName}"
                     : "Δεν υπάρχει στέλεχος";
@@ -108,15 +108,15 @@
                 Koinotita.KoinotarxisName = "Δεν υπάρχει στέλεχος";
             }
 
-            seAdeiaPaidia = 0;
+            isOnLeaveChildren = 0;
             foreach (var skini in Skines)
             {
-                var paidiaSkinis = await PaidiaApi.GetPaidiaBySkiniId(skini.Id, new() { IncludeSkini = true });
-                seAdeiaPaidia += paidiaSkinis.Count(p => p.SeAdeia);
+                var childrenSkinis = await ChildrenApi.GetChildrenBySkiniId(skini.Id, new() { IncludeSkini = true });
+                isOnLeaveChildren += childrenSkinis.Count(p => p.IsOnLeave);
             }
 
-            allPaidia = Skines.Sum(sk => sk.PaidiaNumber);
-            dunamhPaidia = allPaidia - seAdeiaPaidia;
+            allChildren = Skines.Sum(sk => sk.ChildrenNumber);
+            dunamhChildren = allChildren - isOnLeaveChildren;
         }
         catch (Exception ex)
         {
@@ -124,7 +124,7 @@
         }
     }
 
-    private async Task OpenStelexos(StelexosResponse stelexos)
+    private async Task OpenStelexos(StaffResponse stelexos)
     {
         if (stelexos is null || stelexos.Id <= 0)
             return;

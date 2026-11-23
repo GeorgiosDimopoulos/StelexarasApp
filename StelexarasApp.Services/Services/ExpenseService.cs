@@ -14,12 +14,12 @@ public class ExpenseService : IExpenseService
     public ExpenseService(IExpenseRepository expenseRepository,
                           ILogger<ExpenseService> logger,
                           IMapper mapper,
-                          IValidator<ExpenseDtoBase> paidiValidator)
+                          IValidator<ExpenseDtoBase> childValidator)
     {
         _expenseRepository = expenseRepository;
         _logger = logger ?? throw new ArgumentNullException(nameof(logger));
         _mapper = mapper ?? throw new ArgumentNullException(nameof(mapper));
-        _validator = paidiValidator ?? throw new ArgumentNullException(nameof(paidiValidator));
+        _validator = childValidator ?? throw new ArgumentNullException(nameof(childValidator));
     }
 
     public async Task<IEnumerable<ExpenseResponse>> GetExpensesInService()

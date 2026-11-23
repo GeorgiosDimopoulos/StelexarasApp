@@ -44,7 +44,7 @@ public class TeamsRepositoryDbTests
         var team = new Skini
         {
             Name = "Skini1",
-            Paidia = new List<Paidi>(),
+            Children = new List<Child>(),
             Sex = Sex.Female,
             Koinotita = koinotita,
             KoinotitaId = koinotita.Id
@@ -121,10 +121,10 @@ public class TeamsRepositoryDbTests
         var teams = new List<Skini>
         {
             new() {
-                Id = 14, Name = "TestTeam1", Paidia = new List<Paidi>(), Koinotita = new Koinotita { Name = "KoinotitaName3" }
+                Id = 14, Name = "TestTeam1", Children = new List<Child>(), Koinotita = new Koinotita { Name = "KoinotitaName3" }
             },
             new() {
-                Id = 22, Name = "TestTeam2", Paidia = new List<Paidi>(), Koinotita = new Koinotita { Name = "KoinotitaName4" }
+                Id = 22, Name = "TestTeam2", Children = new List<Child>(), Koinotita = new Koinotita { Name = "KoinotitaName4" }
             }
         };
         await _dbContext.Skines!.AddRangeAsync(teams);

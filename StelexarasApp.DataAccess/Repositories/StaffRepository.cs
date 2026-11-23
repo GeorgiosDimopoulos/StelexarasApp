@@ -8,11 +8,11 @@ public class StaffRepository(AppDbContext dbContext, ILoggerFactory loggerFactor
     private readonly AppDbContext _dbContext = dbContext;
     private readonly ILogger<StaffRepository> _logger = loggerFactory.CreateLogger<StaffRepository>();
 
-    public async Task<IEnumerable<IStelexos>> GetStelexiInDb(Thesi? thesi, StelexosQueryParameters? queryParameters)
+    public async Task<IEnumerable<IStaff>> GetStelexiInDb(Thesi? thesi, StaffQueryParameters? queryParameters)
     {
         try
         {
-            var stelexi = new List<IStelexos>();
+            var stelexi = new List<IStaff>();
 
             switch (thesi)
             {
@@ -51,16 +51,16 @@ public class StaffRepository(AppDbContext dbContext, ILoggerFactory loggerFactor
         }
     }
 
-    public async Task<IEnumerable<IStelexos>> GetStelexoiAnaXwroInDb(string? xwrosName, StelexosQueryParameters? queryParameters)
+    public async Task<IEnumerable<IStaff>> GetStelexoiAnaXwroInDb(string? PlaceName, StaffQueryParameters? queryParameters)
     {
         try
         {
-            var stelexi = new List<IStelexos>();
+            var stelexi = new List<IStaff>();
 
-            var omadarxes = await GetOmadarxesAnaXwro(xwrosName, queryParameters as OmadarxisQueryParameters);
+            var omadarxes = await GetOmadarxesAnaXwro(PlaceName, queryParameters as OmadarxisQueryParameters);
             stelexi.AddRange(omadarxes);
 
-            var koinotarxes = await GetKoinotarxesAnaXwro(xwrosName, queryParameters as KoinotarxisQueryParameters);
+            var koinotarxes = await GetKoinotarxesAnaXwro(PlaceName, queryParameters as KoinotarxisQueryParameters);
             stelexi.AddRange(koinotarxes);
 
             var tomearxes = await GetTomearxes(queryParameters as TomearxisQueryParameters);
@@ -78,7 +78,7 @@ public class StaffRepository(AppDbContext dbContext, ILoggerFactory loggerFactor
         }
     }
 
-    public async Task<IStelexos> GetStelexosByIdInDb(Thesi thesi, int id)
+    public async Task<IStaff> GetStelexosByIdInDb(Thesi thesi, int id)
     {
         if (thesi == Thesi.Ekpaideutis)
         {
@@ -114,12 +114,12 @@ public class StaffRepository(AppDbContext dbContext, ILoggerFactory loggerFactor
         return null!;
     }
 
-    public async Task<IStelexos> GetStelexosByNameInDb(Thesi thesi, string name, StelexosQueryParameters? stelexosQueryParameters)
+    public async Task<IStaff> GetStelexosByNameInDb(Thesi thesi, string name, StaffQueryParameters? StaffQueryParameters)
     {
         try
         {
             // ToDo: implement it
-            if (stelexosQueryParameters?.IncludeXwros == true)
+            if (StaffQueryParameters?.IncludePlace == true)
             {
             }
 
@@ -154,9 +154,9 @@ public class StaffRepository(AppDbContext dbContext, ILoggerFactory loggerFactor
                     break;
             }
 
-            IQueryable<IStelexos> query = _dbContext.Omadarxes!.Cast<IStelexos>()
-                    .Concat(_dbContext.Koinotarxes!.Cast<IStelexos>())
-                    .Concat(_dbContext.Tomearxes!.Cast<IStelexos>());
+            IQueryable<IStaff> query = _dbContext.Omadarxes!.Cast<IStaff>()
+                    .Concat(_dbContext.Koinotarxes!.Cast<IStaff>())
+                    .Concat(_dbContext.Tomearxes!.Cast<IStaff>());
             return await query.FirstOrDefaultAsync(e => e.LastName == name) ?? null!;
         }
         catch (Exception ex)
@@ -200,7 +200,7 @@ public class StaffRepository(AppDbContext dbContext, ILoggerFactory loggerFactor
         }
     }
 
-    public async Task<bool> UpdateStelexosInDb(int id, IStelexos stelexos)
+    public async Task<bool> UpdateStelexosInDb(int id, IStaff stelexos)
     {
         var isInMemoryDatabase = _dbContext.Database.ProviderName == "Microsoft.EntityFrameworkCore.InMemory";
         using var transaction = isInMemoryDatabase ? null : await _dbContext.Database.BeginTransactionAsync();
@@ -209,7 +209,7 @@ public class StaffRepository(AppDbContext dbContext, ILoggerFactory loggerFactor
         if (existingStelexos == null)
             return false;
 
-        existingStelexos.XwrosName = stelexos.XwrosName;
+        existingStelexos.PlaceName = stelexos.PlaceName;
         existingStelexos.LastName = stelexos.LastName;
         existingStelexos.FirstName = stelexos.FirstName;
         existingStelexos.Tel = stelexos.Tel;
@@ -259,16 +259,16 @@ public class StaffRepository(AppDbContext dbContext, ILoggerFactory loggerFactor
         }
     }
 
-    public async Task<bool> AddStelexosInDb(IStelexos stelexos)
+    public async Task<bool> AddStelexosInDb(IStaff stelexos)
     {
-        var xwrosName = stelexos.XwrosName;
+        var PlaceName = stelexos.PlaceName;
 
         switch (stelexos.Thesi)
         {
             case Thesi.None:
                 break;
             case Thesi.Omadarxis:
-                var existingSkini = await _dbContext.Skines.FirstOrDefaultAsync(s => s.Name == xwrosName);
+                var existingSkini = await _dbContext.Skines.FirstOrDefaultAsync(s => s.Name == PlaceName);
                 if (existingSkini == null)
                     return false;
 
@@ -279,7 +279,7 @@ public class StaffRepository(AppDbContext dbContext, ILoggerFactory loggerFactor
                 existingSkini.OmadarxisId = ((Omadarxis)stelexos).Id;
                 break;
             case Thesi.Koinotarxis:
-                var existingKoinotita = await _dbContext.Koinotites.FirstOrDefaultAsync(s => s.Name == xwrosName);
+                var existingKoinotita = await _dbContext.Koinotites.FirstOrDefaultAsync(s => s.Name == PlaceName);
                 if (existingKoinotita == null)
                 {
                     return false;
@@ -292,7 +292,7 @@ public class StaffRepository(AppDbContext dbContext, ILoggerFactory loggerFactor
                 existingKoinotita.KoinotarxisId = ((Koinotarxis)stelexos).Id;
                 break;
             case Thesi.Tomearxis:
-                var existingTomeas = await _dbContext.Tomeis.FirstOrDefaultAsync(s => s.Name == xwrosName);
+                var existingTomeas = await _dbContext.Tomeis.FirstOrDefaultAsync(s => s.Name == PlaceName);
                 if (existingTomeas == null)
                 {
                     return false;
@@ -320,50 +320,50 @@ public class StaffRepository(AppDbContext dbContext, ILoggerFactory loggerFactor
     {
         if (thesi == Thesi.Omadarxis)
         {
-            return await _dbContext.Omadarxes.AnyAsync(o => o.XwrosName.Equals(placeName) && o.Id != stelexosId);
+            return await _dbContext.Omadarxes.AnyAsync(o => o.PlaceName.Equals(placeName) && o.Id != stelexosId);
         }
         if (thesi == Thesi.Koinotarxis)
         {
-            return await _dbContext.Koinotarxes.AnyAsync(o => o.XwrosName.Equals(placeName) && o.Id != stelexosId);
+            return await _dbContext.Koinotarxes.AnyAsync(o => o.PlaceName.Equals(placeName) && o.Id != stelexosId);
         }
         if (thesi == Thesi.Tomearxis)
         {
-            return await _dbContext.Tomearxes.AnyAsync(o => o.XwrosName.Equals(placeName) && o.Id != stelexosId);
+            return await _dbContext.Tomearxes.AnyAsync(o => o.PlaceName.Equals(placeName) && o.Id != stelexosId);
         }
         return false;
     }
 
-    private async Task<IEnumerable<Omadarxis>> GetOmadarxesAnaXwro(string? xwrosName, OmadarxisQueryParameters? omadarxisQueryParameters)
+    private async Task<IEnumerable<Omadarxis>> GetOmadarxesAnaXwro(string? PlaceName, OmadarxisQueryParameters? omadarxisQueryParameters)
     {
         var omadarxes = _dbContext.Omadarxes.AsQueryable();
 
-        if (omadarxisQueryParameters?.IncludePaidia == true && string.IsNullOrWhiteSpace(xwrosName))
-            return await omadarxes.Include(om => om.Skini.Paidia).ToListAsync();
+        if (omadarxisQueryParameters?.IncludeChildren == true && string.IsNullOrWhiteSpace(PlaceName))
+            return await omadarxes.Include(om => om.Skini.Children).ToListAsync();
 
-        if (string.IsNullOrWhiteSpace(xwrosName))
+        if (string.IsNullOrWhiteSpace(PlaceName))
             return await omadarxes.ToListAsync();
 
-        if (omadarxisQueryParameters?.IncludePaidia == true)
+        if (omadarxisQueryParameters?.IncludeChildren == true)
         {
-            omadarxes = omadarxes.Include(om => om.Skini.Paidia);
+            omadarxes = omadarxes.Include(om => om.Skini.Children);
         }
-        if (omadarxisQueryParameters?.IncludeXwros == true)
+        if (omadarxisQueryParameters?.IncludePlace == true)
         {
             omadarxes = omadarxes.Include(om => om.Skini);
         }
 
-        var isXwrosAnKoinotita = await _dbContext.Koinotites!.AnyAsync(k => k.Name.Equals(xwrosName));
+        var isXwrosAnKoinotita = await _dbContext.Koinotites!.AnyAsync(k => k.Name.Equals(PlaceName));
         if (isXwrosAnKoinotita)
         {
-            return await omadarxes.Where(om => om.Skini.Koinotita.Name.Equals(xwrosName))
+            return await omadarxes.Where(om => om.Skini.Koinotita.Name.Equals(PlaceName))
                                   .ToListAsync();
         }
         else
         {
-            var isXwrosATomeas = await _dbContext.Tomeis!.AnyAsync(t => t.Name.Equals(xwrosName));
+            var isXwrosATomeas = await _dbContext.Tomeis!.AnyAsync(t => t.Name.Equals(PlaceName));
             if (isXwrosATomeas)
             {
-                return await omadarxes.Where(sk => sk.Skini.Koinotita.Tomeas.Name.Equals(xwrosName))
+                return await omadarxes.Where(sk => sk.Skini.Koinotita.Tomeas.Name.Equals(PlaceName))
                                       .ToListAsync();
             }
         }
@@ -371,11 +371,11 @@ public class StaffRepository(AppDbContext dbContext, ILoggerFactory loggerFactor
         return await _dbContext.Omadarxes.ToListAsync();
     }
 
-    private async Task<IEnumerable<Koinotarxis>> GetKoinotarxesAnaXwro(string? xwrosName, KoinotarxisQueryParameters? parameters)
+    private async Task<IEnumerable<Koinotarxis>> GetKoinotarxesAnaXwro(string? PlaceName, KoinotarxisQueryParameters? parameters)
     {
         var query = _dbContext.Koinotarxes.AsQueryable();
 
-        if (parameters?.IncludeXwros == true)
+        if (parameters?.IncludePlace == true)
         {
             query = query.Include(k => k.Koinotita);
         }
@@ -384,20 +384,20 @@ public class StaffRepository(AppDbContext dbContext, ILoggerFactory loggerFactor
             query = query.Include(k => k.Koinotita).ThenInclude(k => k.Tomeas);
         }
 
-        if (string.IsNullOrEmpty(xwrosName))
+        if (string.IsNullOrEmpty(PlaceName))
         {
             return await query.AsNoTracking().ToListAsync();
         }
 
-        var isXwrosAnTomeas = _dbContext.Tomeis!.Any(k => k.Name.Equals(xwrosName));
+        var isXwrosAnTomeas = _dbContext.Tomeis!.Any(k => k.Name.Equals(PlaceName));
         if (isXwrosAnTomeas)
         {
-            return await query.Where(k => k.Koinotita.Tomeas.Name == xwrosName)
+            return await query.Where(k => k.Koinotita.Tomeas.Name == PlaceName)
                               .AsNoTracking()
                               .ToListAsync();
         }
 
-        return await query.Where(k => k.XwrosName.Equals(xwrosName))
+        return await query.Where(k => k.PlaceName.Equals(PlaceName))
                           .AsNoTracking()
                           .ToListAsync();
     }
@@ -406,9 +406,9 @@ public class StaffRepository(AppDbContext dbContext, ILoggerFactory loggerFactor
     {
         var query = _dbContext.Tomearxes.AsQueryable();
 
-        if (tomearxisQueryParameters?.IncludeXwros == true)
+        if (tomearxisQueryParameters?.IncludePlace == true)
         {
-            query = query.Include(t => t.XwrosName);
+            query = query.Include(t => t.PlaceName);
         }
         return await query.AsNoTracking().ToListAsync();
     }

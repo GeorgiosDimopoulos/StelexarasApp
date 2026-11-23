@@ -10,7 +10,7 @@ public class Skini : Xwros
     public Sex? Sex { get; set; }
     public int? OmadarxisId { get; set; }
     public Omadarxis? Omadarxis { get; set; }    
-    public ICollection<Paidi> Paidia { get; set; } = [];    
+    public ICollection<Child> Children { get; set; } = [];    
     public Koinotita Koinotita { get; set; } = null!;
     public int KoinotitaId { get; set; }
 }

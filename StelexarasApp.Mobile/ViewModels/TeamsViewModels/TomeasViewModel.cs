@@ -6,15 +6,15 @@ namespace StelexarasApp.Mobile.ViewModels.TeamsViewModels;
 public class TomeasViewModel : INotifyPropertyChanged
 {
     private readonly ITeamsService _teamsService;
-    private readonly IPaidiaService _paidiaService;
+    private readonly IChildrenService _childrenService;
 
     public List<KoinotitaDtoBase>? Koinotites { get; set; }
     public string TomeasNumber { get; set; }
 
-    public TomeasViewModel(int tomeasNumber, ITeamsService teamsService, IPaidiaService paidiaService)
+    public TomeasViewModel(int tomeasNumber, ITeamsService teamsService, IChildrenService childrenService)
     {
         _teamsService = teamsService;
-        _paidiaService = paidiaService;
+        _childrenService = childrenService;
         TomeasNumber = tomeasNumber.ToString();
         _ = LoadKoinotites(tomeasNumber);
     }

@@ -8,50 +8,50 @@ public class StaffService : IStaffService
 {
     private readonly IStaffRepository _stelexiRepository;
     private readonly IMapper _mapper;
-    private readonly IValidator<StelexosDtoBase> _stelexosValidator;
+    private readonly IValidator<StaffDtoBase> _stelexosValidator;
 
-    public StaffService(IMapper mapper, IStaffRepository stelexiRepository, IValidator<StelexosDtoBase> stelexosValidator)
+    public StaffService(IMapper mapper, IStaffRepository stelexiRepository, IValidator<StaffDtoBase> stelexosValidator)
     {
         _stelexosValidator = stelexosValidator;
         _mapper = mapper;
         _stelexiRepository = stelexiRepository;
     }
 
-    public async Task<IEnumerable<StelexosResponse>> GetStelexi(Thesi? thesi, StelexosQueryParameters? stelexosQueryParameters)
+    public async Task<IEnumerable<StaffResponse>> GetStaff(Thesi? thesi, StaffQueryParameters? StaffQueryParameters)
     {
-        var stelexosInDb = await _stelexiRepository.GetStelexiInDb(thesi, stelexosQueryParameters);
+        var stelexosInDb = await _stelexiRepository.GetStelexiInDb(thesi, StaffQueryParameters);
         if (stelexosInDb is null || !stelexosInDb.Any())
-            return new List<StelexosResponse>();
-        var stelexosInService = _mapper.Map<IEnumerable<StelexosResponse>>(stelexosInDb);
+            return new List<StaffResponse>();
+        var stelexosInService = _mapper.Map<IEnumerable<StaffResponse>>(stelexosInDb);
         if (!stelexosInService.Any())
         {
             LogFileWriter.WriteToLog("No stelexos found", System.Reflection.MethodBase.GetCurrentMethod()!.Name, ErrorType.DbError);
-            return new List<StelexosResponse>();
+            return new List<StaffResponse>();
         }
         return stelexosInService;
     }
 
-    public async Task<IEnumerable<StelexosResponse>> GetStelexoiAnaXwro(string? xwros, StelexosQueryParameters? stelexosQueryParameters)
+    public async Task<IEnumerable<StaffResponse>> GetStaffByPlace(string? place, StaffQueryParameters? StaffQueryParameters)
     {
-        var stelexosInDb = await _stelexiRepository.GetStelexoiAnaXwroInDb(xwros, stelexosQueryParameters);
+        var stelexosInDb = await _stelexiRepository.GetStelexoiAnaXwroInDb(place, StaffQueryParameters);
         if (stelexosInDb is null)
-            return new List<StelexosResponse>();
-        var stelexosInService = _mapper.Map<IEnumerable<StelexosResponse>>(stelexosInDb);
+            return new List<StaffResponse>();
+        var stelexosInService = _mapper.Map<IEnumerable<StaffResponse>>(stelexosInDb);
         if (stelexosInService is null)
         {
             LogFileWriter.WriteToLog("No stelexos found", System.Reflection.MethodBase.GetCurrentMethod()!.Name, ErrorType.DbError);
-            return new List<StelexosResponse>();
+            return new List<StaffResponse>();
         }
         return stelexosInService;
     }
 
-    public async Task<Result<StelexosResponse>> GetStelexosById(Thesi thesi, int id, StelexosQueryParameters stelexosQueryParameters)
+    public async Task<Result<StaffResponse>> GetStaffById(Thesi thesi, int id, StaffQueryParameters StaffQueryParameters)
     {
         var stelexosInDb = await _stelexiRepository.GetStelexosByIdInDb(thesi, id);
         if (stelexosInDb is null)
             return Result.Fail("Stelexos not found");
 
-        var stelexosInService = _mapper.Map<StelexosResponse>(stelexosInDb);
+        var stelexosInService = _mapper.Map<StaffResponse>(stelexosInDb);
         if (stelexosInService is null)
         {
             LogFileWriter.WriteToLog("Stelexos not found", System.Reflection.MethodBase.GetCurrentMethod()!.Name, ErrorType.DbError);
@@ -60,13 +60,13 @@ public class StaffService : IStaffService
         return Result.Ok(stelexosInService);
     }
 
-    public async Task<Result<StelexosResponse>> GetStelexosByName(Thesi thesi, string n, StelexosQueryParameters stelexosQueryParameters)
+    public async Task<Result<StaffResponse>> GetStaffByName(Thesi thesi, string n, StaffQueryParameters StaffQueryParameters)
     {
-        var stelexosInDb = await _stelexiRepository.GetStelexosByNameInDb(thesi, n, stelexosQueryParameters);
+        var stelexosInDb = await _stelexiRepository.GetStelexosByNameInDb(thesi, n, StaffQueryParameters);
         if (stelexosInDb is null)
             return Result.Fail("Stelexos not found");
 
-        var stelexosInService = _mapper.Map<StelexosResponse>(stelexosInDb);
+        var stelexosInService = _mapper.Map<StaffResponse>(stelexosInDb);
         if (stelexosInService is null)
         {
             LogFileWriter.WriteToLog("Stelexos not found", System.Reflection.MethodBase.GetCurrentMethod()!.Name, ErrorType.DbError);
@@ -75,7 +75,7 @@ public class StaffService : IStaffService
         return Result.Ok(stelexosInService);
     }
 
-    public async Task<Result> CreateStelexos(CreateStelexosRequest stelexosDto)
+    public async Task<Result> CreateStaff(CreateStaffRequest stelexosDto)
     {
         if (stelexosDto is null)
             return Result.Fail("Invalid Stelexos data");
@@ -88,7 +88,7 @@ public class StaffService : IStaffService
             return Result.Fail("StelexosDto is not valid to be added");
         }
 
-        IStelexos stelexosEntity;
+        IStaff stelexosEntity;
         switch (stelexosDto.Thesi)
         {
             case Thesi.Omadarxis:
@@ -106,7 +106,7 @@ public class StaffService : IStaffService
             case Thesi.None:
                 throw new ArgumentException("Thesi cannot be None!", nameof(stelexosDto.Thesi));
             default:
-                stelexosEntity = _mapper.Map<IStelexos>(stelexosDto);
+                stelexosEntity = _mapper.Map<IStaff>(stelexosDto);
                 break;
         }
 
@@ -130,7 +130,7 @@ public class StaffService : IStaffService
         }
     }
 
-    public async Task<Result> DeleteStelexos(int id)
+    public async Task<Result> DeleteStaff(int id)
     {
         var result = await _stelexiRepository.DeleteStelexosInDb(id);
         if (result)
@@ -145,7 +145,7 @@ public class StaffService : IStaffService
         }
     }
 
-    public async Task<Result> UpdateStelexos(int id, UpdateStelexosRequest entity)
+    public async Task<Result> UpdateStaff(int id, UpdateStaffRequest entity)
     {
         _stelexosValidator.ValidateAndThrow(entity);
         var stelexosInDb = await _stelexiRepository.GetStelexosByIdInDb(entity.Thesi, id);
@@ -155,9 +155,9 @@ public class StaffService : IStaffService
             return Result.Fail("Stelexos not found");
         }
 
-        if (stelexosInDb.XwrosName != entity.XwrosName)
+        if (stelexosInDb.PlaceName != entity.PlaceName)
         {
-            var canOmadarxisSkiniChange = await MoveStelexosToAnotherPlaceInService(stelexosInDb.Id, entity.Thesi, entity.XwrosName);
+            var canOmadarxisSkiniChange = await MoveStelexosToAnotherPlaceInService(stelexosInDb.Id, entity.Thesi, entity.PlaceName);
             if (canOmadarxisSkiniChange.IsFailed)
             {
                 LogFileWriter.WriteToLog($"Failed to move stelexos to another place: {canOmadarxisSkiniChange.Errors.First().Message}", System.Reflection.MethodBase.GetCurrentMethod()!.Name, ErrorType.DbError);
@@ -179,9 +179,9 @@ public class StaffService : IStaffService
         }
     }
 
-    private async Task<Result> MoveStelexosToAnotherPlaceInService(int id, Thesi thesi, string skiniName)
+    private async Task<Result> MoveStelexosToAnotherPlaceInService(int id, Thesi thesi, string HouseName)
     {
-        var occupied = await _stelexiRepository.HasPlaceAnotherStelexosInDb(thesi, id, skiniName);
+        var occupied = await _stelexiRepository.HasPlaceAnotherStelexosInDb(thesi, id, HouseName);
         if (!occupied)
             return Result.Ok();
 

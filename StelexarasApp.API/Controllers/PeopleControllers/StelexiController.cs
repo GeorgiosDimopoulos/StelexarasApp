@@ -5,37 +5,37 @@ namespace StelexarasApp.API.Controllers.PeopleControllers;
 
 [ApiController]
 [Route("[controller]")]
-public class StelexiController(IStaffService stelexiService) : ControllerBase
+public class StelexiController(IStaffService staffService) : ControllerBase
 {
-    private readonly IStaffService _stelexiService = stelexiService;
+    private readonly IStaffService _staffService = staffService;
 
     [HttpGet()]
-    public async Task<ActionResult<StelexosResponse>> GetStelexi(Thesi? thesi,[FromQuery] StelexosQueryParameters stelexosQueryParameters)
+    public async Task<ActionResult<StaffResponse>> GetStelexi(Thesi? thesi,[FromQuery] StaffQueryParameters StaffQueryParameters)
     {
-        var result = await _stelexiService.GetStelexi(thesi, stelexosQueryParameters);
+        var result = await _staffService.GetStaff(thesi, StaffQueryParameters);
         if (result is null)
             return NotFound();
         return Ok(result);    
     }
 
     [HttpGet("StelexiAnaXwro")]
-    public async Task<ActionResult<StelexosResponse>> GetStelexiByXwro(string xwrosName, [FromQuery] StelexosQueryParameters stelexosQueryParameters)
+    public async Task<ActionResult<StaffResponse>> GetStelexiByXwro(string PlaceName, [FromQuery] StaffQueryParameters StaffQueryParameters)
     {
-        var result = await _stelexiService.GetStelexoiAnaXwro(xwrosName, stelexosQueryParameters);
+        var result = await _staffService.GetStaffByXwro(PlaceName, StaffQueryParameters);
         return Ok(result);
     }
 
     [HttpGet("StelexosByName")]
-    public async Task<ActionResult<StelexosResponse>> GetStelexosByName(Thesi thesi, string name, [FromQuery] StelexosQueryParameters stelexosQueryParameters)
+    public async Task<ActionResult<StaffResponse>> GetStelexosByName(Thesi thesi, string name, [FromQuery] StaffQueryParameters StaffQueryParameters)
     {
-        var result = await _stelexiService.GetStelexosByName(thesi, name, stelexosQueryParameters);
+        var result = await _staffService.GetStaffByName(thesi, name, StaffQueryParameters);
         return Ok(result);
     }
 
     [HttpGet("Stelexos/{id:int}")]
-    public async Task<ActionResult<StelexosResponse>> GetStelexosById(Thesi thesi, int id, [FromQuery] StelexosQueryParameters stelexosQueryParameters)
+    public async Task<ActionResult<StaffResponse>> GetStelexosById(Thesi thesi, int id, [FromQuery] StaffQueryParameters StaffQueryParameters)
     {
-        var result = await _stelexiService.GetStelexosById(thesi, id, stelexosQueryParameters);
+        var result = await _staffService.GetStaffById(thesi, id, StaffQueryParameters);
         if (result.IsFailed)
             return NotFound();
         return Ok(result.Value);
@@ -43,9 +43,9 @@ public class StelexiController(IStaffService stelexiService) : ControllerBase
 
     [Authorize]
     [HttpPost("Stelexos")]
-    public async Task<ActionResult> PostStelexos([FromBody] CreateStelexosRequest request)
+    public async Task<ActionResult> PostStelexos([FromBody] CreateStaffRequest request)
     {
-        var result = await _stelexiService.CreateStelexos(request);
+        var result = await _staffService.CreateStaff(request);
         if (result.IsFailed)
             return BadRequest(result.Errors.Select(e => e.Message));
         return Ok();
@@ -53,9 +53,9 @@ public class StelexiController(IStaffService stelexiService) : ControllerBase
 
     [Authorize]
     [HttpPut("Stelexos/{id:int}")]
-    public async Task<ActionResult> UpdateStelexos(int id, [FromBody] UpdateStelexosRequest request)
+    public async Task<ActionResult> UpdateStelexos(int id, [FromBody] UpdateStaffRequest request)
     {
-        var result = await _stelexiService.UpdateStelexos(id, request);
+        var result = await _staffService.UpdateStaff(id, request);
         if (result.IsFailed)
             return BadRequest(result.Errors.Select(e => e.Message));
         return Ok();
@@ -65,7 +65,7 @@ public class StelexiController(IStaffService stelexiService) : ControllerBase
     [HttpDelete("Stelexos/{id:int}")]
     public async Task<ActionResult> DeleteStelexos(int id)
     {
-        var result = await _stelexiService.DeleteStelexos(id);
+        var result = await _staffService.DeleteStaff(id);
         if (result.IsFailed)
             return BadRequest(result.Errors.Select(e => e.Message));
         return Ok();

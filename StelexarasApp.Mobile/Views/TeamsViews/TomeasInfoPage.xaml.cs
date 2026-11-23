@@ -6,13 +6,13 @@ public partial class TomeasInfoPage : ContentPage
 {
     private readonly TomeasViewModel _tomeasViewModel;
     private readonly KoinotitaViewModel _koinotitaViewModel;
-    private readonly IPaidiaService _paidiaService;
+    private readonly IChildrenService _childrenService;
     private readonly IPageFactory _pageFactory;
 
-    public TomeasInfoPage(TomeasViewModel tomeasViewModel, KoinotitaViewModel koinotitaViewModel, ITeamsService teamsService, IPaidiaService paidiaService, IPageFactory pageFactory)
+    public TomeasInfoPage(TomeasViewModel tomeasViewModel, KoinotitaViewModel koinotitaViewModel, ITeamsService teamsService, IChildrenService childrenService, IPageFactory pageFactory)
     {
         InitializeComponent();
-        _paidiaService = paidiaService;
+        _childrenService = childrenService;
         _tomeasViewModel = tomeasViewModel;
         _koinotitaViewModel = koinotitaViewModel;
         _pageFactory = pageFactory;

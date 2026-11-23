@@ -2,9 +2,9 @@
 
 namespace StelexarasApp.Services.Validators;
 
-public class StelexosValidator : AbstractValidator<StelexosDtoBase>
+public class StaffValidator : AbstractValidator<StaffDtoBase>
 {
-    public StelexosValidator()
+    public StaffValidator()
     {
         RuleFor(x => x.LastName)
             .NotEmpty()
@@ -14,7 +14,7 @@ public class StelexosValidator : AbstractValidator<StelexosDtoBase>
             .NotEmpty()
             .Length(2, 50);
 
-        RuleFor(x => x.XwrosName)
+        RuleFor(x => x.PlaceName)
             .NotEmpty();
 
         RuleFor(x => x.Age)
@@ -28,19 +28,19 @@ public class StelexosValidator : AbstractValidator<StelexosDtoBase>
     }
 }
 
-public class CreateStelexosValidator : AbstractValidator<CreateStelexosRequest>
+public class CreateStaffValidator : AbstractValidator<CreateStaffRequest>
 {
-    public CreateStelexosValidator()
+    public CreateStaffValidator()
     {
-        Include(new StelexosValidator());
+        Include(new StaffValidator());
     }
 }
 
-public class UpdateStelexosValidator : AbstractValidator<UpdateStelexosRequest>
+public class UpdateStaffValidator : AbstractValidator<UpdateStaffRequest>
 {
-    public UpdateStelexosValidator()
+    public UpdateStaffValidator()
     {
-        Include(new StelexosValidator());
+        Include(new StaffValidator());
     }
 }
 

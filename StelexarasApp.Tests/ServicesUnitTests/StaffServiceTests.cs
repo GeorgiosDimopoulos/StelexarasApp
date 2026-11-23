@@ -11,11 +11,11 @@ public class StaffServiceTests
     private readonly Mock<IStaffRepository> _mockStelexiRepository;
     private readonly IStaffService _stelexiService;
     private readonly Mock<IMapper> _mockMapper;
-    private readonly Mock<IValidator<StelexosDtoBase>> _stelexosValidator;
+    private readonly Mock<IValidator<StaffDtoBase>> _stelexosValidator;
 
     public StaffServiceTests()
     {
-        _stelexosValidator = new Mock<IValidator<StelexosDtoBase>>();
+        _stelexosValidator = new Mock<IValidator<StaffDtoBase>>();
         _mockStelexiRepository = new Mock<IStaffRepository>();
         _mockMapper = new Mock<IMapper>();
         _stelexiService = new StaffService(_mockMapper.Object, _mockStelexiRepository.Object, _stelexosValidator.Object);
@@ -41,7 +41,7 @@ public class StaffServiceTests
         };
 
         _mockStelexiRepository.Setup(r => r.GetStelexosByIdInDb(thesi, id)).ReturnsAsync(stelexos);
-        _mockMapper.Setup(m => m.Map<StelexosResponse>(stelexos)).Returns(new StelexosResponse()
+        _mockMapper.Setup(m => m.Map<StaffResponse>(stelexos)).Returns(new StaffResponse()
         {
             Id = id,
             Thesi = thesi,
@@ -56,7 +56,7 @@ public class StaffServiceTests
         // Assert
         Assert.NotNull(result);
         _mockStelexiRepository.Verify(r => r.GetStelexosByIdInDb(thesi, id), Times.Once);
-        _mockMapper.Verify(m => m.Map<StelexosResponse>(stelexos), Times.Once);
+        _mockMapper.Verify(m => m.Map<StaffResponse>(stelexos), Times.Once);
     }
 
     [Theory]
@@ -66,18 +66,18 @@ public class StaffServiceTests
     public async Task GetStelexosByNameInService(string name, Thesi thesi)
     {
         // Arrange
-        var stelexosDto = new StelexosResponse
+        var stelexosDto = new StaffResponse
         {
             LastName = name.Split(' ')[1],
             FirstName = name.Split(' ')[0],
             Age = 30,
             Tel = "1234567890",
             Sex = Sex.Male,
-            XwrosName = "TestXwros",
+            PlaceName = "TestXwros",
             Thesi = thesi
         };
 
-        IStelexos stelexos = null!;
+        IStaff stelexos = null!;
         switch (thesi)
         {
             case Thesi.Omadarxis:
@@ -116,8 +116,8 @@ public class StaffServiceTests
                 break;
         }
 
-        _mockStelexiRepository.Setup(r => r.GetStelexosByNameInDb(thesi, name, It.IsAny<StelexosQueryParameters>())).ReturnsAsync(stelexos);
-        _mockMapper.Setup(m => m.Map<StelexosResponse>(stelexos)).Returns(new StelexosResponse()
+        _mockStelexiRepository.Setup(r => r.GetStelexosByNameInDb(thesi, name, It.IsAny<StaffQueryParameters>())).ReturnsAsync(stelexos);
+        _mockMapper.Setup(m => m.Map<StaffResponse>(stelexos)).Returns(new StaffResponse()
         {
             LastName = name.Split(' ')[1],
             FirstName = name.Split(' ')[0],
@@ -135,8 +135,8 @@ public class StaffServiceTests
         Assert.Equal(name.Split(' ')[1], result.Value.LastName);
         Assert.Equal(name.Split(' ')[0], result.Value.FirstName);
 
-        _mockStelexiRepository.Verify(r => r.GetStelexosByNameInDb(thesi, name, It.IsAny<StelexosQueryParameters>()), Times.Once);
-        _mockMapper.Verify(m => m.Map<StelexosResponse>(stelexos), Times.Once);
+        _mockStelexiRepository.Verify(r => r.GetStelexosByNameInDb(thesi, name, It.IsAny<StaffQueryParameters>()), Times.Once);
+        _mockMapper.Verify(m => m.Map<StaffResponse>(stelexos), Times.Once);
     }
 
     [Fact]
@@ -148,8 +148,8 @@ public class StaffServiceTests
             new() { LastName = "Test Omadarxis", FirstName = "Test", Sex = Sex.Male, Id = 1, Tel = "12312312" }
         };
 
-        _mockStelexiRepository.Setup(r => r.GetStelexoiAnaXwroInDb(string.Empty, It.IsAny<StelexosQueryParameters>())).ReturnsAsync(omadarxisList);
-        _mockMapper.Setup(m => m.Map<IEnumerable<StelexosResponse>>(omadarxisList)).Returns(
+        _mockStelexiRepository.Setup(r => r.GetStelexoiAnaXwroInDb(string.Empty, It.IsAny<StaffQueryParameters>())).ReturnsAsync(omadarxisList);
+        _mockMapper.Setup(m => m.Map<IEnumerable<StaffResponse>>(omadarxisList)).Returns(
         [
             new() { LastName = "Test Omadarxis", FirstName = "Test", Sex =Sex.Male, Tel = "12312312" }
         ]);
@@ -162,8 +162,8 @@ public class StaffServiceTests
         Assert.Single(result);
         Assert.Equal("Test Omadarxis", result.First().LastName);
         Assert.Equal("Test", result.First().FirstName);
-        _mockStelexiRepository.Verify(r => r.GetStelexoiAnaXwroInDb(string.Empty, It.IsAny<StelexosQueryParameters>()), Times.Once);
-        _mockMapper.Verify(m => m.Map<IEnumerable<StelexosResponse>>(omadarxisList), Times.Once);
+        _mockStelexiRepository.Verify(r => r.GetStelexoiAnaXwroInDb(string.Empty, It.IsAny<StaffQueryParameters>()), Times.Once);
+        _mockMapper.Verify(m => m.Map<IEnumerable<StaffResponse>>(omadarxisList), Times.Once);
     }
 
     [Fact]
@@ -175,8 +175,8 @@ public class StaffServiceTests
             new() { Id = 1, LastName = "Doe", FirstName = "John", Sex = Sex.Male, Age = 30, Thesi = Thesi.Tomearxis, Tel = "1234567890", Tomeas = new Tomeas { Name = "TestTomea" } }
         };
 
-        _mockStelexiRepository.Setup(r => r.GetStelexoiAnaXwroInDb(string.Empty, It.IsAny<StelexosQueryParameters>())).ReturnsAsync(tomearxes);
-        _mockMapper.Setup(m => m.Map<IEnumerable<StelexosResponse>>(It.IsAny<IEnumerable<Tomearxis>>())).Returns(new List<StelexosResponse>()
+        _mockStelexiRepository.Setup(r => r.GetStelexoiAnaXwroInDb(string.Empty, It.IsAny<StaffQueryParameters>())).ReturnsAsync(tomearxes);
+        _mockMapper.Setup(m => m.Map<IEnumerable<StaffResponse>>(It.IsAny<IEnumerable<Tomearxis>>())).Returns(new List<StaffResponse>()
         {
             new()
             {
@@ -191,7 +191,7 @@ public class StaffServiceTests
         Assert.Single(result);
         Assert.Equal("Doe", result.First().LastName);
         Assert.Equal("John", result.First().FirstName);
-        _mockStelexiRepository.Verify(r => r.GetStelexoiAnaXwroInDb(string.Empty, It.IsAny<StelexosQueryParameters>()), Times.Once);
+        _mockStelexiRepository.Verify(r => r.GetStelexoiAnaXwroInDb(string.Empty, It.IsAny<StaffQueryParameters>()), Times.Once);
     }
 
     [Fact]
@@ -212,13 +212,13 @@ public class StaffServiceTests
             }
         };
 
-        var stelexoiDtos = new List<StelexosDtoBase>
+        var stelexoiDtos = new List<StaffDtoBase>
         {
             new() { LastName = "Doe", Age = 30,Tel  = "1234567890", FirstName ="John" }
         };
 
-        _mockStelexiRepository.Setup(r => r.GetStelexoiAnaXwroInDb(koinotitaName, It.IsAny<StelexosQueryParameters>())).ReturnsAsync(stelexoi);
-        _mockMapper.Setup(m => m.Map<IEnumerable<StelexosDtoBase>>(It.IsAny<IEnumerable<Omadarxis>>())).Returns(new List<StelexosResponse>()
+        _mockStelexiRepository.Setup(r => r.GetStelexoiAnaXwroInDb(koinotitaName, It.IsAny<StaffQueryParameters>())).ReturnsAsync(stelexoi);
+        _mockMapper.Setup(m => m.Map<IEnumerable<StaffDtoBase>>(It.IsAny<IEnumerable<Omadarxis>>())).Returns(new List<StaffResponse>()
         {
             new()
             {
@@ -234,8 +234,8 @@ public class StaffServiceTests
         Assert.Equal("Doe", result.First().LastName);
         Assert.Equal("John", result.First().FirstName);
 
-        _mockStelexiRepository.Verify(r => r.GetStelexoiAnaXwroInDb(koinotitaName, It.IsAny<StelexosQueryParameters>()), Times.Once);
-        _mockMapper.Verify(m => m.Map<IEnumerable<StelexosResponse>>(stelexoi), Times.Once);
+        _mockStelexiRepository.Verify(r => r.GetStelexoiAnaXwroInDb(koinotitaName, It.IsAny<StaffQueryParameters>()), Times.Once);
+        _mockMapper.Verify(m => m.Map<IEnumerable<StaffResponse>>(stelexoi), Times.Once);
     }
 
     [Fact]
@@ -245,16 +245,16 @@ public class StaffServiceTests
         var koinotita = new Koinotita { Name = "TestKoinotita", TomeasId = 1, Id = 123 };
         var koinotarxisList = new List<Koinotarxis>
         {
-            new() { XwrosName = "Xwros1" , LastName = "Test Koinotarxis", FirstName = "Test", Id = 1 , Tel = "1231231", Thesi = Thesi.Koinotarxis, Age = 29, Sex = Sex.Female, Koinotita = koinotita }
+            new() { PlaceName = "Xwros1" , LastName = "Test Koinotarxis", FirstName = "Test", Id = 1 , Tel = "1231231", Thesi = Thesi.Koinotarxis, Age = 29, Sex = Sex.Female, Koinotita = koinotita }
         };
-        var koinotarxisDtoList = new List<StelexosResponse>
+        var koinotarxisDtoList = new List<StaffResponse>
         {
-            new() { XwrosName = "Xwros1" , LastName = "Test Koinotarxis", FirstName = "Test", Tel = "1231231", Sex = Sex.Female, Age = 29, Thesi = Thesi.Koinotarxis, SeAdeia = false }
+            new() { PlaceName = "Xwros1" , LastName = "Test Koinotarxis", FirstName = "Test", Tel = "1231231", Sex = Sex.Female, Age = 29, Thesi = Thesi.Koinotarxis, SeAdeia = false }
         };
 
-        _mockStelexiRepository.Setup(r => r.GetStelexoiAnaXwroInDb(It.IsAny<string>(), It.IsAny<StelexosQueryParameters>()))
+        _mockStelexiRepository.Setup(r => r.GetStelexoiAnaXwroInDb(It.IsAny<string>(), It.IsAny<StaffQueryParameters>()))
                               .ReturnsAsync(koinotarxisList);
-        _mockMapper.Setup(m => m.Map<IEnumerable<StelexosResponse>>(koinotarxisList))
+        _mockMapper.Setup(m => m.Map<IEnumerable<StaffResponse>>(koinotarxisList))
                    .Returns(koinotarxisDtoList);
 
         // Act
@@ -265,8 +265,8 @@ public class StaffServiceTests
         Assert.Single(result);
         Assert.Equal("Test Koinotarxis", result.First().LastName);
         Assert.Equal("Test", result.First().FirstName);
-        _mockStelexiRepository.Verify(r => r.GetStelexoiAnaXwroInDb(koinotita.Name, It.IsAny<StelexosQueryParameters>()), Times.Once);
-        _mockMapper.Verify(m => m.Map<IEnumerable<StelexosResponse>>(koinotarxisList), Times.Once);
+        _mockStelexiRepository.Verify(r => r.GetStelexoiAnaXwroInDb(koinotita.Name, It.IsAny<StaffQueryParameters>()), Times.Once);
+        _mockMapper.Verify(m => m.Map<IEnumerable<StaffResponse>>(koinotarxisList), Times.Once);
     }
 
     [Fact]
@@ -278,13 +278,13 @@ public class StaffServiceTests
         {
             new() { LastName = "Test KoinotarxisL", FirstName = "Test KoinotarxisF", Id = 1 , Tel = "1231231", Sex = Sex.Female, Age = 19 , Thesi = Thesi.Koinotarxis }
         };
-        var koinotarxisDtoList = new List<StelexosDtoBase>
+        var koinotarxisDtoList = new List<StaffDtoBase>
         {
             new() { LastName = "Test KoinotarxisL", FirstName = "Test KoinotarxisF", Tel = "1231231" , Sex = Sex.Female}
         };
 
-        _mockStelexiRepository.Setup(r => r.GetStelexoiAnaXwroInDb(tomeaDto.Name, It.IsAny<StelexosQueryParameters>())).ReturnsAsync(koinotarxisList);
-        _mockMapper.Setup(m => m.Map<IEnumerable<StelexosResponse>>(koinotarxisList)).Returns(new List<StelexosResponse>
+        _mockStelexiRepository.Setup(r => r.GetStelexoiAnaXwroInDb(tomeaDto.Name, It.IsAny<StaffQueryParameters>())).ReturnsAsync(koinotarxisList);
+        _mockMapper.Setup(m => m.Map<IEnumerable<StaffResponse>>(koinotarxisList)).Returns(new List<StaffResponse>
         {
             new() { LastName = "Test", FirstName = "KoinotarxisF", Tel = "1231231" }
         });
@@ -297,8 +297,8 @@ public class StaffServiceTests
         Assert.Single(result);
         Assert.Equal("KoinotarxisF", result.First().FirstName);
         Assert.Equal("Test", result.First().LastName);
-        _mockStelexiRepository.Verify(r => r.GetStelexoiAnaXwroInDb(tomeaDto.Name, It.IsAny<StelexosQueryParameters>()), Times.Once);
-        _mockMapper.Verify(m => m.Map<IEnumerable<StelexosResponse>>(koinotarxisList), Times.Once);
+        _mockStelexiRepository.Verify(r => r.GetStelexoiAnaXwroInDb(tomeaDto.Name, It.IsAny<StaffQueryParameters>()), Times.Once);
+        _mockMapper.Verify(m => m.Map<IEnumerable<StaffResponse>>(koinotarxisList), Times.Once);
     }
 
     [Fact]
@@ -311,8 +311,8 @@ public class StaffServiceTests
             new() { FirstName = "Test", LastName = "Omadarxis", Sex = Sex.Female, Id = 1, Tel = "12313121" }
         };
 
-        _mockStelexiRepository.Setup(r => r.GetStelexoiAnaXwroInDb(koinotita.Name, It.IsAny<StelexosQueryParameters>())).ReturnsAsync(omadarxisList);
-        _mockMapper.Setup(m => m.Map<IEnumerable<StelexosResponse>>(omadarxisList)).Returns(new List<StelexosResponse>()
+        _mockStelexiRepository.Setup(r => r.GetStelexoiAnaXwroInDb(koinotita.Name, It.IsAny<StaffQueryParameters>())).ReturnsAsync(omadarxisList);
+        _mockMapper.Setup(m => m.Map<IEnumerable<StaffResponse>>(omadarxisList)).Returns(new List<StaffResponse>()
         {
             new()
             {
@@ -329,8 +329,8 @@ public class StaffServiceTests
         Assert.Single(result);
         Assert.Equal("Test", result.First().FirstName);
         Assert.Equal("Omadarxis", result.First().LastName);
-        _mockStelexiRepository.Verify(r => r.GetStelexoiAnaXwroInDb(koinotita.Name, It.IsAny<StelexosQueryParameters>()), Times.Once);
-        _mockMapper.Verify(m => m.Map<IEnumerable<StelexosResponse>>(omadarxisList), Times.Once);
+        _mockStelexiRepository.Verify(r => r.GetStelexoiAnaXwroInDb(koinotita.Name, It.IsAny<StaffQueryParameters>()), Times.Once);
+        _mockMapper.Verify(m => m.Map<IEnumerable<StaffResponse>>(omadarxisList), Times.Once);
     }
 
     [Fact]
@@ -343,8 +343,8 @@ public class StaffServiceTests
             new() { LastName = "Omadarxis", FirstName  = "John", Sex = Sex.Female, Id = 1, Tel = "122345678" }
         };
 
-        _mockStelexiRepository.Setup(r => r.GetStelexoiAnaXwroInDb(tomeaDto.Name, It.IsAny<StelexosQueryParameters>())).ReturnsAsync(omadarxisList);
-        _mockMapper.Setup(m => m.Map<IEnumerable<StelexosDtoBase>>(omadarxisList)).Returns(new List<StelexosResponse>()
+        _mockStelexiRepository.Setup(r => r.GetStelexoiAnaXwroInDb(tomeaDto.Name, It.IsAny<StaffQueryParameters>())).ReturnsAsync(omadarxisList);
+        _mockMapper.Setup(m => m.Map<IEnumerable<StaffDtoBase>>(omadarxisList)).Returns(new List<StaffResponse>()
         {
             new()
             {
@@ -360,8 +360,8 @@ public class StaffServiceTests
         Assert.Single(result);
         Assert.Equal("Omadarxis", result.First().LastName);
         Assert.Equal("John", result.First().FirstName);
-        _mockStelexiRepository.Verify(r => r.GetStelexoiAnaXwroInDb(tomeaDto.Name, It.IsAny<StelexosQueryParameters>()), Times.Once);
-        _mockMapper.Verify(m => m.Map<IEnumerable<StelexosResponse>>(omadarxisList), Times.Once);
+        _mockStelexiRepository.Verify(r => r.GetStelexoiAnaXwroInDb(tomeaDto.Name, It.IsAny<StaffQueryParameters>()), Times.Once);
+        _mockMapper.Verify(m => m.Map<IEnumerable<StaffResponse>>(omadarxisList), Times.Once);
     }
     #endregion
 
@@ -388,7 +388,7 @@ public class StaffServiceTests
             Age = 30,
             Sex = Sex.Male,
             Tel = "11111111",
-            XwrosName = "TestXwros",
+            PlaceName = "TestXwros",
             Thesi = Thesi.Omadarxis
         };
         var omadarxis = new Omadarxis
@@ -405,7 +405,7 @@ public class StaffServiceTests
 
         _mockMapper.Setup(m => m.Map<Omadarxis>(It.IsAny<CreateStelexosRequest>())).Returns(omadarxis);
         _mockStelexiRepository.Setup(r => r.AddStelexosInDb(It.IsAny<Omadarxis>())).ReturnsAsync(true);
-        _stelexosValidator.Setup(v => v.ValidateAsync(It.IsAny<StelexosDtoBase>(), default))
+        _stelexosValidator.Setup(v => v.ValidateAsync(It.IsAny<StaffDtoBase>(), default))
                           .ReturnsAsync(new ValidationResult());
 
         // Act
@@ -453,35 +453,35 @@ public class StaffServiceTests
     {
         // Arrange
         var id = 1 + Random.Shared.Next(1, 100);
-        var newSkiniName = "NewTestSkini";
+        var newHouseName = "NewTestSkini";
         var existingOmadarxis = new Omadarxis
         {
             Id = id,
             Thesi = Thesi.Omadarxis,
-            XwrosName = "OldSkini"
+            PlaceName = "OldSkini"
         };
-        var omadarxisRequest = new UpdateStelexosRequest
+        var omadarxisRequest = new UpdateStaffRequest
         {
             Thesi = Thesi.Omadarxis,
             FirstName = "FirstName",
             LastName = "LastName",
             Tel = "1234567890",
-            XwrosName = newSkiniName,
+            PlaceName = newHouseName,
             Age = 27,
             Sex = Sex.Female
         };
 
         _mockStelexiRepository.Setup(r => r.GetStelexosByIdInDb(Thesi.Omadarxis, id)).ReturnsAsync(existingOmadarxis);
-        _mockStelexiRepository.Setup(r => r.HasPlaceAnotherStelexosInDb(Thesi.Omadarxis, id, newSkiniName)).ReturnsAsync(false);
-        _mockStelexiRepository.Setup(r => r.UpdateStelexosInDb(id, It.IsAny<IStelexos>())).ReturnsAsync(true);
+        _mockStelexiRepository.Setup(r => r.HasPlaceAnotherStelexosInDb(Thesi.Omadarxis, id, newHouseName)).ReturnsAsync(false);
+        _mockStelexiRepository.Setup(r => r.UpdateStelexosInDb(id, It.IsAny<IStaff>())).ReturnsAsync(true);
 
         // Act
         var result = await _stelexiService.UpdateStelexos(id, omadarxisRequest);
 
         // Assert
         Assert.True(result.IsSuccess);
-        _mockStelexiRepository.Verify(r => r.HasPlaceAnotherStelexosInDb(Thesi.Omadarxis, id, newSkiniName), Times.Once);
-        _mockStelexiRepository.Verify(r => r.UpdateStelexosInDb(id, It.IsAny<IStelexos>()), Times.Once);
+        _mockStelexiRepository.Verify(r => r.HasPlaceAnotherStelexosInDb(Thesi.Omadarxis, id, newHouseName), Times.Once);
+        _mockStelexiRepository.Verify(r => r.UpdateStelexosInDb(id, It.IsAny<IStaff>()), Times.Once);
     }
 
     [Fact]
@@ -489,14 +489,14 @@ public class StaffServiceTests
     {
         // Arrange
         var omadarxisId = 1 + Random.Shared.Next(1, 100);
-        var newSkiniName = "NewTestSkini";
+        var newHouseName = "NewTestSkini";
         var existingOmadarxis = new Omadarxis
         {
             Id = omadarxisId,
             Thesi = Thesi.Omadarxis,
-            XwrosName = "Skini1"
+            PlaceName = "Skini1"
         };
-        var omadarxis = new UpdateStelexosRequest
+        var omadarxis = new UpdateStaffRequest
         {
             Thesi = Thesi.Omadarxis,
             FirstName = "FirstNaame",
@@ -504,20 +504,20 @@ public class StaffServiceTests
             Tel = "12345678290",
             Age = 27,
             Sex = Sex.Male,
-            XwrosName = newSkiniName
+            PlaceName = newHouseName
         };
 
         _mockStelexiRepository.Setup(r => r.GetStelexosByIdInDb(Thesi.Omadarxis, omadarxisId)).ReturnsAsync(existingOmadarxis);
-        _mockStelexiRepository.Setup(r => r.HasPlaceAnotherStelexosInDb(Thesi.Omadarxis, omadarxisId, newSkiniName)).ReturnsAsync(true);
-        _mockStelexiRepository.Setup(r => r.UpdateStelexosInDb(omadarxisId, It.IsAny<IStelexos>())).ReturnsAsync(true);
+        _mockStelexiRepository.Setup(r => r.HasPlaceAnotherStelexosInDb(Thesi.Omadarxis, omadarxisId, newHouseName)).ReturnsAsync(true);
+        _mockStelexiRepository.Setup(r => r.UpdateStelexosInDb(omadarxisId, It.IsAny<IStaff>())).ReturnsAsync(true);
 
         // Act
         var result = await _stelexiService.UpdateStelexos(omadarxisId, omadarxis);
 
         // Assert
         Assert.True(result.IsFailed);
-        _mockStelexiRepository.Verify(r => r.HasPlaceAnotherStelexosInDb(Thesi.Omadarxis, omadarxisId, newSkiniName), Times.Once);
-        _mockStelexiRepository.Verify(r => r.UpdateStelexosInDb(It.IsAny<int>(), It.IsAny<IStelexos>()), Times.Never);
+        _mockStelexiRepository.Verify(r => r.HasPlaceAnotherStelexosInDb(Thesi.Omadarxis, omadarxisId, newHouseName), Times.Once);
+        _mockStelexiRepository.Verify(r => r.UpdateStelexosInDb(It.IsAny<int>(), It.IsAny<IStaff>()), Times.Never);
     }
 
     #region UPDATE
@@ -536,23 +536,23 @@ public class StaffServiceTests
             FirstName = "FirstName",
             LastName = "LastName",
             Age = 30,
-            XwrosName = "TestXwros",
+            PlaceName = "TestXwros",
             Tel = "1234567890",
             Thesi = thesi
         };
 
-        var updateStelexosRequest = new UpdateStelexosRequest
+        var UpdateStaffRequest = new UpdateStaffRequest
         {
             FirstName = createStelexosRequest.FirstName,
             LastName = createStelexosRequest.LastName,
             Age = 30,
             Tel = "1234567890",
-            XwrosName = "TestXwros",
+            PlaceName = "TestXwros",
             Thesi = thesi,
             Sex = Sex.Male
         };
 
-        IStelexos stelexos = null!;
+        IStaff stelexos = null!;
         switch (thesi)
         {
             case Thesi.Omadarxis:
@@ -566,7 +566,7 @@ public class StaffServiceTests
                     Id = id,
                     Sex = Sex.Female,
                     Skini = new Skini { Id = 1, Name = "TestSkini" },
-                    XwrosName = createStelexosRequest.XwrosName
+                    PlaceName = createStelexosRequest.PlaceName
                 };
                 _mockMapper.Setup(m => m.Map<Omadarxis>(createStelexosRequest))
                            .Returns((Omadarxis)stelexos);
@@ -580,7 +580,7 @@ public class StaffServiceTests
                     Id = id,
                     Tel = createStelexosRequest.Tel,
                     Thesi = Thesi.Koinotarxis,
-                    XwrosName = createStelexosRequest.XwrosName,
+                    PlaceName = createStelexosRequest.PlaceName,
                     Sex = Sex.Female,
                     Koinotita = new Koinotita { Name = "TestKoinotita" },
                 };
@@ -597,7 +597,7 @@ public class StaffServiceTests
                     Sex = Sex.Female,
                     Tel = createStelexosRequest.Tel,
                     Thesi = Thesi.Tomearxis,
-                    XwrosName = createStelexosRequest.XwrosName,
+                    PlaceName = createStelexosRequest.PlaceName,
                     Koinotarxes = [],
                     Tomeas = new Tomeas { Name = "TestTomea" }
                 };
@@ -614,7 +614,7 @@ public class StaffServiceTests
                     Tel = createStelexosRequest.Tel,
                     Thesi = Thesi.Ekpaideutis,
                     Sex = Sex.Female,
-                    XwrosName = createStelexosRequest.XwrosName
+                    PlaceName = createStelexosRequest.PlaceName
                 };
                 _mockMapper.Setup(m => m.Map<Ekpaideutis>(createStelexosRequest))
                            .Returns((Ekpaideutis)stelexos);
@@ -622,12 +622,12 @@ public class StaffServiceTests
             default:
                 throw new ArgumentException("Invalid Thesi", nameof(thesi));
         }
-        _mockStelexiRepository.Setup(r => r.AddStelexosInDb(It.Is<IStelexos>(s =>
+        _mockStelexiRepository.Setup(r => r.AddStelexosInDb(It.Is<IStaff>(s =>
                                                                              s.LastName == createStelexosRequest.LastName &&
                                                                              s.FirstName == createStelexosRequest.FirstName &&
                                                                              s.Age == createStelexosRequest.Age &&
                                                                              s.Tel == createStelexosRequest.Tel &&
-                                                                             s.XwrosName == createStelexosRequest.XwrosName &&
+                                                                             s.PlaceName == createStelexosRequest.PlaceName &&
                                                                              s.Thesi == createStelexosRequest.Thesi)))
                               .ReturnsAsync(true)
                               .Verifiable();
@@ -636,14 +636,14 @@ public class StaffServiceTests
         _mockStelexiRepository.Setup(r => r.UpdateStelexosInDb(id, stelexos))
                               .ReturnsAsync(true);
 
-        _mockMapper.Setup(m => m.Map<IStelexos>(createStelexosRequest))
+        _mockMapper.Setup(m => m.Map<IStaff>(createStelexosRequest))
                    .Returns(stelexos);
-        _mockMapper.Setup(m => m.Map<IStelexos>(updateStelexosRequest))
+        _mockMapper.Setup(m => m.Map<IStaff>(UpdateStaffRequest))
                    .Returns(stelexos);
-        _mockMapper.Setup(m => m.Map(updateStelexosRequest, stelexos))
+        _mockMapper.Setup(m => m.Map(UpdateStaffRequest, stelexos))
                    .Returns(stelexos);
 
-        _stelexosValidator.Setup(v => v.ValidateAsync(It.IsAny<StelexosDtoBase>(), default))
+        _stelexosValidator.Setup(v => v.ValidateAsync(It.IsAny<StaffDtoBase>(), default))
                           .ReturnsAsync(new ValidationResult());
 
         // Act
@@ -651,14 +651,14 @@ public class StaffServiceTests
 
         Assert.True(additionResult.IsSuccess);
 
-        var updateResult = await _stelexiService.UpdateStelexos(id, updateStelexosRequest);
+        var updateResult = await _stelexiService.UpdateStelexos(id, UpdateStaffRequest);
 
         // Assert
         Assert.True(updateResult.IsSuccess);
         _mockStelexiRepository.Verify(r => r.UpdateStelexosInDb(id, stelexos), Times.Once);
 
-        _mockMapper.Verify(m => m.Map<IStelexos>(createStelexosRequest), Times.Once);
-        _mockMapper.Verify(m => m.Map(updateStelexosRequest, stelexos), Times.Once);
+        _mockMapper.Verify(m => m.Map<IStaff>(createStelexosRequest), Times.Once);
+        _mockMapper.Verify(m => m.Map(UpdateStaffRequest, stelexos), Times.Once);
     }
 
     [Fact]

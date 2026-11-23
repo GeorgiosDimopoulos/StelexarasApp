@@ -6,25 +6,25 @@ namespace StelexarasApp.Mobile.ViewModels.TeamsViewModels;
 
 public class SkiniViewModel : INotifyPropertyChanged
 {
-    private readonly IPaidiaService _paidiaService;
+    private readonly IChildrenService _childrenService;
     
     public Skini Skini { get; set; }
 
-    public SkiniViewModel(SkiniResponse skini, IPaidiaService paidiaService, IMapper mapper)
+    public SkiniViewModel(SkiniResponse skini, IChildrenService childrenService, IMapper mapper)
     {
         this.Skini = mapper.Map<Skini>(skini);
-        _paidiaService = paidiaService;
+        _childrenService = childrenService;
     }
 
-    public async Task<bool> AddPaidiAsync(CreatePaidiRequest paidiDto)
+    public async Task<bool> AddChildAsync(CreateChildRequest childDto)
     {
-        if (string.IsNullOrEmpty(paidiDto.FirstName) || string.IsNullOrEmpty(paidiDto.LastName) || string.IsNullOrEmpty(paidiDto.SkiniName))
+        if (string.IsNullOrEmpty(childDto.FirstName) || string.IsNullOrEmpty(childDto.LastName) || string.IsNullOrEmpty(childDto.HouseName))
             return false;
 
-        var result = await _paidiaService.CreatePaidiInService(paidiDto);
+        var result = await _childrenService.CreateChildInService(childDto);
         if (result.IsSuccess)
         {
-            OnPropertyChanged(nameof(Skini.Paidia));
+            OnPropertyChanged(nameof(Skini.Children));
             return true;
         }
         return false;

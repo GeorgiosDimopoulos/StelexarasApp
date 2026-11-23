@@ -1,6 +1,6 @@
 ﻿namespace StelexarasApp.Library.QueryParameters.People;
 
-public class OmadarxisQueryParameters : StelexosQueryParameters
+public class OmadarxisQueryParameters : StaffQueryParameters
 {
-    public bool IncludePaidia { get; set; } = false;
+    public bool IncludeChildren { get; set; } = false;
 }

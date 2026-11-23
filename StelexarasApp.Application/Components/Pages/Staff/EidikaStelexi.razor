@@ -5,7 +5,7 @@
 @using StelexarasApp.Library.Models.Atoma.Staff
 
 @inject IAuthClient AuthClient
-@inject IStelexiApi StelexiApi
+@inject IStaffApi StelexiApi
 @inject IDialogService DialogService
 @inject NavigationManager Navigation
 
@@ -21,7 +21,7 @@
                     <MudCard onclick="@(() => OpenStelexos(eidiko))" Style="cursor:pointer; transition:0.2s;">
                         <MudCardContent>
                             <MudText Typo="Typo.h6">@eidiko.LastName @eidiko.FirstName</MudText>
-                            <MudText Typo="Typo.subtitle2">@eidiko.XwrosName</MudText>
+                            <MudText Typo="Typo.subtitle2">@eidiko.PlaceName</MudText>
                             <MudText Typo="Typo.subtitle2">@eidiko.Tel</MudText>
                         </MudCardContent>
                     </MudCard>
@@ -31,14 +31,14 @@
     </MudGrid>
 </div>
 @code {
-    private IEnumerable<StelexosResponse> eidika = new List<StelexosResponse>();
+    private IEnumerable<StaffResponse> eidika = new List<StaffResponse>();
 
     protected override async Task OnInitializedAsync()
     {
-        eidika = await StelexiApi.GetStelexi(Thesi.Eidiko, new());       
+        eidika = await StelexiApi.GetStaff(Thesi.Eidiko, new());       
     }
 
-    private async Task OpenStelexos(StelexosResponse stelexos)
+    private async Task OpenStelexos(StaffResponse stelexos)
     {
         if (stelexos is null || stelexos.Id <= 0)
             return;

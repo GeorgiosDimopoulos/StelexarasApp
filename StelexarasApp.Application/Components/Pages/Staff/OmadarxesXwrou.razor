@@ -3,7 +3,7 @@
 @using StelexarasApp.Library.Dtos.People.Staff
 @using StelexarasApp.Library.Models.Atoma.Staff
 
-@inject IStelexiApi StelexiApi
+@inject IStaffApi StelexiApi
 @inject NavigationManager Navigation
 @inject IDialogService DialogService
 
@@ -29,14 +29,14 @@
 
 @code {
     private string _searchText = string.Empty;
-    private IEnumerable<StelexosResponse> _omadarxesXwrou = new List<StelexosResponse>();
+    private IEnumerable<StaffResponse> _omadarxesXwrou = new List<StaffResponse>();
 
     protected override async Task OnInitializedAsync()
     {
-        _omadarxesXwrou = await StelexiApi.GetStelexi(Thesi.Omadarxis, new());
+        _omadarxesXwrou = await StelexiApi.GetStaff(Thesi.Omadarxis, new());
     }
 
-    private async Task OpenStelexos(StelexosResponse stelexos)
+    private async Task OpenStelexos(StaffResponse stelexos)
     {
         if (stelexos is null || stelexos.Id <= 0)
             return;

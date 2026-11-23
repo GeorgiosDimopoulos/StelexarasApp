@@ -16,7 +16,7 @@ public class AppDbContext : DbContext
     public DbSet<Ekpaideutis> Ekpaideutes { get; set; }
     public DbSet<Anwtatos> Anwtata { get; set; }
     public DbSet<Anwtatos> EidikoStelexos { get; set; }
-    public DbSet<Paidi> Paidia { get; set; }
+    public DbSet<Child> Children { get; set; }
     public DbSet<Parent> Parents { get; set; }
 
     public DbSet<Koinotita> Koinotites { get; set; }
@@ -93,13 +93,13 @@ public class AppDbContext : DbContext
         modelBuilder.Entity<Anwtatos>().Property(o => o.Tel).IsRequired().HasMaxLength(100);
         modelBuilder.Entity<EidikoStelexos>().Property(o => o.Tel).IsRequired().HasMaxLength(100);
 
-        modelBuilder.Entity<Paidi>().Property(o => o.Sex).IsRequired();
-        modelBuilder.Entity<Paidi>().Property(o => o.PaidiType).IsRequired();
-        modelBuilder.Entity<Paidi>().Property(o => o.SkiniId).IsRequired();
-        modelBuilder.Entity<Paidi>().Property(o => o.SeAdeia).IsRequired().HasDefaultValue(false);
-        modelBuilder.Entity<Paidi>().Property(o => o.FirstName).IsRequired().HasMaxLength(20);
-        modelBuilder.Entity<Paidi>().Property(o => o.LastName).IsRequired().HasMaxLength(100);
-        modelBuilder.Entity<Paidi>().Property(o => o.ParentId).IsRequired();
+        modelBuilder.Entity<Child>().Property(o => o.Sex).IsRequired();
+        modelBuilder.Entity<Child>().Property(o => o.ChildType).IsRequired();
+        modelBuilder.Entity<Child>().Property(o => o.SkiniId).IsRequired();
+        modelBuilder.Entity<Child>().Property(o => o.IsOnLeave).IsRequired().HasDefaultValue(false);
+        modelBuilder.Entity<Child>().Property(o => o.FirstName).IsRequired().HasMaxLength(20);
+        modelBuilder.Entity<Child>().Property(o => o.LastName).IsRequired().HasMaxLength(100);
+        modelBuilder.Entity<Child>().Property(o => o.ParentId).IsRequired();
 
         modelBuilder.Entity<Parent>().Property(o => o.Phone).IsRequired().HasMaxLength(20);
         modelBuilder.Entity<Parent>().Property(o => o.FirstName).IsRequired().HasMaxLength(20);
@@ -108,15 +108,15 @@ public class AppDbContext : DbContext
 
     private static void OnModelsRelationsCreating(ModelBuilder modelBuilder)
     {
-        modelBuilder.Entity<Paidi>()
+        modelBuilder.Entity<Child>()
             .HasOne(p => p.Skini)
-            .WithMany(s => s.Paidia)
+            .WithMany(s => s.Children)
             .HasForeignKey(p => p.SkiniId)
             .OnDelete(DeleteBehavior.Cascade);
 
-        modelBuilder.Entity<Paidi>()
+        modelBuilder.Entity<Child>()
             .HasOne(p => p.Parent)
-            .WithMany(p => p.Paidia)
+            .WithMany(p => p.Children)
             .HasForeignKey(p => p.ParentId)
             .OnDelete(DeleteBehavior.Restrict);
 
@@ -154,12 +154,13 @@ public class AppDbContext : DbContext
            .HasForeignKey(sk => sk.KoinotitaId)
            .OnDelete(DeleteBehavior.Restrict);
 
-        modelBuilder.Entity<Paidi>().ToTable(t => t.HasCheckConstraint("CK_Paidia_Sex", "[Sex] IN (0, 1)"));
+        modelBuilder.Entity<Child>().ToTable(t => t.HasCheckConstraint("CK_Paidia_Sex", "[Sex] IN (0, 1)"));
     }
 
     private static void OnModelsRulesCreating(ModelBuilder modelBuilder)
     {
-        modelBuilder.Entity<Paidi>().HasKey(p => p.Id);
+        modelBuilder.Entity<Child>().ToTable("Paidia");
+        modelBuilder.Entity<Child>().HasKey(p => p.Id);
         modelBuilder.Entity<Omadarxis>().HasKey(o => o.Id);
         modelBuilder.Entity<Koinotarxis>().HasKey(k => k.Id);
         modelBuilder.Entity<Tomearxis>().HasKey(t => t.Id);
@@ -178,7 +179,7 @@ public class AppDbContext : DbContext
         modelBuilder.Entity<Koinotita>().Property(k => k.Id).ValueGeneratedOnAdd();
         modelBuilder.Entity<Tomeas>().Property(t => t.Id).ValueGeneratedOnAdd();
 
-        modelBuilder.Entity<Paidi>().Property(om => om.Id).ValueGeneratedOnAdd();
+        modelBuilder.Entity<Child>().Property(om => om.Id).ValueGeneratedOnAdd();
         modelBuilder.Entity<Omadarxis>().Property(om => om.Id).ValueGeneratedOnAdd();
         modelBuilder.Entity<Koinotarxis>().Property(k => k.Id).ValueGeneratedOnAdd();
         modelBuilder.Entity<Tomearxis>().Property(t => t.Id).ValueGeneratedOnAdd();

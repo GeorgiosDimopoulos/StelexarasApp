@@ -4,12 +4,12 @@ namespace StelexarasApp.Services.Interfaces.People;
 
 public interface IStaffService
 {
-    Task<IEnumerable<StelexosResponse>> GetStelexi(Thesi? thesi, StelexosQueryParameters stelexosQueryParameters);
-    Task<IEnumerable<StelexosResponse>> GetStelexoiAnaXwro(string xwros, StelexosQueryParameters stelexosQueryParameters);
-    Task<Result<StelexosResponse>> GetStelexosByName(Thesi thesi, string n, StelexosQueryParameters stelexosQueryParameters);
-    Task<Result<StelexosResponse>> GetStelexosById(Thesi thesi, int id, StelexosQueryParameters stelexosQueryParameters);
+    Task<IEnumerable<StaffResponse>> GetStaff(Thesi? thesi, StaffQueryParameters StaffQueryParameters);
+    Task<IEnumerable<StaffResponse>> GetStaffByPlace(string place, StaffQueryParameters StaffQueryParameters);
+    Task<Result<StaffResponse>> GetStaffByName(Thesi thesi, string name, StaffQueryParameters StaffQueryParameters);
+    Task<Result<StaffResponse>> GetStaffById(Thesi thesi, int id, StaffQueryParameters StaffQueryParameters);
 
-    Task<Result> CreateStelexos(CreateStelexosRequest entity);
-    Task<Result> UpdateStelexos(int id, UpdateStelexosRequest entity);
-    Task<Result> DeleteStelexos(int id);
+    Task<Result> CreateStaff(CreateStaffRequest entity);
+    Task<Result> UpdateStaff(int id, UpdateStaffRequest entity);
+    Task<Result> DeleteStaff(int id);
 }

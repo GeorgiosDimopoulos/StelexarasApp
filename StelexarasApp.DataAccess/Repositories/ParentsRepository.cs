@@ -7,7 +7,7 @@ namespace StelexarasApp.DataAccess.Repositories;
 public class ParentsRepository(AppDbContext dbContext, ILoggerFactory loggerFactory) : IParentsRepository
 {
     private readonly AppDbContext _dbContext = dbContext;
-    private readonly ILogger<PaidiaRepository> _logger = loggerFactory.CreateLogger<PaidiaRepository>();
+    private readonly ILogger<ChildRepository> _logger = loggerFactory.CreateLogger<ChildRepository>();
 
     public async Task<IEnumerable<Parent>> GetParentsInDb(ParentQueryParameters? queryParameters)
     {
@@ -16,16 +16,16 @@ public class ParentsRepository(AppDbContext dbContext, ILoggerFactory loggerFact
 
     public async Task<Parent> GetParentByIdInDb(int id, ParentQueryParameters? parentQueryParameters)
     {
-        var query = _dbContext.Parents.Include(p => p.Paidia);
+        var query = _dbContext.Parents.Include(p => p.Children);
         return await query.FirstOrDefaultAsync(p => p.Id == id) ?? throw new KeyNotFoundException($"Parent with Id {id} not found.");
     }
 
     public async Task<Parent> GetParentByChildIdInDb(int childId, ParentQueryParameters? parentQueryParameters)
     {
-        var paidi = await _dbContext.Paidia.FirstOrDefaultAsync(p => p.Id == childId);
-        if (paidi == null)
-            throw new KeyNotFoundException($"Paidi with Id {childId} not found.");
-        return paidi.Parent ?? throw new KeyNotFoundException($"Parent with Child Id {childId} not found.");
+        var child = await _dbContext.Children.FirstOrDefaultAsync(p => p.Id == childId);
+        if (child == null)
+            throw new KeyNotFoundException($"Child with Id {childId} not found.");
+        return child.Parent ?? throw new KeyNotFoundException($"Parent with Child Id {childId} not found.");
     }
 
     public async Task<Parent> GetParentByNameInDb(string name, ParentQueryParameters? parentQueryParameters)

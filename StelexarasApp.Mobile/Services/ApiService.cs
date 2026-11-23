@@ -11,14 +11,14 @@ public class ApiService : IApiService
         _httpClient = httpClient;
     }
 
-    public async Task<List<IStelexos>> GetStelexi()
+    public async Task<List<IStaff>> GetStelexi()
     {
         var response = await _httpClient.GetAsync("https://localhost:5001/api/stelexi");
         response.EnsureSuccessStatusCode();
-        return await response.Content.ReadFromJsonAsync<List<IStelexos>>() ?? [];
+        return await response.Content.ReadFromJsonAsync<List<IStaff>>() ?? [];
     }
 
-    public async Task CreateStelexos(IStelexos stelexos)
+    public async Task CreateStelexos(IStaff stelexos)
     {
         var response = await _httpClient.PostAsJsonAsync("https://localhost:5001/api/stelexi", stelexos);
         response.EnsureSuccessStatusCode();
@@ -30,7 +30,7 @@ public class ApiService : IApiService
         response.EnsureSuccessStatusCode();
     }
 
-    public async Task UpdateStelexos(IStelexos stelexos)
+    public async Task UpdateStelexos(IStaff stelexos)
     {
         var response = await _httpClient.PutAsJsonAsync($"https://localhost:5001/api/stelexi/{stelexos.Id}", stelexos);
         response.EnsureSuccessStatusCode();

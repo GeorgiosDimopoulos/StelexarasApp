@@ -81,7 +81,7 @@ public class StaffRepositoryDbTests
             FirstName = "TestF" + Guid.NewGuid().ToString(),
             Tel = "123-456-789" + Guid.NewGuid().ToString().Substring(0, 3),
             Age = 30,
-            XwrosName = "TestSkini",
+            PlaceName = "TestSkini",
             Sex = Sex.Male
         };
 
@@ -185,16 +185,16 @@ public class StaffRepositoryDbTests
     public async Task HasPlaceAnotherStelexosInDb_ShouldReturnTrue_WhenAnotherOmadarxisExists()
     {
         // Arrange
-        var skiniName = "Test Skini";
+        var HouseName = "Test Skini";
 
-        var stelexos = new Omadarxis { Id = 3, Thesi = Thesi.Omadarxis, LastName = "Test Name", FirstName = "TestF", Tel = "123-456-7890", XwrosName = skiniName };
-        var stelexos2 = new Omadarxis { Id = 4, Thesi = Thesi.Omadarxis, LastName = "Test Name", FirstName = "TestF", Tel = "123-456-7890", XwrosName = skiniName };
+        var stelexos = new Omadarxis { Id = 3, Thesi = Thesi.Omadarxis, LastName = "Test Name", FirstName = "TestF", Tel = "123-456-7890", PlaceName = HouseName };
+        var stelexos2 = new Omadarxis { Id = 4, Thesi = Thesi.Omadarxis, LastName = "Test Name", FirstName = "TestF", Tel = "123-456-7890", PlaceName = HouseName };
 
         await _dbContext.Omadarxes!.AddRangeAsync(stelexos, stelexos2);
         await _dbContext.SaveChangesAsync();
 
         // Act
-        var result1 = await _stelexiRepository.HasPlaceAnotherStelexosInDb(Thesi.Omadarxis, stelexos.Id, skiniName);
+        var result1 = await _stelexiRepository.HasPlaceAnotherStelexosInDb(Thesi.Omadarxis, stelexos.Id, HouseName);
         
         // Assert
         Assert.True(result1);

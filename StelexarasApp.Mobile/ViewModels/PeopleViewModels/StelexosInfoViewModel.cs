@@ -9,9 +9,9 @@ namespace StelexarasApp.Mobile.ViewModels.PeopleViewModels
         private readonly int Id;
         private readonly IStaffService _stelexiService;
         private readonly bool skiniIsChanged;
-        private StelexosDtoBase _stelexos;
+        private StaffDtoBase _stelexos;
 
-        public StelexosDtoBase Stelexos
+        public StaffDtoBase Stelexos
         {
             get => _stelexos;
             set
@@ -28,7 +28,7 @@ namespace StelexarasApp.Mobile.ViewModels.PeopleViewModels
         public ICommand SaveStelexosCommand { get; }
         public string StatusMessage { get; set; } = string.Empty;
 
-        public StelexosInfoViewModel(StelexosDtoBase stelexos, int id, IStaffService stelexiService)
+        public StelexosInfoViewModel(StaffDtoBase stelexos, int id, IStaffService stelexiService)
         {
             _stelexiService = stelexiService;
             skiniIsChanged = false;
@@ -39,7 +39,7 @@ namespace StelexarasApp.Mobile.ViewModels.PeopleViewModels
 
         public async Task<bool> DeleteStelexos()
         {
-            var res = await _stelexiService.DeleteStelexos(Id);
+            var res = await _stelexiService.DeleteStaff(Id);
             if (res.IsSuccess)
             {
                 StatusMessage = "Delete successful";
@@ -57,15 +57,15 @@ namespace StelexarasApp.Mobile.ViewModels.PeopleViewModels
             //if (skiniIsChanged)
             //    await MoveOmadarxisToAnotherSkini();
 
-            var request = new UpdateStelexosRequest();
-            var result = await _stelexiService.UpdateStelexos(Id, request);
+            var request = new UpdateStaffRequest();
+            var result = await _stelexiService.UpdateStaff(Id, request);
             StatusMessage = result.IsSuccess ? "Save successful" : $"Save failed: {result.Errors.FirstOrDefault()?.Message}";
             OnPropertyChanged(nameof(Stelexos));
         }
 
         public async Task MoveOmadarxisToAnotherSkini()
         {
-            //var result = await _stelexiService.UpdateStelexos(Thesi.Omadarxis, Id, Stelexos.XwrosName);
+            //var result = await _stelexiService.UpdateStaff(Thesi.Omadarxis, Id, Stelexos.PlaceName);
             //if (result.IsSuccess)
             //{
             //    StatusMessage = "Move successful";

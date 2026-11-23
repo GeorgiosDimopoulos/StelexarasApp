@@ -3,13 +3,13 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="StelexarasApp.Mobile.Views.TeamsViews.SkiniInfoPage" Title="{Binding Name}">
 	<ContentPage.ToolbarItems>
-		<ToolbarItem Text="+" Order="Primary" Priority="0" Clicked="OnAddPaidiClicked" />
+		<ToolbarItem Text="+" Order="Primary" Priority="0" Clicked="OnAddChildClicked" />
 	</ContentPage.ToolbarItems>
 	<ContentPage.Content>
 		<ScrollView>
 			<VerticalStackLayout Padding="20" Spacing="10">
 				<Label Text="{Binding Omadarxis.Name}" FontSize="22" VerticalOptions="Center"/>
-				<CollectionView ItemsSource="{Binding Paidia}">
+				<CollectionView ItemsSource="{Binding Children}">
 					<CollectionView.Header>
 						<Grid Padding="0,0,0,10">
 							<Grid.ColumnDefinitions>
@@ -23,7 +23,7 @@
 							<StackLayout Spacing="10">
 								<Grid ColumnDefinitions="*,*" VerticalOptions="Center">
 									<Label Text="{Binding Name}" FontSize="22" Grid.Column="0" VerticalOptions="Center"/>
-									<Button Text=">" FontSize="22" Grid.Column="2" WidthRequest="25" VerticalOptions="Center" HorizontalOptions="End" Clicked="PaidiButton_Clicked"/>
+									<Button Text=">" FontSize="22" Grid.Column="2" WidthRequest="25" VerticalOptions="Center" HorizontalOptions="End" Clicked="ChildButton_Clicked"/>
 								</Grid>
 							</StackLayout>
 						</DataTemplate>

@@ -79,9 +79,9 @@ public class TeamsRepository(AppDbContext appDbContext, ILoggerFactory loggerFac
         try
         {
             var skines = _dbContext.Skines!.AsQueryable();
-            if (skiniQueryParameters is not null && skiniQueryParameters.IncludePaidia)
+            if (skiniQueryParameters is not null && skiniQueryParameters.IncludeChildren)
             {
-                skines = skines.Include(s => s.Paidia);
+                skines = skines.Include(s => s.Children);
             }
             if (skiniQueryParameters is not null && skiniQueryParameters.IncludeStelexos)
             {
@@ -101,9 +101,9 @@ public class TeamsRepository(AppDbContext appDbContext, ILoggerFactory loggerFac
         try
         {
             var skines = _dbContext.Skines.Where(sk => sk.KoinotitaId == koinotitaId);
-            if (skiniQueryParameters is not null && skiniQueryParameters.IncludePaidia)
+            if (skiniQueryParameters is not null && skiniQueryParameters.IncludeChildren)
             {
-                skines = skines.Include(s => s.Paidia);
+                skines = skines.Include(s => s.Children);
             }
             return await skines.ToListAsync();
         }
@@ -119,9 +119,9 @@ public class TeamsRepository(AppDbContext appDbContext, ILoggerFactory loggerFac
         try
         {
             var skines = _dbContext.Skines!.Where(sk => sk.Koinotita.Name.Equals(koinotitaName)).AsQueryable();
-            if (skiniQueryParameters is not null && skiniQueryParameters.IncludePaidia)
+            if (skiniQueryParameters is not null && skiniQueryParameters.IncludeChildren)
             {
-                skines = skines.Include(s => s.Paidia);
+                skines = skines.Include(s => s.Children);
             }
             if (skiniQueryParameters is not null && skiniQueryParameters.IncludeStelexos)
             {
@@ -141,9 +141,9 @@ public class TeamsRepository(AppDbContext appDbContext, ILoggerFactory loggerFac
         try
         {
             var skines = _dbContext.Skines.Where(s => s.Koinotita.Name == "Ipiros").AsQueryable();
-            if (skiniQueryParameters is not null && skiniQueryParameters.IncludePaidia)
+            if (skiniQueryParameters is not null && skiniQueryParameters.IncludeChildren)
             {
-                skines = skines.Include(s => s.Paidia);
+                skines = skines.Include(s => s.Children);
             }
             return await skines.ToListAsync();
         }
@@ -158,9 +158,9 @@ public class TeamsRepository(AppDbContext appDbContext, ILoggerFactory loggerFac
     {
         var skines = _dbContext.Skines.AsQueryable();
 
-        if (skiniQueryParameters is not null && skiniQueryParameters.IncludePaidia)
+        if (skiniQueryParameters is not null && skiniQueryParameters.IncludeChildren)
         {
-            skines = skines.Include(s => s.Paidia);
+            skines = skines.Include(s => s.Children);
         }
         if (skiniQueryParameters is not null && skiniQueryParameters.IncludeStelexos)
         {
@@ -175,9 +175,9 @@ public class TeamsRepository(AppDbContext appDbContext, ILoggerFactory loggerFac
     {
         var skines = _dbContext.Skines.AsQueryable();
 
-        if (skiniQueryParameters is not null && skiniQueryParameters.IncludePaidia)
+        if (skiniQueryParameters is not null && skiniQueryParameters.IncludeChildren)
         {
-            skines = skines.Include(s => s.Paidia);
+            skines = skines.Include(s => s.Children);
         }
         if (skiniQueryParameters is not null && skiniQueryParameters.IncludeStelexos)
         {
@@ -349,7 +349,7 @@ public class TeamsRepository(AppDbContext appDbContext, ILoggerFactory loggerFac
             existingSkini.Name = skini.Name;
             existingSkini.KoinotitaId = skini.KoinotitaId;
             existingSkini.OmadarxisId = skini.OmadarxisId;
-            existingSkini.Paidia = skini.Paidia;
+            existingSkini.Children = skini.Children;
             existingSkini.Sex = skini.Sex;
             existingSkini.KoinotitaId = skini.KoinotitaId;
 

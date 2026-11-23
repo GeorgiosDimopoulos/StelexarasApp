@@ -6,7 +6,7 @@ A management system for summer camps. It helps camp staff (team leaders and abov
 
 ## Features
 
-- **Children (Paidia)** – store age, sex, parent phone, leave permission (`seAdeia`) and the assigned tent (Skini).
+- **Children (Paidia)** – store age, sex, parent phone, leave permission (`isOnLeave`) and the assigned tent (Skini).
 - **Staff (Stelexi)** – manage roles: **Omadarxis** (team leader), **Koinotarxis** (community leader), **Tomearxis** (area leader), **Ekpaideutis** (trainer), **Anwtatos** (senior) and **EidikoStelexos** (special staff).
 - **Camp structure** – Skini (tent) → Koinotita (community) → Tomeas (area), plus Xwroi (places) for trainees and seniors.
 - **Duties and expenses** – task list and expense tracking for team leaders.
@@ -105,7 +105,7 @@ The suite covers repositories (in-memory/SQLite), services (Moq), integration te
 
 ## API Response Example
 
-A child (`Paidi`):
+A child (`Child`):
 
 ```json
 {
@@ -114,9 +114,9 @@ A child (`Paidi`):
   "lastName": "Papadopoulou",
   "parentTel": "6912345678",
   "age": 12,
-  "seAdeia": false,
+  "isOnLeave": false,
   "sex": 0,
-  "paidiType": 0,
+  "ChildType": 0,
   "skiniId": 3,
   "skini": {
     "id": 3,

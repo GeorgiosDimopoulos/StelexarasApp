@@ -9,7 +9,7 @@
 
 @inject ISnackbar Snackbar
 @inject NavigationManager Navigation
-@inject IStelexiApi StelexiApi
+@inject IStaffApi StaffApi
 @inject IXwroiApi XwroiApi
 
 <MudDialog MaxWidth="MaxWidth.Large" Style="width:400px" FullWidth="true">
@@ -40,7 +40,7 @@
                 <MudAutocomplete T="string"
                                  Label="Χώρος"
                                  MaxItems="null"
-                                 @bind-Value="req.XwrosName"
+                                 @bind-Value="req.PlaceName"
                                  SearchFunc="SearchXwroi"
                                  Clearable="true"
                                  ResetValueOnEmptyText="true"
@@ -59,7 +59,7 @@
 
 
 @code {
-    private CreateStelexosRequest req = new();
+    private CreateStaffRequest req = new();
     private List<string> _xwroiNames = new();
     private List<SkiniResponse> _skines = [];
     private List<KoinotitaResponse> _koinotites = [];
@@ -93,7 +93,7 @@
 
     private async Task Save(MouseEventArgs _)
     {
-        var newStelexosRequest = new CreateStelexosRequest
+        var newStaffRequest = new CreateStaffRequest
         {
             FirstName = req.FirstName,
             LastName = req.LastName,
@@ -101,10 +101,10 @@
             Sex = req.Sex,
             Tel = req.Tel,
             Thesi = req.Thesi,
-            XwrosName = req.Thesi == Thesi.Ekpaideutis ? "Ήπειρος - Σχολή" : req.XwrosName,
+            PlaceName = req.Thesi == Thesi.Ekpaideutis ? "Ήπειρος - Σχολή" : req.PlaceName,
         };
 
-        if (IsSomethingMissing(newStelexosRequest))
+        if (IsSomethingMissing(newStaffRequest))
         {
             Snackbar.Add("Σφάλμα κατά την αποθήκευση του στελέχους, παρακαλώ συμπληρώστε όλα τα πεδία.", Severity.Error);
             return;
@@ -112,7 +112,7 @@
 
         try
         {
-            await StelexiApi.PostStelexos(newStelexosRequest);
+            await StaffApi.PostStaff(newStaffRequest);
         }
         catch (Refit.ApiException)
         {
@@ -121,7 +121,7 @@
         }
 
         Snackbar.Add("Το στέλεχος αποθηκεύτηκε επιτυχώς.", Severity.Success);
-        Dialog?.Close(DialogResult.Ok(newStelexosRequest));
+        Dialog?.Close(DialogResult.Ok(newStaffRequest));
         Navigation.NavigateTo("/places");
     }
 
@@ -143,13 +143,13 @@
         return Task.FromResult(xwroi);
     }
 
-    private bool IsSomethingMissing(CreateStelexosRequest request)
+    private bool IsSomethingMissing(CreateStaffRequest request)
     {
         return string.IsNullOrWhiteSpace(request.FirstName) ||
                string.IsNullOrWhiteSpace(request.LastName) ||
                request.Age <= 0 ||
                (request.Sex != Sex.Female && request.Sex != Sex.Male) ||
-               string.IsNullOrWhiteSpace(request.XwrosName) ||
+               string.IsNullOrWhiteSpace(request.PlaceName) ||
                string.IsNullOrWhiteSpace(request.Tel) ||
                (request.Thesi != Thesi.Anwtatos && request.Thesi != Thesi.Omadarxis && request.Thesi != Thesi.Koinotarxis && request.Thesi != Thesi.Tomearxis && request.Thesi != Thesi.Ekpaideutis && request.Thesi != Thesi.Eidiko);
     }
@@ -157,7 +157,7 @@
     private async Task OnThesiChanged(Thesi thesi)
     {
         req.Thesi = thesi;
-        req.XwrosName = string.Empty;
+        req.PlaceName = string.Empty;
 
         if (thesi == Thesi.Anwtatos)
         {

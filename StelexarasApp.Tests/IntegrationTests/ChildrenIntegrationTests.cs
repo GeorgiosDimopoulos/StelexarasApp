@@ -3,15 +3,15 @@
 namespace StelexarasApp.Tests.IntegrationTests;
 
 [Collection(DatabaseCollection.Name)]
-public class PaidiaIntegrationTests : IDisposable
+public class ChildrenIntegrationTests : IDisposable
 {
     private readonly AppDbContext _dbContext;    
-    private readonly PaidiaRepository _repository;
+    private readonly ChildRepository _repository;
 
-    public PaidiaIntegrationTests(DatabaseFixture fixture)
+    public ChildrenIntegrationTests(DatabaseFixture fixture)
     {
         _dbContext = new AppDbContext(fixture.Options);
-        _repository = new PaidiaRepository(_dbContext, NullLoggerFactory.Instance);
+        _repository = new ChildRepository(_dbContext, NullLoggerFactory.Instance);
     }
 
     public void Dispose()

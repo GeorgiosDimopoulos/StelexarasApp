@@ -5,15 +5,15 @@
 @using StelexarasApp.Library.QueryParameters.Domi
 
 @inject IXwroiApi XwroiApi
-@inject IPaidiaApi PaidiaApi
+@inject IChildrenApi ChildrenApi
 @inject IDialogService DialogService
 
 <PageTitle>Stelexaras - ΚΟΙΝΟΤΗΤΕΣ</PageTitle>
 
 <div style="background: linear-gradient(rgba(255,255,255,0.68),rgba(225,245,242,0.68)), url('/images/football.jpg') center/cover no-repeat;">
-    <h1 style="text-align:center; margin-bottom:10px; color:dimgray">ΠΑΙΔΙΑ: @allPaidia</h1>
-    <h3 style="text-align:center; margin-bottom:10px; color:dimgray">ΔΥΝΑΜΗ: @dunamhPaidia</h3>
-    <h3 style="text-align:center; margin-bottom:10px; color:dimgray">ΣΕ ΑΔΕΙΑ: @seAdeiaPaidia</h3>
+    <h1 style="text-align:center; margin-bottom:10px; color:dimgray">ΠΑΙΔΙΑ: @allChildren</h1>
+    <h3 style="text-align:center; margin-bottom:10px; color:dimgray">ΔΥΝΑΜΗ: @dunamhChildren</h3>
+    <h3 style="text-align:center; margin-bottom:10px; color:dimgray">ΣΕ ΑΔΕΙΑ: @isOnLeaveChildren</h3>
 
     <MudGrid Justify="Justify.Center" Style="height:calc(100vh - 15vh);">
         @foreach (var tomeas in Tomeis)
@@ -26,13 +26,13 @@
                         @if (koinotita.Hlikia == HlikiaKoinotitas.Sxoli)
                         {
                             <MudButton Href="@($"/koinotites/{koinotita.Id}")" Style="height:70px; padding:30px;width:500px; border-radius:16px; overflow:hidden; color:#1f3b4d; background-color:lightblue">
-                                @koinotita.Name - @KoinotitaPaidia[koinotita.Id]
+                                @koinotita.Name - @KoinotitaChildren[koinotita.Id]
                             </MudButton>
                         }
                         else
                         {
                             <MudButton Href="@($"/koinotites/{koinotita.Id}")" Style="height:70px; padding:30px;width:500px; border-radius:16px; overflow:hidden; color:white; background-color:#58B98D">
-                                @koinotita.Name - @KoinotitaPaidia[koinotita.Id]
+                                @koinotita.Name - @KoinotitaChildren[koinotita.Id]
                             </MudButton>
                         }
                     }
@@ -45,25 +45,25 @@
 {
     private List<TomeasResponse> Tomeis = new List<TomeasResponse>();
     private List<KoinotitaResponse> Koinotites = new List<KoinotitaResponse>();
-    private Dictionary<int, int> KoinotitaPaidia = new();
-    private int allPaidia;
-    private int seAdeiaPaidia;
-    private int dunamhPaidia;
+    private Dictionary<int, int> KoinotitaChildren = new();
+    private int allChildren;
+    private int isOnLeaveChildren;
+    private int dunamhChildren;
 
     protected override async Task OnInitializedAsync()
     {
         Tomeis = await XwroiApi.GetTomeisAsync(new TomeasQueryParameters() { IncludeStelexos = true });
         Koinotites = await XwroiApi.GetKoinotitesAsync(new KoinotitaQueryParameters() { IncludeStelexos = true });
-        seAdeiaPaidia = 0;
+        isOnLeaveChildren = 0;
 
         foreach (var koinotita in Koinotites)
         {
-            var paidiaKoinotitas = await PaidiaApi.GetPaidiaByKoinotitaId(koinotita.Id, new());
-            KoinotitaPaidia[koinotita.Id] = paidiaKoinotitas.Count;
-            seAdeiaPaidia += paidiaKoinotitas.Count(p => p.SeAdeia);
+            var childrenKoinotitas = await ChildrenApi.GetChildrenByKoinotitaId(koinotita.Id, new());
+            KoinotitaChildren[koinotita.Id] = childrenKoinotitas.Count;
+            isOnLeaveChildren += childrenKoinotitas.Count(p => p.IsOnLeave);
         }
 
-        allPaidia = KoinotitaPaidia.Values.Sum();
-        dunamhPaidia = allPaidia - seAdeiaPaidia;
+        allChildren = KoinotitaChildren.Values.Sum();
+        dunamhChildren = allChildren - isOnLeaveChildren;
     }
 }

@@ -2,7 +2,7 @@
 
 namespace StelexarasApp.Library.Models.Atoma.Staff;
 
-public class Koinotarxis : IStelexos
+public class Koinotarxis : IStaff
 {
     [Key]
     public int Id { get; set; }
@@ -12,7 +12,7 @@ public class Koinotarxis : IStelexos
     public string FirstName { get; set; } = string.Empty;
     public string Tel { get; set; } = string.Empty;
     public Thesi Thesi { get; set; } = Thesi.Koinotarxis;
-    public string XwrosName { get; set; } = string.Empty;
+    public string PlaceName { get; set; } = string.Empty;
     public Sex Sex { get; set; }
     public int Age { get; set; }
 }

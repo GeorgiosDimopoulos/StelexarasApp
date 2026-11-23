@@ -2,5 +2,5 @@
 
 public class ParentQueryParameters
 {
-    public bool IncludePaidi{ get; set; } = false;
+    public bool IncludeChild{ get; set; } = false;
 }

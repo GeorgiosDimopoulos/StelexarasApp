@@ -5,28 +5,28 @@ using Microsoft.VisualStudio.TestPlatform.ObjectModel.DataCollection;
 
 namespace StelexarasApp.Tests.DbUnitTests;
 
-public class PaidiaRepositoryDbTests
+public class ChildrenRepositoryDbTests
 {
-    private readonly IPaidiaRepository _paidiRepository;
+    private readonly IChildRepository _childRepository;
     private readonly AppDbContext _dbContext;
     private readonly ILoggerFactory loggerFactory = LoggerFactory.Create(builder => builder.AddConsole());
 
-    public PaidiaRepositoryDbTests()
+    public ChildrenRepositoryDbTests()
     {
         var options = new DbContextOptionsBuilder<AppDbContext>()
            .UseInMemoryDatabase(Guid.NewGuid().ToString("N"))
            .ConfigureWarnings(warnings => warnings.Ignore(InMemoryEventId.TransactionIgnoredWarning))
            .Options;
         _dbContext = new AppDbContext(options);
-        _paidiRepository = new PaidiaRepository(_dbContext, loggerFactory);
+        _childRepository = new ChildRepository(_dbContext, loggerFactory);
     }
 
     [Theory]
-    [InlineData(PaidiType.Kataskinotis)]
-    [InlineData(PaidiType.Ekpaideuomenos)]
-    public async Task AddKataskinotis_ShouldReturnExpectedResult(PaidiType paidiType)
+    [InlineData(ChildType.Kataskinotis)]
+    [InlineData(ChildType.Ekpaideuomenos)]
+    public async Task AddKataskinotis_ShouldReturnExpectedResult(ChildType ChildType)
     {
-        var paidi = new Paidi { LastName = "Test PaidiL", FirstName = "Test PaidiF", Age = 10, PaidiType = paidiType, Sex = Sex.Male };
+        var child = new Child { LastName = "Test ChildL", FirstName = "Test ChildF", Age = 10, ChildType = ChildType, Sex = Sex.Male };
         var omadarxis = new Omadarxis { LastName = "OmadarxisL", FirstName = "OmadarxisF", Age = 20, Sex = Sex.Male };
 
         var tomeas = GetTomeas("A", new Random().Next(1, 100));
@@ -45,48 +45,48 @@ public class PaidiaRepositoryDbTests
         await _dbContext.Skines.AddAsync(skini);
 
         await _dbContext.SaveChangesAsync();
-        var result = await _paidiRepository.AddPaidiInSkini(paidi, skini.Name);
+        var result = await _childRepository.AddChildInSkini(child, skini.Name);
 
         Assert.True(result);
 
-        var addedPaidi = await _dbContext.Paidia!.FindAsync(paidi.Id);
-        Assert.NotNull(addedPaidi);
-        Assert.Equal(paidi.LastName, addedPaidi.LastName);
-        Assert.Equal(paidi.FirstName, addedPaidi.FirstName);
-        Assert.Equal(paidi.Age, addedPaidi.Age);
-        Assert.Equal(paidi.PaidiType, addedPaidi.PaidiType);
+        var addedChild = await _dbContext.Children!.FindAsync(child.Id);
+        Assert.NotNull(addedChild);
+        Assert.Equal(child.LastName, addedChild.LastName);
+        Assert.Equal(child.FirstName, addedChild.FirstName);
+        Assert.Equal(child.Age, addedChild.Age);
+        Assert.Equal(child.ChildType, addedChild.ChildType);
     }
 
     [Theory]
-    [InlineData(6, PaidiType.Kataskinotis, true)]
-    [InlineData(7, PaidiType.Ekpaideuomenos, true)]
-    [InlineData(-1, PaidiType.Kataskinotis, false)]
-    [InlineData(0, PaidiType.Ekpaideuomenos, false)]
-    public async Task DeletePaidiInDbAsync_ShouldReturnExpectedResult(int id, PaidiType paidiType, bool expectedResult)
+    [InlineData(6, ChildType.Kataskinotis, true)]
+    [InlineData(7, ChildType.Ekpaideuomenos, true)]
+    [InlineData(-1, ChildType.Kataskinotis, false)]
+    [InlineData(0, ChildType.Ekpaideuomenos, false)]
+    public async Task DeleteChildInDbAsync_ShouldReturnExpectedResult(int id, ChildType ChildType, bool expectedResult)
     {
         // Arrange
-        Paidi paidi = new() { Id = id, LastName = "Test LName", FirstName = "PaidiF", Age = 10, PaidiType = paidiType };
+        Child child = new() { Id = id, LastName = "Test LName", FirstName = "ChildF", Age = 10, ChildType = ChildType };
         if (id > 0)
         {
-            await _dbContext.Paidia!.AddAsync(paidi);
+            await _dbContext.Children!.AddAsync(child);
             await _dbContext.SaveChangesAsync();
         }
 
         // Act
-        var result = await _paidiRepository.DeletePaidiInDb(id);
+        var result = await _childRepository.DeleteChildInDb(id);
 
         // Assert
         Assert.Equal(expectedResult, result);
 
         if (expectedResult)
         {
-            var deletedPaidi = await _dbContext.Paidia!.FindAsync(id);
-            Assert.Null(deletedPaidi);
+            var deletedChild = await _dbContext.Children!.FindAsync(id);
+            Assert.Null(deletedChild);
         }
     }
 
     [Fact]
-    public async Task MovePaidiToNewSkini_ShouldWork()
+    public async Task MoveChildToNewSkini_ShouldWork()
     {
         // Arrange
         var koinotita = new Koinotita
@@ -104,7 +104,7 @@ public class PaidiaRepositoryDbTests
             Sex = Sex.Male,
             KoinotitaId = koinotita.Id,
             Koinotita = koinotita,
-            Paidia = []
+            Children = []
         };
 
         var newSkini = new Skini
@@ -114,40 +114,40 @@ public class PaidiaRepositoryDbTests
             Koinotita = koinotita,
             KoinotitaId = koinotita.Id,
             Sex = Sex.Male,
-            Paidia = new List<Paidi>()
+            Children = new List<Child>()
         };
 
-        var paidi = new Paidi
+        var child = new Child
         {
             Id = 456,
-            LastName = "PaidiL",
-            FirstName = "PaidiF",
+            LastName = "ChildL",
+            FirstName = "ChildF",
             Age = 15,
             Sex = Sex.Male,
             Skini = existingSkini,
             SkiniId = existingSkini.Id,
-            PaidiType = PaidiType.Kataskinotis,
+            ChildType = ChildType.Kataskinotis,
         };
 
         await _dbContext.Skines.AddAsync(existingSkini);
         await _dbContext.Skines.AddAsync(newSkini);
-        await _dbContext.Paidia.AddAsync(paidi);
+        await _dbContext.Children.AddAsync(child);
         await _dbContext.SaveChangesAsync();
 
-        paidi.Skini = newSkini;
-        paidi.SkiniId = newSkini.Id;
-        var result = await _paidiRepository.UpdatePaidiInDb(paidi.Id, paidi);
+        child.Skini = newSkini;
+        child.SkiniId = newSkini.Id;
+        var result = await _childRepository.UpdateChildInDb(child.Id, child);
 
-        var movedPaidi = await _dbContext.Paidia!
+        var movedChild = await _dbContext.Children!
                 .Include(p => p.Skini)
-                .FirstOrDefaultAsync(p => p.Id == paidi.Id);
+                .FirstOrDefaultAsync(p => p.Id == child.Id);
 
-        Assert.NotNull(movedPaidi);
-        Assert.Equal(newSkini.Id, movedPaidi.Skini.Id);
+        Assert.NotNull(movedChild);
+        Assert.Equal(newSkini.Id, movedChild.Skini.Id);
     }
 
     [Fact]
-    public async Task MovePaidiToNewSkini_ShouldNotWork_ForDifferentSex()
+    public async Task MoveChildToNewSkini_ShouldNotWork_ForDifferentSex()
     {
 
     }
@@ -155,36 +155,36 @@ public class PaidiaRepositoryDbTests
     [Theory]
     [InlineData(13, "Updated Name", true)]
     [InlineData(21, null, false)]
-    public async Task UpdatePaidiInDb_ShouldReturnExpectedResult(int id, string newName, bool expectedResult)
+    public async Task UpdateChildInDb_ShouldReturnExpectedResult(int id, string newName, bool expectedResult)
     {
         // Arrange
-        var paidi = new Paidi
+        var child = new Child
         {
             Id = id,
-            LastName = "New Paidi",
+            LastName = "New Child",
             Age = 10,
-            PaidiType = PaidiType.Kataskinotis,
+            ChildType = ChildType.Kataskinotis,
             Sex = Sex.Male
         };
 
-        await _dbContext.Paidia!.AddAsync(paidi);
+        await _dbContext.Children!.AddAsync(child);
         await _dbContext.SaveChangesAsync();
 
         if (!string.IsNullOrEmpty(newName))
-            paidi.LastName = newName;
+            child.LastName = newName;
         else
-            paidi = null;
+            child = null;
 
         // Act
-        var result = await _paidiRepository.UpdatePaidiInDb(id, paidi);
+        var result = await _childRepository.UpdateChildInDb(id, child);
 
         // Assert
         Assert.Equal(expectedResult, result);
         if (expectedResult)
         {
-            var updatedPaidi = await _dbContext.Paidia.FindAsync(id);
-            Assert.NotNull(updatedPaidi);
-            Assert.Equal(newName, updatedPaidi.LastName);
+            var updatedChild = await _dbContext.Children.FindAsync(id);
+            Assert.NotNull(updatedChild);
+            Assert.Equal(newName, updatedChild.LastName);
         }
     }
 

@@ -34,7 +34,7 @@ public class StaffIntegrationTests : IAsyncLifetime
         await _dbContext.Tomeis.AddAsync(tomeas);
         await _dbContext.SaveChangesAsync();
 
-        var tomearxis = new Tomearxis { FirstName = "Georg", LastName = "Doe", Age = 30, Tomeas = tomeas, Sex = Sex.Male, XwrosName = tomeas.Name, Thesi = Thesi.Tomearxis, Tel = "1234567890" };
+        var tomearxis = new Tomearxis { FirstName = "Georg", LastName = "Doe", Age = 30, Tomeas = tomeas, Sex = Sex.Male, PlaceName = tomeas.Name, Thesi = Thesi.Tomearxis, Tel = "1234567890" };
 
         var result = await _repository.AddStelexosInDb(tomearxis);
         Assert.True(result);
@@ -68,7 +68,7 @@ public class StaffIntegrationTests : IAsyncLifetime
             Age = 40,
             Sex = Sex.Male,
             Koinotita = koinotita,
-            XwrosName = koinotita.Name,
+            PlaceName = koinotita.Name,
             SeAdeia = false,
             Tel = "1234567891",
             Thesi = Thesi.Koinotarxis
@@ -93,7 +93,7 @@ public class StaffIntegrationTests : IAsyncLifetime
             Age = 40,
             Sex = Sex.Male,
             Koinotita = null,
-            XwrosName = "NonExistentKoinotita",
+            PlaceName = "NonExistentKoinotita",
             SeAdeia = false,
             Tel = "1234567891",
             Thesi = Thesi.Koinotarxis
@@ -128,7 +128,7 @@ public class StaffIntegrationTests : IAsyncLifetime
             LastName = "Smith",
             Age = 35,
             Sex = Sex.Female,
-            XwrosName = skini.Name,
+            PlaceName = skini.Name,
             Thesi = Thesi.Omadarxis,
             Skini = skini,
             Tel = "1234567812"
@@ -164,7 +164,7 @@ public class StaffIntegrationTests : IAsyncLifetime
             Sex = Sex.Female,
             Tel = "123456231",
             Thesi = Thesi.Omadarxis,
-            XwrosName = "NonExistentSkini"
+            PlaceName = "NonExistentSkini"
         };
 
         var result = await _repository.AddStelexosInDb(omadarxis);
@@ -187,7 +187,7 @@ public class StaffIntegrationTests : IAsyncLifetime
             LastName = "Doe",
             Age = 30,
             Sex = Sex.Male,
-            XwrosName = tomeas.Name,
+            PlaceName = tomeas.Name,
             Thesi = Thesi.Tomearxis,
             Tel = "12345678910",
             Tomeas = tomeas
@@ -217,7 +217,7 @@ public class StaffIntegrationTests : IAsyncLifetime
             LastName = "Doe",
             Age = 30,
             Sex = Sex.Male,
-            XwrosName = tomeas.Name,
+            PlaceName = tomeas.Name,
             Thesi = Thesi.Tomearxis,
             Tel = "12345678910",
             Tomeas = tomeas
@@ -248,7 +248,7 @@ public class StaffIntegrationTests : IAsyncLifetime
             Sex = Sex.Male,
             Koinotita = koinotita,
             SeAdeia = false,
-            XwrosName = koinotita.Name,
+            PlaceName = koinotita.Name,
             Tel = "12345678911",
             Thesi = Thesi.Koinotarxis
         };
@@ -267,7 +267,7 @@ public class StaffIntegrationTests : IAsyncLifetime
     [Fact]
     public async Task UpdateKoinotarxisInDb_ShouldFailWhenKoinotarxisDoesNotExist()
     {
-        var koinotarxis = new Koinotarxis { FirstName = "John", LastName = "Doe", Age = 40, Sex = Sex.Male, XwrosName = "Something", Thesi = Thesi.Koinotarxis, Tel = "12345678911" };
+        var koinotarxis = new Koinotarxis { FirstName = "John", LastName = "Doe", Age = 40, Sex = Sex.Male, PlaceName = "Something", Thesi = Thesi.Koinotarxis, Tel = "12345678911" };
         var result = await _repository.UpdateStelexosInDb(999, koinotarxis);
         Assert.False(result);
     }
@@ -287,18 +287,18 @@ public class StaffIntegrationTests : IAsyncLifetime
         await _dbContext.Skines.AddAsync(skini);
         await _dbContext.SaveChangesAsync();
 
-        var omadarxis = new Omadarxis { XwrosName = skini.Name, Age = 40, Thesi = Thesi.Omadarxis, Tel = "123132112", LastName = "Doee", Skini = skini, FirstName = "Johny", Sex = Sex.Male };
+        var omadarxis = new Omadarxis { PlaceName = skini.Name, Age = 40, Thesi = Thesi.Omadarxis, Tel = "123132112", LastName = "Doee", Skini = skini, FirstName = "Johny", Sex = Sex.Male };
         await _dbContext.Omadarxes.AddAsync(omadarxis);
         await _dbContext.SaveChangesAsync();
 
-        omadarxis.XwrosName = "UpdatedOmadarxisA";
+        omadarxis.PlaceName = "UpdatedOmadarxisA";
         omadarxis.Sex = Sex.Female;
         var result = await _repository.UpdateStelexosInDb(omadarxis.Id, omadarxis);
         Assert.True(result);
 
         var omadarxisInDb = await _dbContext.Omadarxes.FindAsync(omadarxis.Id);
         Assert.NotNull(omadarxisInDb);
-        Assert.Equal("UpdatedOmadarxisA", omadarxisInDb.XwrosName);
+        Assert.Equal("UpdatedOmadarxisA", omadarxisInDb.PlaceName);
     }
 
     [Fact]
@@ -318,7 +318,7 @@ public class StaffIntegrationTests : IAsyncLifetime
 
         var omadarxis = new Omadarxis
         {
-            XwrosName = skini.Name,
+            PlaceName = skini.Name,
             Age = 40,
             Thesi = Thesi.Omadarxis,
             Tel = "1231321",
