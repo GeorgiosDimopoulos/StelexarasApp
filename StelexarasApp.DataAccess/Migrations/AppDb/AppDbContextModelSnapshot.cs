@@ -85,7 +85,8 @@ namespace StelexarasApp.DataAccess.Migrations.AppDb
 
                     b.Property<string>("AFM")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
 
                     b.Property<int>("Age")
                         .HasColumnType("int");
@@ -109,6 +110,9 @@ namespace StelexarasApp.DataAccess.Migrations.AppDb
                         .HasColumnType("int");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("AFM")
+                        .IsUnique();
 
                     b.ToTable("Parents");
                 });

@@ -104,6 +104,8 @@ public class AppDbContext : DbContext
         modelBuilder.Entity<Parent>().Property(o => o.Phone).IsRequired().HasMaxLength(20);
         modelBuilder.Entity<Parent>().Property(o => o.FirstName).IsRequired().HasMaxLength(20);
         modelBuilder.Entity<Parent>().Property(o => o.LastName).IsRequired().HasMaxLength(20);
+        modelBuilder.Entity<Parent>().Property(o => o.AFM).IsRequired().HasMaxLength(20);
+        modelBuilder.Entity<Parent>().HasIndex(p => p.AFM).IsUnique();
     }
 
     private static void OnModelsRelationsCreating(ModelBuilder modelBuilder)
