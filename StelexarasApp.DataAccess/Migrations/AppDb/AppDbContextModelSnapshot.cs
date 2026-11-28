@@ -33,26 +33,29 @@ namespace StelexarasApp.DataAccess.Migrations.AppDb
                     b.Property<int>("Age")
                         .HasColumnType("int");
 
+                    b.Property<int>("ChildType")
+                        .HasColumnType("int");
+
                     b.Property<string>("FirstName")
                         .IsRequired()
                         .HasMaxLength(20)
                         .HasColumnType("nvarchar(20)");
+
+                    b.Property<bool>("IsGone")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsOnLeave")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(false);
 
                     b.Property<string>("LastName")
                         .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
 
-                    b.Property<int>("ChildType")
-                        .HasColumnType("int");
-
                     b.Property<int>("ParentId")
                         .HasColumnType("int");
-
-                    b.Property<bool>("IsOnLeave")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("bit")
-                        .HasDefaultValue(false);
 
                     b.Property<int>("Sex")
                         .HasColumnType("int");
@@ -66,7 +69,7 @@ namespace StelexarasApp.DataAccess.Migrations.AppDb
 
                     b.HasIndex("SkiniId");
 
-                    b.ToTable("Paidia", t =>
+                    b.ToTable("Paidia", null, t =>
                         {
                             t.HasCheckConstraint("CK_Paidia_Sex", "[Sex] IN (0, 1)");
                         });
@@ -129,6 +132,10 @@ namespace StelexarasApp.DataAccess.Migrations.AppDb
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("PlaceName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<int>("Sex")
                         .HasColumnType("int");
 
@@ -139,10 +146,6 @@ namespace StelexarasApp.DataAccess.Migrations.AppDb
 
                     b.Property<int>("Thesi")
                         .HasColumnType("int");
-
-                    b.Property<string>("PlaceName")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
 
@@ -171,6 +174,10 @@ namespace StelexarasApp.DataAccess.Migrations.AppDb
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("PlaceName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<int>("Sex")
                         .HasColumnType("int");
 
@@ -181,10 +188,6 @@ namespace StelexarasApp.DataAccess.Migrations.AppDb
 
                     b.Property<int>("Thesi")
                         .HasColumnType("int");
-
-                    b.Property<string>("PlaceName")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
 
@@ -210,6 +213,10 @@ namespace StelexarasApp.DataAccess.Migrations.AppDb
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("PlaceName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<int>("Sex")
                         .HasColumnType("int");
 
@@ -220,10 +227,6 @@ namespace StelexarasApp.DataAccess.Migrations.AppDb
 
                     b.Property<int>("Thesi")
                         .HasColumnType("int");
-
-                    b.Property<string>("PlaceName")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
 
@@ -252,6 +255,10 @@ namespace StelexarasApp.DataAccess.Migrations.AppDb
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("PlaceName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<bool>("SeAdeia")
                         .HasColumnType("bit");
 
@@ -268,10 +275,6 @@ namespace StelexarasApp.DataAccess.Migrations.AppDb
 
                     b.Property<int?>("TomearxisId")
                         .HasColumnType("int");
-
-                    b.Property<string>("PlaceName")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
 
@@ -302,6 +305,10 @@ namespace StelexarasApp.DataAccess.Migrations.AppDb
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("PlaceName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<int>("Sex")
                         .HasColumnType("int");
 
@@ -312,10 +319,6 @@ namespace StelexarasApp.DataAccess.Migrations.AppDb
 
                     b.Property<int>("Thesi")
                         .HasColumnType("int");
-
-                    b.Property<string>("PlaceName")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
 
@@ -344,6 +347,10 @@ namespace StelexarasApp.DataAccess.Migrations.AppDb
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("PlaceName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<int>("Sex")
                         .HasColumnType("int");
 
@@ -354,10 +361,6 @@ namespace StelexarasApp.DataAccess.Migrations.AppDb
 
                     b.Property<int>("Thesi")
                         .HasColumnType("int");
-
-                    b.Property<string>("PlaceName")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
 

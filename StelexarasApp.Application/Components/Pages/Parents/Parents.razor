@@ -48,6 +48,7 @@
 
     protected override async Task OnInitializedAsync()
     {
+        HERE
         _parents = await ParentsApi.GetParentsAsync(new ParentQueryParameters());
         allParents = _parents.Count();
     }

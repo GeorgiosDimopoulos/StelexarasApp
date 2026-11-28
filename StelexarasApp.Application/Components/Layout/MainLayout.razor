@@ -29,16 +29,15 @@
             </div>
             <div style="flex:1; display:flex; justify-content:center;position:absolute;left:50%;
                 transform:translateX(-50%);">
-                <MudTextField @bind-Value="_assistantQuestion"
+                @* <MudTextField @bind-Value="_assistantQuestion"
                               Label="Ρώτησε τον βοηθό"
                               Placeholder="π.χ. Πόσα παιδιά έχουν φύγει απο την αρχή της περιόδου;"
                               Variant="Variant.Outlined"
                               Immediate="true" />
                 <MudButton Variant="Variant.Outlined" Color="Color.Primary" OnClick="AskAssistant">
                     Ρώτησε
-                </MudButton>
-
-                @* <MudAutocomplete style="width:400px" T="string"
+                </MudButton> *@
+                <MudAutocomplete style="width:400px" T="string"
                                  Clearable="true"
                                  Label="Αναζήτηση παιδιών:"
                                  Variant="Variant.Outlined"
@@ -49,7 +48,7 @@
                                  ResetValueOnEmptyText="true"
                                  CoerceText="true"
                                  CoerceValue="true"
-                                 Dense="true" /> *@
+                                 Dense="true" /> 
                 <MudTextField T="string">
                 </MudTextField>
                 <MudButton>

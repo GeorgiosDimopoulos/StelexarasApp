@@ -143,10 +143,13 @@
         }
     }
 
-    private string ShowSkiniFulo(Sex sex)
+    private string ShowSkiniFulo(Sex? sex)
     {
-        if (sex == Sex.Female)
-            return "Κορίτσια";
-        else return "Αγόρια";
+        return sex switch
+        {
+            Sex.Female => "Κορίτσια",
+            Sex.Male => "Αγόρια",
+            _ => "Κενή"   // empty skini, no sex yet
+        };
     }
 }

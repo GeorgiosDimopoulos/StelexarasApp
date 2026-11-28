@@ -208,6 +208,16 @@ public static class DataSeeder
     {
         await SeedPlaces(appDbContext, logger);
         await SeedStaff(appDbContext, logger);
+        await SeedChildren(appDbContext, logger);
+    }
+
+    private static async Task SeedChildren(AppDbContext appDbContext, ILogger logger)
+    {
+        var existingChildren = await appDbContext.Children.ToDictionaryAsync(c => c.LastName);
+        var newChildren = GetChildren().Where(c => !existingChildren.ContainsKey(c.LastName)).ToList();
+        appDbContext.Children.AddRange(newChildren);
+        var added = await appDbContext.SaveChangesAsync();
+        logger.LogInformation("Seeding children: {Count} records added.", added);
     }
 
     private static async Task SeedStaff(AppDbContext appDbContext, ILogger logger)

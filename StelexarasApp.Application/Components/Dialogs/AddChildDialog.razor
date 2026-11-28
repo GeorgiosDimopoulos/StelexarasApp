@@ -1,5 +1,6 @@
 ﻿@using System.ComponentModel.DataAnnotations
 @using StelexarasApp.Application.ApiClients
+@using StelexarasApp.Library.Dtos.Domi
 @using StelexarasApp.Library.Dtos.People.Children
 @using StelexarasApp.Library.Models.Atoma
 @using StelexarasApp.Library.Models.Atoma.Children
@@ -20,18 +21,19 @@
             <MudNumericField @bind-Value="req.Age"
                              Label="Ηλικία"
                              Disabled="@(IsEkpaideuomenos)" />
-            <MudSelect T="Sex" @bind-Value="req.Sex" Label="Φύλο">
+            <MudSelect T="Sex?" Value="_selectedSex" ValueChanged="OnSexChanged" Label="Φύλο">
                 @foreach (var sex in Enum.GetValues<Sex>())
                 {
-                    <MudSelectItem T="Sex" Value="sex">
+                    <MudSelectItem T="Sex?" Value="@((Sex?)sex)">
                         @GetDisplayName(sex)
                     </MudSelectItem>
                 }
             </MudSelect>
             <MudAutocomplete T="string"
-                             Label="Χώρος"
+                             Label="Σκηνή"
                              @bind-Value="req.HouseName"
                              SearchFunc="SearchXwroi"
+                             MaxItems="null"
                              Clearable="true"
                              ResetValueOnEmptyText="true"
                              CoerceText="true"
@@ -48,17 +50,24 @@
 
 @code {
     private CreateChildRequest req = new();
-    private List<string> _xwroiNames = new();
+    private List<SkiniResponse> _skines = new();
+    private Sex? _selectedSex;
 
     [CascadingParameter] IMudDialogInstance Dialog { get; set; } = default!;
 
-    protected async override void OnParametersSet()
+    protected override async Task OnInitializedAsync()
     {
-        var skines = await XwroiApi.GetSkinesAsync(new());
-        _xwroiNames = skines.Select(x => x.Name)
-                            .Distinct()
-                            .OrderBy(x => x)
-                            .ToList();
+        _skines = await XwroiApi.GetSkinesAsync(new());
+    }
+
+    private void OnSexChanged(Sex? sex)
+    {
+        _selectedSex = sex;
+        if (sex.HasValue)
+            req.Sex = sex.Value;
+
+        if (!string.IsNullOrEmpty(req.HouseName) && !_skines.Select(s => s.Name).Contains(req.HouseName))
+            req.HouseName = string.Empty;
     }
 
     private void Cancel(MouseEventArgs args)
@@ -113,12 +122,13 @@
 
     private Task<IEnumerable<string>> SearchXwroi(string value, CancellationToken token)
     {
+        var names = _skines.Select(sk=> sk.Name).ToList();
         if (string.IsNullOrEmpty(value))
         {
-            return Task.FromResult(_xwroiNames.AsEnumerable());
+            return Task.FromResult(names.AsEnumerable());
         }
 
-        var xwroi = _xwroiNames.Where(x => x.Contains(value, StringComparison.InvariantCultureIgnoreCase));
+        var xwroi = names.Where(x => x.Contains(value, StringComparison.InvariantCultureIgnoreCase));
         return Task.FromResult(xwroi);
     }
 
@@ -147,7 +157,7 @@
         return string.IsNullOrWhiteSpace(newChildRequest.FirstName) ||
                string.IsNullOrWhiteSpace(newChildRequest.LastName) ||
                newChildRequest.Age <= 0 ||
-               (newChildRequest.Sex != Sex.Female && newChildRequest.Sex != Sex.Male) ||
+               _selectedSex is null ||
                string.IsNullOrWhiteSpace(newChildRequest.ParentTel);
     }
 }

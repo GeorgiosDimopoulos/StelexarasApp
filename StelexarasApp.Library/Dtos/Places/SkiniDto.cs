@@ -3,7 +3,7 @@
 public record SkiniDtoBase : IXwrosDto
 {
     public string Name { get; set; } = string.Empty;    
-    public Sex Sex { get; set; }
+    public Sex? Sex { get; set; }
     public int KoinotitaId{ get; set; }
 }
 
