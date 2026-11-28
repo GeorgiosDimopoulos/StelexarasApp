@@ -208,7 +208,17 @@ public static class DataSeeder
     {
         await SeedPlaces(appDbContext, logger);
         await SeedStaff(appDbContext, logger);
+        await SeedParents(appDbContext, logger);
         await SeedChildren(appDbContext, logger);
+    }
+
+    private static async Task SeedParents(AppDbContext appDbContext, ILogger logger)
+    {
+        var existingParents = await appDbContext.Parents.ToDictionaryAsync(p => p.AFM);
+        var newParents = GetParents().Where(c => !existingParents.ContainsKey(c.LastName)).ToList();
+        appDbContext.Parents.AddRange(newParents);
+        var added = await appDbContext.SaveChangesAsync();
+        logger.LogInformation("Seeding Parents: {Count} records added.", added);
     }
 
     private static async Task SeedChildren(AppDbContext appDbContext, ILogger logger)
@@ -274,4 +284,16 @@ public static class DataSeeder
         var added = await appDbContext.SaveChangesAsync();
         logger.LogInformation("Seeding: {Count} records added.", added);
     }
+
+    private static List<Parent> GetParents() =>
+    [
+        new Parent { LastName = "Dimolos", FirstName ="Georg", AFM ="1231554", Phone = "1231231231", Age = 55, Id =2 },
+        new Parent { LastName = "Dimolou", FirstName ="Christi", AFM ="1235565", Phone = "123123131", Age = 45, Id =1 },
+    ];
+
+    private static List<Child> GetChildren() =>
+    [
+        new Child { LastName = "Dimolou", FirstName ="Enxh", Age = 15 , ParentId = 1},
+        new Child { LastName = "Dimolou", FirstName ="Smirni", Age = 14 , ParentId = 2},
+    ];
 }
