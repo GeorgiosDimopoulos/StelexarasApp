@@ -78,30 +78,30 @@
 
 	<ItemGroup>
 		<PackageReference Include="AutoMapper" Version="17.0.0" />
-		<PackageReference Include="Azure.Core" Version="1.64.0" />
-		<PackageReference Include="CommunityToolkit.Maui" Version="15.0.1" />
+		<PackageReference Include="Azure.Core" Version="1.65.1" />
+		<PackageReference Include="CommunityToolkit.Maui" Version="16.0.0" />
 		<PackageReference Include="FluentResults" Version="4.0.0" />
 		<PackageReference Include="FluentValidation" Version="12.2.0" />
-		<PackageReference Include="Microsoft.AspNetCore.SignalR.Client" Version="10.0.14" />
+		<PackageReference Include="Microsoft.AspNetCore.SignalR.Client" Version="10.0.16" />
 		<PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
-		<PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.14" />
-		<PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" Version="10.0.14" />
-		<PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.14" />
-		<PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite.Core" Version="10.0.14" />
-		<PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.14" />
-		<PackageReference Include="Microsoft.Extensions.Diagnostics" Version="10.0.14" />
-		<PackageReference Include="Microsoft.Extensions.Diagnostics.HealthChecks" Version="10.0.14" />
-		<PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.14" />
-		<PackageReference Include="Microsoft.Extensions.Http" Version="10.0.14" />
-		<PackageReference Include="Microsoft.Maui.Controls" Version="10.0.120" />
-		<PackageReference Include="Microsoft.Maui.Controls.Compatibility" Version="10.0.120" />
-		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="10.0.14" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.16" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" Version="10.0.16" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.16" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite.Core" Version="10.0.16" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.16" />
+		<PackageReference Include="Microsoft.Extensions.Diagnostics" Version="10.0.16" />
+		<PackageReference Include="Microsoft.Extensions.Diagnostics.HealthChecks" Version="10.0.16" />
+		<PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.16" />
+		<PackageReference Include="Microsoft.Extensions.Http" Version="10.0.16" />
+		<PackageReference Include="Microsoft.Maui.Controls" Version="10.0.130" />
+		<PackageReference Include="Microsoft.Maui.Controls.Compatibility" Version="10.0.130" />
+		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="10.0.16" />
 		<PackageReference Include="SQLitePCLRaw.lib.e_sqlite3" Version="3.53.3" Condition="'$(TargetFramework)' == 'net10.0-ios'" />
 		<PackageReference Include="SQLitePCLRaw.lib.e_sqlite3" Version="3.53.3" Condition="'$(TargetFramework)' == 'net10.0-maccatalyst'" />
 		<PackageReference Include="SQLitePCLRaw.lib.e_sqlite3" Version="3.53.3" Condition="'$(TargetFramework)' == 'net10.0-android'" />
-		<PackageReference Include="System.Diagnostics.EventLog" Version="10.0.14" />
+		<PackageReference Include="System.Diagnostics.EventLog" Version="10.0.16" />
 		<PackageReference Include="System.Private.Uri" Version="4.3.2" />
-		<PackageReference Include="System.Security.Cryptography.Pkcs" Version="9.0.23" />
+		<PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.16" />
 	</ItemGroup>
 
 	<ItemGroup>
