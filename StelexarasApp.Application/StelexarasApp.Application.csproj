@@ -8,14 +8,15 @@
 
   <ItemGroup>
     <PackageReference Include="Asp.Versioning.Mvc.ApiExplorer" Version="10.2.1" />
-    <PackageReference Include="AutoMapper" Version="16.2.0" />
+    <PackageReference Include="AutoMapper" Version="17.0.0" />
     <PackageReference Include="FluentResults" Version="4.0.0" />
     <PackageReference Include="KubernetesClient" Version="21.0.8" />
     <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.14" />
+    <PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
     <PackageReference Include="MudBlazor" Version="9.11.0" />
-    <PackageReference Include="Refit" Version="16.4.0" />
-    <PackageReference Include="Refit.HttpClientFactory" Version="16.4.0" />
-    <PackageReference Include="Refit.Reflection" Version="16.4.0" />
+    <PackageReference Include="Refit" Version="18.2.1" />
+    <PackageReference Include="Refit.HttpClientFactory" Version="18.2.1" />
+    <PackageReference Include="Refit.Reflection" Version="18.2.1" />
     <PackageReference Include="Microsoft.AspNetCore.App.Internal.Assets" Version="10.0.14" />
     <PackageReference Include="SQLitePCLRaw.lib.e_sqlite3" Version="3.53.3" />
   </ItemGroup>
