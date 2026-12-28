@@ -16,19 +16,19 @@ if (string.IsNullOrEmpty(apiBaseUrl))
     throw new InvalidOperationException("ApiBaseUrl configuration is missing.");
 }
 
-builder.Services.AddRefitClient<IXwroiApi>()
+builder.Services.AddRefitGeneratedClient<IXwroiApi>()
                 .ConfigureHttpClient(c => c.BaseAddress = new Uri(apiBaseUrl))
                 .AddHttpMessageHandler<AuthHeaderHandler>();
-builder.Services.AddRefitClient<IChildrenApi>()
+builder.Services.AddRefitGeneratedClient<IChildrenApi>()
                 .ConfigureHttpClient(c => c.BaseAddress = new Uri(apiBaseUrl))
                 .AddHttpMessageHandler<AuthHeaderHandler>();
-builder.Services.AddRefitClient<IStaffApi>()
+builder.Services.AddRefitGeneratedClient<IStaffApi>()
                 .ConfigureHttpClient(c => c.BaseAddress = new Uri(apiBaseUrl))
                 .AddHttpMessageHandler<AuthHeaderHandler>();
-builder.Services.AddRefitClient<IParentsApi>()
+builder.Services.AddRefitGeneratedClient<IParentsApi>()
                 .ConfigureHttpClient(c => c.BaseAddress = new Uri(apiBaseUrl))
                 .AddHttpMessageHandler<AuthHeaderHandler>();
-builder.Services.AddRefitClient<IAuthClient>()
+builder.Services.AddRefitGeneratedClient<IAuthClient>()
                 .ConfigureHttpClient(c => c.BaseAddress = new Uri(apiBaseUrl));
 
 builder.Services.AddSingleton<TokenService>();
