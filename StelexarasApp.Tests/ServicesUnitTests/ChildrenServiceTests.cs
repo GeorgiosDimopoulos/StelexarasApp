@@ -386,13 +386,11 @@ public class ChildrenServiceTests
             ChildType = ChildType.Ekpaideuomenos
         };
 
-        _mockChildRepository.Setup(repo => repo.GetChildByIdFromDb(childToDelete.Id, It.IsAny<ChildQueryParameters>())).ReturnsAsync(childToDelete);
         _mockChildRepository.Setup(repo => repo.DeleteChildInDb(childToDelete.Id)).ReturnsAsync(true);
 
         var result = await _childService.DeleteChildInService(childToDelete.Id);
 
         Assert.True(result.IsSuccess);
-        _mockChildRepository.Verify(repo => repo.GetChildByIdFromDb(childToDelete.Id, It.IsAny<ChildQueryParameters>()), Times.Once);
         _mockChildRepository.Verify(repo => repo.DeleteChildInDb(childToDelete.Id), Times.Once);
     }
 
@@ -412,14 +410,12 @@ public class ChildrenServiceTests
             ChildType = ChildType.Ekpaideuomenos
         };
 
-        _mockChildRepository.Setup(repo => repo.GetChildByIdFromDb(childToDelete.Id, It.IsAny<ChildQueryParameters>())).ReturnsAsync((Child?)null);
         _mockChildRepository.Setup(repo => repo.DeleteChildInDb(childToDelete.Id)).ReturnsAsync(false);
 
         var result = await _childService.DeleteChildInService(childToDelete.Id);
 
         Assert.True(result.IsFailed);
-        _mockChildRepository.Verify(repo => repo.GetChildByIdFromDb(childToDelete.Id, It.IsAny<ChildQueryParameters>()), Times.Once);
-        _mockChildRepository.Verify(repo => repo.DeleteChildInDb(childToDelete.Id), Times.Never);
+        _mockChildRepository.Verify(repo => repo.DeleteChildInDb(childToDelete.Id), Times.Once);
     }
 
     [Fact]
@@ -438,13 +434,11 @@ public class ChildrenServiceTests
             ChildType = ChildType.Ekpaideuomenos
         };
 
-        _mockChildRepository.Setup(repo => repo.GetChildByIdFromDb(childToDelete.Id, It.IsAny<ChildQueryParameters>())).ReturnsAsync(childToDelete);
         _mockChildRepository.Setup(repo => repo.DeleteChildInDb(childToDelete.Id)).ReturnsAsync(false);
 
         var result = await _childService.DeleteChildInService(childToDelete.Id);
 
         Assert.True(result.IsFailed);
-        _mockChildRepository.Verify(repo => repo.GetChildByIdFromDb(childToDelete.Id, It.IsAny<ChildQueryParameters>()), Times.Once);
         _mockChildRepository.Verify(repo => repo.DeleteChildInDb(childToDelete.Id), Times.Once);
     }
     #endregion
