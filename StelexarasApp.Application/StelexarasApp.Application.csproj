@@ -11,9 +11,10 @@
     <PackageReference Include="AutoMapper" Version="17.0.0" />
     <PackageReference Include="FluentResults" Version="4.0.0" />
     <PackageReference Include="KubernetesClient" Version="21.0.41" />
+    <PackageReference Include="YamlDotNet" Version="18.1.2" />
     <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.16" />
     <PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
-    <PackageReference Include="MudBlazor" Version="9.16.0" />
+    <PackageReference Include="MudBlazor" Version="9.17.0" />
     <PackageReference Include="Refit" Version="18.2.1" />
     <PackageReference Include="Refit.HttpClientFactory" Version="18.2.1" />
     <PackageReference Include="Refit.Reflection" Version="18.2.1" />
